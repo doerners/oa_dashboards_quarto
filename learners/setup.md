@@ -73,18 +73,18 @@ complete publication output of an institution.
 Both files contain the following columns:
 
 
-| column name | description |
-|-------------|-------------|
-|doi          | digital object identifier of the article |
-|issn\_l      | linking ISSN of the journal the article was published in |
-|ror          | Research Organisation Registry identifier of the corresponding author's institution|
-|institution  | display name of the corresponding author's institution|
-|esac\_id     | ESAC Registry identifier for the transformative agreement under which the article was published|
-|publication\_year| article publication year|
-|publisher| display name of the publisher the article was published by|
-|oa\_status| article open access status|
-|field| primary subject field the article was assigned to based on the classification of OpenAlex|
-|domain| primary subject domain the article was assigned to based on the classification of OpenAlex|
+| Column             | Description                                                                                       |
+| ------------------ | ------------------------------------------------------------------------------------------------- |
+| `doi`              | Digital Object Identifier (DOI) of the article                                                    |
+| `issn_l`           | Linking ISSN of the journal in which the article was published                                    |
+| `ror`              | Research Organization Registry (ROR) identifier of the corresponding author's institution         |
+| `institution`      | Display name of the corresponding author's institution                                            |
+| `esac_id`          | ESAC Registry identifier of the transformative agreement under which the article was published    |
+| `publication_year` | Year in which the article was published                                                           |
+| `publisher`        | Display name of the publisher                                                                     |
+| `oa_status`        | Open access status of the article (gold, hybrid, green, bronze, diamond or closed)                |
+| `field`            | Primary subject field assigned by OpenAlex                                                        |
+| `domain`           | Primary subject domain assigned by OpenAlex  
 
 
 
