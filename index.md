@@ -6,7 +6,7 @@ How open is our institution's research output? Which publishers and transformati
 account for most of our articles? Is our Open Access (OA) share growing? Library and scholarly
 communication teams answer questions like these for diverse audiences: for management, for funders and
 in negotiations with publishers. A spreadsheet or a one-off report answers them once. A
-**dashboard that is generated from code** answers them every time the data is updated.
+dashboard that is generated from code answers them every time the data is updated.
 
 This lesson explores how to build such a dashboard for OA monitoring with
 [Quarto](https://quarto.org/) and the [R programming language](https://www.r-project.org/) in
@@ -14,7 +14,7 @@ This lesson explores how to build such a dashboard for OA monitoring with
 technical publishing system: you write text, layout instructions and code in one plain-text
 file, and Quarto turns it into a finished document.
 
-This lesson is a domain-specific use case for people who have already taken
+This lesson is a domain-specific use case for learners who have already taken
 their first steps with R and RStudio, for example in [Library Carpentry: Introduction to R](https://librarycarpentry.github.io/lc-r/index.html),
 which ends with a short Quarto episode. It also works as an add-on to
 [Reproducible Publications with Quarto](https://carpentries-incubator.github.io/reproducible-publications-quarto/),

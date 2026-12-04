@@ -9,7 +9,7 @@ administrator rights, ask your IT department to install it for you.
 
 ### Installing R and RStudio
 
-To follow this lesson, you need to install R and RStudio. The lesson depends on R version 4.1 or newer. 
+To follow this lesson, you need to install R and RStudio. The lesson depends on **R version 4.1** or newer. 
 Please follow the Carpentries installation instructions for installing R and RStudio for your operating system:
 
 - [R/RStudio installation on Windows](https://carpentries.github.io/workshop-template/install_instructions/#r)
@@ -40,7 +40,7 @@ If you already have R and RStudio installed, please check if your R version is u
 
 ### Installing R Packages
 
-Please do this step even if you have used R and RStudio before, because packages may be missing or outdated. 
+**Please do this step even if you have used R and RStudio before, because packages may be missing or outdated.** 
 For this lesson we will install the R packages `tidyverse`, `DT`, `rmarkdown` and `knitr`. To install, copy 
 the following line into the Console pane in RStudio and wait until the process is complete:
 
