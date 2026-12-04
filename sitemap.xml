@@ -4,7 +4,13 @@
     <loc>https://doerners.github.io/oa_dashboards_quarto/01-intro-to-quarto-dashboards.html</loc>
   </url>
   <url>
+    <loc>https://doerners.github.io/oa_dashboards_quarto/02-dashboard-skeleton.html</loc>
+  </url>
+  <url>
     <loc>https://doerners.github.io/oa_dashboards_quarto/02-markdown.html</loc>
+  </url>
+  <url>
+    <loc>https://doerners.github.io/oa_dashboards_quarto/03-oa-data.html</loc>
   </url>
   <url>
     <loc>https://doerners.github.io/oa_dashboards_quarto/03-r-rstudio.html</loc>
@@ -13,7 +19,16 @@
     <loc>https://doerners.github.io/oa_dashboards_quarto/04-dashboard-skeleton.html</loc>
   </url>
   <url>
+    <loc>https://doerners.github.io/oa_dashboards_quarto/04-oa-content.html</loc>
+  </url>
+  <url>
     <loc>https://doerners.github.io/oa_dashboards_quarto/05-oa-data.html</loc>
+  </url>
+  <url>
+    <loc>https://doerners.github.io/oa_dashboards_quarto/05-styling.html</loc>
+  </url>
+  <url>
+    <loc>https://doerners.github.io/oa_dashboards_quarto/06-render-and-share.html</loc>
   </url>
   <url>
     <loc>https://doerners.github.io/oa_dashboards_quarto/06-value-boxes-and-plots.html</loc>
@@ -55,7 +70,13 @@
     <loc>https://doerners.github.io/oa_dashboards_quarto/instructor/01-intro-to-quarto-dashboards.html</loc>
   </url>
   <url>
+    <loc>https://doerners.github.io/oa_dashboards_quarto/instructor/02-dashboard-skeleton.html</loc>
+  </url>
+  <url>
     <loc>https://doerners.github.io/oa_dashboards_quarto/instructor/02-markdown.html</loc>
+  </url>
+  <url>
+    <loc>https://doerners.github.io/oa_dashboards_quarto/instructor/03-oa-data.html</loc>
   </url>
   <url>
     <loc>https://doerners.github.io/oa_dashboards_quarto/instructor/03-r-rstudio.html</loc>
@@ -64,7 +85,16 @@
     <loc>https://doerners.github.io/oa_dashboards_quarto/instructor/04-dashboard-skeleton.html</loc>
   </url>
   <url>
+    <loc>https://doerners.github.io/oa_dashboards_quarto/instructor/04-oa-content.html</loc>
+  </url>
+  <url>
     <loc>https://doerners.github.io/oa_dashboards_quarto/instructor/05-oa-data.html</loc>
+  </url>
+  <url>
+    <loc>https://doerners.github.io/oa_dashboards_quarto/instructor/05-styling.html</loc>
+  </url>
+  <url>
+    <loc>https://doerners.github.io/oa_dashboards_quarto/instructor/06-render-and-share.html</loc>
   </url>
   <url>
     <loc>https://doerners.github.io/oa_dashboards_quarto/instructor/06-value-boxes-and-plots.html</loc>

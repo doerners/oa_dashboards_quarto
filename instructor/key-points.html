@@ -40,7 +40,7 @@
     <div class="col-md-8">
       <div class="large-logo">
         <a href="index.html">
-        <img id="incubator-logo" alt="Lesson Description" src="../assets/images/incubator-logo.svg"></a>
+        <img id="incubator-logo" alt="This lesson explores how to build such a dashboard for OA monitoring with Quarto and the R programming language in RStudio. It is designed for library and information professionals in the open access field, such as OA monitoring, scholarly communication and publication services, who want to build a dashboard they can update themselves." src="../assets/images/incubator-logo.svg"></a>
 
         <span class="badge text-bg-danger">
           <abbr title="This lesson is in the pre-alpha phase, which means that it is in early development, but has not yet been taught.">
@@ -99,7 +99,7 @@
     </button>
     <div class="nav-logo">
       <a href="index.html">
-      <img class="small-logo" alt="Lesson Description" src="../assets/images/incubator-logo-sm.svg"></a>
+      <img class="small-logo" alt="This lesson explores how to build such a dashboard for OA monitoring with Quarto and the R programming language in RStudio. It is designed for library and information professionals in the open access field, such as OA monitoring, scholarly communication and publication services, who want to build a dashboard they can update themselves." src="../assets/images/incubator-logo-sm.svg"></a>
     </div>
     <div class="lesson-title-md">
       Open Access Monitoring Dashboards with Quarto
@@ -256,7 +256,7 @@
 <div class="accordion accordion-flush" id="accordionFlush3">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading3">
-        <a href="02-markdown.html">2. Introduction to Markdown</a>
+        <a href="02-dashboard-skeleton.html">2. Building the Dashboard Skeleton</a>
     </div>
 <!--/div.accordion-header-->
 
@@ -268,7 +268,7 @@
 <div class="accordion accordion-flush" id="accordionFlush4">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading4">
-        <a href="03-r-rstudio.html">3. Introduction to R and RStudio</a>
+        <a href="03-oa-data.html">3. Starting with OA Data</a>
     </div>
 <!--/div.accordion-header-->
 
@@ -280,7 +280,7 @@
 <div class="accordion accordion-flush" id="accordionFlush5">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading5">
-        <a href="04-dashboard-skeleton.html">4. Building the Dashboard Skeleton</a>
+        <a href="04-oa-content.html">4. Value Boxes and Plots</a>
     </div>
 <!--/div.accordion-header-->
 
@@ -292,7 +292,7 @@
 <div class="accordion accordion-flush" id="accordionFlush6">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading6">
-        <a href="05-oa-data.html">5. Starting with OA Data</a>
+        <a href="05-styling.html">5. Styling the Dashboard</a>
     </div>
 <!--/div.accordion-header-->
 
@@ -304,43 +304,7 @@
 <div class="accordion accordion-flush" id="accordionFlush7">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading7">
-        <a href="06-value-boxes-and-plots.html">6. Value Boxes and Plots</a>
-    </div>
-<!--/div.accordion-header-->
-
-  </div>
-<!--/div.accordion-item-->
-</div>
-<!--/div.accordion-flush-->
-
-<div class="accordion accordion-flush" id="accordionFlush8">
-  <div class="accordion-item">
-    <div class="accordion-header" id="flush-heading8">
-        <a href="07-interactive-table.html">7. An Interactive Table</a>
-    </div>
-<!--/div.accordion-header-->
-
-  </div>
-<!--/div.accordion-item-->
-</div>
-<!--/div.accordion-flush-->
-
-<div class="accordion accordion-flush" id="accordionFlush9">
-  <div class="accordion-item">
-    <div class="accordion-header" id="flush-heading9">
-        <a href="08-styling.html">8. Styling the Dashboard</a>
-    </div>
-<!--/div.accordion-header-->
-
-  </div>
-<!--/div.accordion-item-->
-</div>
-<!--/div.accordion-flush-->
-
-<div class="accordion accordion-flush" id="accordionFlush10">
-  <div class="accordion-item">
-    <div class="accordion-header" id="flush-heading10">
-        <a href="09-render-and-share.html">9. Rendering, Updating and Sharing</a>
+        <a href="06-render-and-share.html">6. Rendering, Updating and Sharing</a>
     </div>
 <!--/div.accordion-header-->
 
@@ -437,38 +401,7 @@ the document as a dashboard</li>
 cards; value boxes are special cards for a single number</li>
 <li>Markdown headings define the layout, code chunks produce the
 content</li>
-</ul></section><section id="02-markdown"><h2 class="section-heading"><a href="02-markdown.html">Introduction to Markdown</a></h2>
-<hr class="half-width">
-<ul>
-<li>Markdown is a lightweight plain-text syntax for formatting text;
-Quarto is built on it</li>
-<li>Headings and lists need a space after the symbol and an empty line
-before them; heading levels (<code>#</code>, <code>##</code>) will
-define pages, rows and columns in a dashboard</li>
-<li>Links use <code>[text](url)</code> and images use
-<code>![alt text](url)</code>
-</li>
-<li>
-<code>```r</code> displays highlighted code, <code>```{r}</code>
-runs it</li>
-</ul></section><section id="03-r-rstudio"><h2 class="section-heading"><a href="03-r-rstudio.html">Introduction to R and RStudio</a></h2>
-<hr class="half-width">
-<ul>
-<li>Only <code>```{r}</code> chunks are executed by Quarto, not
-<code>```r</code> ones; chunks generate dashboard content</li>
-<li>Objects are created with <code>&lt;-</code>, functions are called as
-<code>name(arguments)</code>, and vectors (<code>c()</code>) and data
-frames (<code>$</code> accesses a column) store several values</li>
-<li>Install packages once with <code>install.packages()</code> in the
-Console; load them in every session with <code>library()</code> inside
-the document</li>
-<li>The pipe <code>|&gt;</code> chains steps left to right instead of
-nesting functions</li>
-<li>
-<code>filter()</code>, <code>select()</code>, <code>mutate()</code>,
-<code>arrange()</code> and <code>group_by()</code> +
-<code>summarise()</code> cover most day-to-day data wrangling</li>
-</ul></section><section id="04-dashboard-skeleton"><h2 class="section-heading"><a href="04-dashboard-skeleton.html">Building the Dashboard Skeleton</a></h2>
+</ul></section><section id="02-dashboard-skeleton"><h2 class="section-heading"><a href="02-dashboard-skeleton.html">Building the Dashboard Skeleton</a></h2>
 <hr class="half-width">
 <ul>
 <li>Create a dashboard by setting <code>format: dashboard</code> in the
@@ -481,7 +414,7 @@ set their relative size</li>
 </li>
 <li>Every chunk’s output becomes a card; Markdown text and images go
 into <code>.card</code> divs</li>
-</ul></section><section id="05-oa-data"><h2 class="section-heading"><a href="05-oa-data.html">Starting with OA Data</a></h2>
+</ul></section><section id="03-oa-data"><h2 class="section-heading"><a href="03-oa-data.html">Starting with OA Data</a></h2>
 <hr class="half-width">
 <ul>
 <li>
@@ -493,7 +426,7 @@ give a general overview of a new dataset</li>
 <code>mutate()</code> adds or modifies a column</li>
 <li>
 <code>write_csv()</code> saves a data frame as a CSV file</li>
-</ul></section><section id="06-value-boxes-and-plots"><h2 class="section-heading"><a href="06-value-boxes-and-plots.html">Value Boxes and Plots</a></h2>
+</ul></section><section id="04-oa-content"><h2 class="section-heading"><a href="04-oa-content.html">Value Boxes and Plots</a></h2>
 <hr class="half-width">
 <ul>
 <li>
@@ -506,20 +439,7 @@ proportion of <code>TRUE</code> values</li>
 </li>
 <li>The same <code>group_by()</code> + <code>summarise()</code> +
 <code>ggplot()</code> pattern works for any grouping column</li>
-</ul></section><section id="07-interactive-table"><h2 class="section-heading"><a href="07-interactive-table.html">An Interactive Table</a></h2>
-<hr class="half-width">
-<ul>
-<li>Prepare the data frame first (<code>group_by()</code> +
-<code>summarise()</code> + <code>arrange()</code>), then display it</li>
-<li>
-<code>DT::datatable()</code> turns a data frame into a sortable,
-searchable table</li>
-<li>Arguments like <code>rownames</code>, <code>colnames</code> and
-<code>filter</code> adapt the table appearance</li>
-<li>
-<code>is.na()</code> finds missing values;
-<code>filter(!is.na(column))</code> removes them</li>
-</ul></section><section id="08-styling"><h2 class="section-heading"><a href="08-styling.html">Styling the Dashboard</a></h2>
+</ul></section><section id="05-styling"><h2 class="section-heading"><a href="05-styling.html">Styling the Dashboard</a></h2>
 <hr class="half-width">
 <ul>
 <li>Set <code>theme</code> and <code>logo</code> inside
@@ -538,7 +458,7 @@ colour</li>
 <li>
 <code>format(x, big.mark = ",")</code> adds thousands separators to
 numbers you display</li>
-</ul></section><section id="09-render-and-share"><h2 class="section-heading"><a href="09-render-and-share.html">Rendering, Updating and Sharing</a></h2>
+</ul></section><section id="06-render-and-share"><h2 class="section-heading"><a href="06-render-and-share.html">Rendering, Updating and Sharing</a></h2>
 <hr class="half-width">
 <ul>
 <li>
@@ -593,14 +513,14 @@ Quarto Pub or GitHub Pages</li>
   "inLanguage": "en",
   "dct:conformsTo": "https://bioschemas.org/profiles/LearningResource/1.0-RELEASE",
   "description": "A Carpentries Lesson teaching foundational data and coding skills to researchers worldwide",
-  "keywords": "open access, open access monitoring, dashboards, Quarto, R, lesson, The Carpentries",
+  "keywords": "open access, open access monitoring, scholarly communication, dashboards, Quarto, R, lesson, The Carpentries",
   "name": "Key Points",
   "creativeWorkStatus": "active",
   "url": "https://doerners.github.io/oa_dashboards_quarto/instructor/key-points.html",
   "identifier": "https://doerners.github.io/oa_dashboards_quarto/instructor/key-points.html",
   "dateCreated": "2026-11-16",
-  "dateModified": "2026-12-01",
-  "datePublished": "2026-12-01"
+  "dateModified": "2026-12-04",
+  "datePublished": "2026-12-04"
 }
 
   </script><script>

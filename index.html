@@ -25,7 +25,7 @@
     <div class="col-md-8">
       <div class="large-logo">
         <a href="index.html">
-        <img id="incubator-logo" alt="Lesson Description" src="assets/images/incubator-logo.svg"></a>
+        <img id="incubator-logo" alt="This lesson explores how to build such a dashboard for OA monitoring with Quarto and the R programming language in RStudio. It is designed for library and information professionals in the open access field, such as OA monitoring, scholarly communication and publication services, who want to build a dashboard they can update themselves." src="assets/images/incubator-logo.svg"></a>
 
         <span class="badge text-bg-danger">
           <abbr title="This lesson is in the pre-alpha phase, which means that it is in early development, but has not yet been taught.">
@@ -78,7 +78,7 @@
     </button>
     <div class="nav-logo">
       <a href="index.html">
-      <img class="small-logo" alt="Lesson Description" src="assets/images/incubator-logo-sm.svg"></a>
+      <img class="small-logo" alt="This lesson explores how to build such a dashboard for OA monitoring with Quarto and the R programming language in RStudio. It is designed for library and information professionals in the open access field, such as OA monitoring, scholarly communication and publication services, who want to build a dashboard they can update themselves." src="assets/images/incubator-logo-sm.svg"></a>
     </div>
     <div class="lesson-title-md">
       Open Access Monitoring Dashboards with Quarto
@@ -206,7 +206,8 @@
 
     <div id="flush-collapsecurrent" class="accordion-collapse collapse show" data-bs-parent="#accordionFlushcurrent">
       <div class="accordion-body">
-        <ul><li><a href="#getting-ready">Getting ready</a></li>
+        <ul><li><a href="#software-setup">Software Setup</a></li>
+<li><a href="#downloading-the-data">Downloading the Data</a></li>
         </ul></div><!--/div.accordion-body-->
     </div><!--/div.accordion-collapse-->
 
@@ -225,7 +226,7 @@
 <div class="accordion accordion-flush" id="accordionFlush3">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading3">
-        <a href="02-markdown.html">2. Introduction to Markdown</a>
+        <a href="02-dashboard-skeleton.html">2. Building the Dashboard Skeleton</a>
     </div><!--/div.accordion-header-->
 
   </div><!--/div.accordion-item-->
@@ -234,7 +235,7 @@
 <div class="accordion accordion-flush" id="accordionFlush4">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading4">
-        <a href="03-r-rstudio.html">3. Introduction to R and RStudio</a>
+        <a href="03-oa-data.html">3. Starting with OA Data</a>
     </div><!--/div.accordion-header-->
 
   </div><!--/div.accordion-item-->
@@ -243,7 +244,7 @@
 <div class="accordion accordion-flush" id="accordionFlush5">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading5">
-        <a href="04-dashboard-skeleton.html">4. Building the Dashboard Skeleton</a>
+        <a href="04-oa-content.html">4. Value Boxes and Plots</a>
     </div><!--/div.accordion-header-->
 
   </div><!--/div.accordion-item-->
@@ -252,7 +253,7 @@
 <div class="accordion accordion-flush" id="accordionFlush6">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading6">
-        <a href="05-oa-data.html">5. Starting with OA Data</a>
+        <a href="05-styling.html">5. Styling the Dashboard</a>
     </div><!--/div.accordion-header-->
 
   </div><!--/div.accordion-item-->
@@ -261,34 +262,7 @@
 <div class="accordion accordion-flush" id="accordionFlush7">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading7">
-        <a href="06-value-boxes-and-plots.html">6. Value Boxes and Plots</a>
-    </div><!--/div.accordion-header-->
-
-  </div><!--/div.accordion-item-->
-</div><!--/div.accordion-flush-->
-
-<div class="accordion accordion-flush" id="accordionFlush8">
-  <div class="accordion-item">
-    <div class="accordion-header" id="flush-heading8">
-        <a href="07-interactive-table.html">7. An Interactive Table</a>
-    </div><!--/div.accordion-header-->
-
-  </div><!--/div.accordion-item-->
-</div><!--/div.accordion-flush-->
-
-<div class="accordion accordion-flush" id="accordionFlush9">
-  <div class="accordion-item">
-    <div class="accordion-header" id="flush-heading9">
-        <a href="08-styling.html">8. Styling the Dashboard</a>
-    </div><!--/div.accordion-header-->
-
-  </div><!--/div.accordion-item-->
-</div><!--/div.accordion-flush-->
-
-<div class="accordion accordion-flush" id="accordionFlush10">
-  <div class="accordion-item">
-    <div class="accordion-header" id="flush-heading10">
-        <a href="09-render-and-share.html">9. Rendering, Updating and Sharing</a>
+        <a href="06-render-and-share.html">6. Rendering, Updating and Sharing</a>
     </div><!--/div.accordion-header-->
 
   </div><!--/div.accordion-item-->
@@ -366,52 +340,67 @@ answer questions like these for diverse audiences: for management, for
 funders and in negotiations with publishers. A spreadsheet or a one-off
 report answers them once. A <strong>dashboard that is generated from
 code</strong> answers them every time the data is updated.</p>
-<p>This workshop explores how to build such a dashboard for OA
-monitoring with <a href="https://quarto.org/" class="external-link">Quarto</a> and the <a href="https://www.r-project.org/" class="external-link">R programming language</a> in <a href="https://posit.co/download/rstudio-desktop/" class="external-link">RStudio</a>. Quarto is
+<p>This lesson explores how to build such a dashboard for OA monitoring
+with <a href="https://quarto.org/" class="external-link">Quarto</a> and the <a href="https://www.r-project.org/" class="external-link">R programming language</a> in <a href="https://posit.co/download/rstudio-desktop/" class="external-link">RStudio</a>. Quarto is
 an open-source scientific and technical publishing system: you write
 text, layout instructions and code in one plain-text file, and Quarto
 turns it into a finished document.</p>
-<p>The lesson is designed for <strong>library and information
-professionals who work with open access and scholarly
-communication</strong> and who have little or no programming experience.
-It combines programming and professional skills: learners build a
-dashboard step by step with code and all exercises are based on tasks
-and topics from OA practice.</p>
+<p>This lesson is a domain-specific use case for people who have already
+taken their first steps with R and RStudio, for example in <a href="https://librarycarpentry.github.io/lc-r/index.html" class="external-link">Library
+Carpentry: Introduction to R</a>, which ends with a short Quarto
+episode. It also works as an add-on to <a href="https://carpentries-incubator.github.io/reproducible-publications-quarto/" class="external-link">Reproducible
+Publications with Quarto</a>, with a focus on dashboards as output. It
+is designed for library and information professionals in the open access
+field, such as OA monitoring, scholarly communication and publication
+services, who want to build a dashboard they can update themselves.</p>
 <section><h2 class="section-heading" id="learning-objectives">Learning Objectives<a class="anchor" aria-label="anchor" href="#learning-objectives"></a></h2>
-<hr class="half-width"><p>By the end of this lesson, learners will be able to:</p>
-<ol style="list-style-type: decimal"><li>Describe what Quarto is, how a Quarto document is structured, and
-what a Quarto dashboard is used for in OA monitoring.</li>
-<li>Apply Markdown syntax to structure text and to define the pages,
-rows, columns and cards of a dashboard.</li>
-<li>Use R to load packages and data, filter publication records for one
-institution, and calculate OA indicators.</li>
-<li>Create value boxes and plots from calculated OA indicators as
-dashboard content.</li>
-<li>Create a searchable table.</li>
-<li>Use YAML syntax to style and customise the appearance of the
-dashboard.</li>
-<li>Render the dashboard, update it with new data and share it.</li>
-</ol><div id="prereq1" class="callout prereq">
+<hr class="half-width"><p>After completing this lesson, learners will be able to:</p>
+<ul><li>Explain why and when an OA monitoring dashboard is useful, and name
+the building blocks of a Quarto dashboard</li>
+<li>Build a dashboard skeleton with pages, rows, columns and cards,
+using headings and fenced divs</li>
+<li>Load OA data in R and calculate indicators</li>
+<li>Create value boxes, a bar chart and a searchable table</li>
+<li>Style the dashboard with a theme, a logo, consistent colors and
+number formats</li>
+<li>Render a self-contained HTML file, exchange the underlying data and
+choose a way to share the result</li>
+</ul><div id="prereq1" class="callout prereq">
 <div class="callout-square">
 <i class="callout-icon" data-feather="check"></i>
 </div>
 <span class="callout-header">Prerequisite</span>
 <div class="callout-inner">
 <div class="callout-content">
-<p>This training <strong>does not</strong> assume or require any
-prerequisite programming skills.</p>
-<p>You need a laptop on which you can install software. Please complete
-the <a href="index.html#setup">setup instructions</a> below
-<strong>before</strong> the workshop.</p>
-<p>The training builds on several software components (Markdown,
-R/RStudio, YAML, Quarto), but introduces them only at the minimum level
-needed to successfully build an OA dashboard in Quarto. If you would
-like a more thorough introduction to these topics, The Carpentries offer
-dedicated lessons, like:</p>
-<ul><li><a href="https://librarycarpentry.github.io/lc-r/" class="external-link">Introduction to
-R</a></li>
-<li><a href="https://carpentries-incubator.github.io/reproducible-publications-quarto/" class="external-link">Introduction
-to Reproducible Publications with Quarto</a></li>
+<p>Before the workshop, work through these lessons or check that you can
+already do what they teach:</p>
+<ul><li><a href="https://carpentries-incubator.github.io/markdown-intro/" class="external-link">Introduction
+to Markdown</a></li>
+<li><a href="https://librarycarpentry.github.io/lc-r/index.html" class="external-link">Introduction
+to R (Library Carpentry)</a></li>
+<li>Optional, if you want more on Quarto: <a href="https://carpentries-incubator.github.io/reproducible-publications-quarto/" class="external-link">Reproducible
+Publications with Quarto</a>
+</li>
+</ul><p>Not sure? Tick what you can do. If you tick fewer than six, we
+recommend working through the lessons above first.</p>
+<ul class="task-list"><li><label><input type="checkbox">I can open an RStudio project and
+create directories.</label></li>
+<li><label><input type="checkbox">I can install and load R
+packages.</label></li>
+<li><label><input type="checkbox">I can read a CSV file into R and
+look at its columns.</label></li>
+<li><label><input type="checkbox">I can use the pipe
+(<code>|&gt;</code>) with the dplyr functions <code>filter()</code>,
+<code>select()</code>, <code>mutate()</code>, <code>group_by()</code>
+and <code>summarize()</code>.</label></li>
+<li><label><input type="checkbox">I can create a bar chart with
+ggplot2.</label></li>
+<li><label><input type="checkbox">I can write Markdown: headings,
+lists, images and links.</label></li>
+<li><label><input type="checkbox">I can create a Quarto document in
+RStudio, add an R code chunk and render it to HTML.</label></li>
+<li><label><input type="checkbox">I can say what the YAML block at the
+top of a Quarto document does.</label></li>
 </ul></div>
 </div>
 </div>
@@ -419,30 +408,23 @@ to Reproducible Publications with Quarto</a></li>
 Place links that you need to refer to multiple times across pages here. Delete
 any links that you are not going to use.
  -->
-</section><section id="setup"><section><h2 class="section-heading" id="getting-ready">Getting ready<a class="anchor" aria-label="anchor" href="#getting-ready"></a></h2>
-<hr class="half-width"><p>You need to install R and RStudio and download a data file to follow
-this lesson.</p>
+</section><section id="setup"><section><h2 class="section-heading" id="software-setup">Software Setup<a class="anchor" aria-label="anchor" href="#software-setup"></a></h2>
+<hr class="half-width"><p>You need a laptop on which you can install software. If you do not
+have administrator rights, ask your IT department to install it for
+you.</p>
 <div class="section level3">
 <h3 id="installing-r-and-rstudio">Installing R and RStudio<a class="anchor" aria-label="anchor" href="#installing-r-and-rstudio"></a></h3>
-<p>You need R and RStudio installed and also need to be able to install
-R packages, create directories, and download files. To do this, please
-make sure you either have administrative rights for your computer or get
-help for the setup from an IT administrator at your institution.</p>
-<p>Several Carpentries lessons already rely on R and RStudio, please see
-<a href="https://carpentries.github.io/workshop-template/install_instructions/#r-1" class="external-link">this
-section of the workshop template</a> for instructions on installing
-R/RStudio for various operating systems.</p>
+<p>To follow this lesson, you need to install R and RStudio. The lesson
+depends on R version 4.1 or newer. Please follow the Carpentries
+installation instructions for installing R and RStudio for your
+operating system:</p>
 <ul><li><a href="https://carpentries.github.io/workshop-template/install_instructions/#r" class="external-link">R/RStudio
 installation on Windows</a></li>
 <li><a href="https://carpentries.github.io/workshop-template/install_instructions/#r" class="external-link">R/RStudio
 installation on MacOS</a></li>
 <li><a href="https://carpentries.github.io/workshop-template/install_instructions/#r" class="external-link">R/RStudio
 installation on Linux</a></li>
-</ul><p>R is the programming language we’ll use in this lesson to calculate
-metrics and create visualizations for the dashboard. RStudio is the
-integrated development environment (IDE) we’ll use in this lesson to
-interact with R and Quarto.</p>
-</div>
+</ul></div>
 <div class="section level3">
 <h3 id="installing-quarto">Installing Quarto<a class="anchor" aria-label="anchor" href="#installing-quarto"></a></h3>
 <blockquote>
@@ -453,10 +435,11 @@ user guide</a>).</p>
 </blockquote>
 <p><strong>You will not need to install Quarto separately</strong>
 unless you want to upgrade Quarto out of sync with the bundled version
-in RStudio. Quarto dashboards require Quarto 1.4 or newer. Recent
-RStudio versions bundle it. To check your version, open the Terminal tab
-in RStudio and type <code>quarto --version</code>. For this lesson we
-will use the bundled Quarto version.</p>
+in RStudio. However, Quarto dashboards require <strong>Quarto version
+1.4</strong> or newer.</p>
+<p>To check your Quarto version, open the Terminal tab in RStudio and
+type <code>quarto --version</code>. If your Quarto version is older than
+1.4, update RStudio or install Quarto from: <a href="https://quarto.org/docs/get-started/" class="external-link uri">https://quarto.org/docs/get-started/</a></p>
 </div>
 <div class="section level3">
 <h3 id="updating-r-and-rstudio">Updating R and RStudio<a class="anchor" aria-label="anchor" href="#updating-r-and-rstudio"></a></h3>
@@ -467,9 +450,9 @@ version is up to date:</p>
 <ul><li>When you open RStudio your R version will be printed in the console
 on the bottom left. Alternatively, you can type
 <code>sessionInfo()</code> into the console. If your R version is 4.6.2
-or later, you don’t need to update R for this lesson. If your version of
-R is older than that, download and install the latest version of R from
-the R project website <a href="https://cran.r-project.org/bin/windows/base/" class="external-link">for Windows</a>, <a href="https://cran.r-project.org/bin/macosx/" class="external-link">for MacOS</a>, or <a href="https://cran.r-project.org/bin/linux/" class="external-link">for Linux</a>.</li>
+or later, you do not need to update R for this lesson. If your version
+of R is older than that, download and install the latest version of R
+from the R project website <a href="https://cran.r-project.org/bin/windows/base/" class="external-link">for Windows</a>, <a href="https://cran.r-project.org/bin/macosx/" class="external-link">for MacOS</a>, or <a href="https://cran.r-project.org/bin/linux/" class="external-link">for Linux</a>.</li>
 <li>It is not necessary to remove old versions of R from your system,
 but if you wish to do so you can check <a href="https://cran.r-project.org/bin/windows/base/rw-FAQ.html#How-do-I-UNinstall-R_003f" class="external-link">How
 do I uninstall R?</a>
@@ -482,58 +465,68 @@ follow the instruction on screen. By default, RStudio will also
 automatically notify you of new versions every once in a while.</li>
 </ul></div>
 <div class="section level3">
-<h3 id="downloading-the-data">Downloading the data<a class="anchor" aria-label="anchor" href="#downloading-the-data"></a></h3>
-<p>Download the <a href="https://github.com/doerners/oa_dashboards_quarto/raw/refs/heads/main/data/jct_oal_TA_dataset.zip" class="external-link">dataset
-ZIP file</a>. Make a note of the location (i.e. the folder, your
-desktop) to which you saved the file.</p>
-<p>This file is a subset of the Journal Checker Tool articles file from
-the <em>OPENBIB: Selected curated open metadata based on OpenAlex</em>
-data set published on <a href="https://doi.org/10.5281/zenodo.15308680" class="external-link">Zenodo</a> under a CC0
-license.</p>
-<p>The data file was enhanced with open access related data from <a href="https://help.openalex.org/data/" class="external-link">OpenAlex</a> which are also
-available under a CC0 license.</p>
-<p>The compiled teaching dataset used in this lesson is a CSV formatted
-dataset containing the following variables:</p>
-<table class="table"><colgroup><col width="50%"><col width="50%"></colgroup><thead><tr><th>column name</th>
-<th>description</th>
-</tr></thead><tbody><tr><td>openalex_id</td>
-<td>article identifier given within the OpenAlex database</td>
-</tr><tr><td>doi</td>
-<td>digital object identifier of the article</td>
-</tr><tr><td>issn_l</td>
-<td>linking ISSN of the journal the article was published in</td>
-</tr><tr><td>ror</td>
-<td>Research Organisation Registry identifier of the corresponding
-author’s affiliated institution</td>
-</tr><tr><td>esac_id</td>
-<td>ESAC Registry identifier for the transformative agreement under
-which the article was published</td>
-</tr><tr><td>start_date</td>
-<td>transformative agreement term start date</td>
-</tr><tr><td>end_date</td>
-<td>transformative agreement term end date</td>
-</tr><tr><td>publication_date</td>
-<td>article publication date</td>
-</tr><tr><td>oa_status</td>
-<td>article open access status</td>
-</tr><tr><td>field</td>
-<td>primary subject field the article was assigned to based on the
-classification of OpenAlex</td>
-</tr><tr><td>domain</td>
-<td>primary subject domain the article was assigned to based on the
-classification of OpenAlex</td>
-</tr><tr><td>institution</td>
-<td>display name of the corresponding author’s affiliated
-institution</td>
-</tr><tr><td>publisher</td>
-<td>display name of the publisher the article was published by</td>
-</tr><tr><td>publication_year</td>
-<td>article publication year</td>
+<h3 id="installing-r-packages">Installing R Packages<a class="anchor" aria-label="anchor" href="#installing-r-packages"></a></h3>
+<p>Please do this step even if you have used R and RStudio before,
+because packages may be missing or outdated. For this lesson we will
+install the R packages <code>tidyverse</code>, <code>DT</code>,
+<code>rmarkdown</code> and <code>knitr</code>. To install, copy the
+following line into the Console pane in RStudio and wait until the
+process is complete:</p>
+<div class="codewrapper sourceCode" id="cb1">
+<h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">install.packages</span><span class="op">(</span><span class="fu">c</span><span class="op">(</span><span class="st">"tidyverse"</span>, <span class="st">"DT"</span>, <span class="st">"knitr"</span>, <span class="st">"rmarkdown"</span><span class="op">)</span><span class="op">)</span></span></code></pre>
+</div>
+</div>
+</section><section><h2 class="section-heading" id="downloading-the-data">Downloading the Data<a class="anchor" aria-label="anchor" href="#downloading-the-data"></a></h2>
+<hr class="half-width"><p>Download the <a href="https://github.com/doerners/oa_dashboards_quarto/raw/refs/heads/main/data/oa_data.zip" class="external-link">data
+ZIP file</a> and unzip it. Note the location (e.g., your desktop) where
+you saved the files.</p>
+<p>The unzipped <code>oa_data</code> folder contains two CSV files with
+open access data for two institutions: the University of Göttingen
+(<code>oa_data_ugoe.csv</code>) and Humboldt-Universität zu Berlin
+(<code>oa_data_hu.csv</code>). You will work with the first file
+throughout the lesson and use the second one at the end.</p>
+<p>The files are based on a subset of the Journal Checker Tool articles
+file from the <em>OPENBIB: Selected curated open metadata based on
+OpenAlex</em> data set, published on <a href="https://doi.org/10.5281/zenodo.15308680" class="external-link">Zenodo</a> under a CC0
+license. The data was enriched with open access information from <a href="https://help.openalex.org/data/" class="external-link">OpenAlex</a>, which is also
+available under a CC0 license. For this lesson, the data was cleaned so
+that each row is one article. Every article is covered by a
+transformative agreement. The numbers in this lesson are therefore
+examples and do not describe the complete publication output of an
+institution.</p>
+<p>Both files contain the following columns:</p>
+<table class="table"><colgroup><col width="15%"><col width="84%"></colgroup><thead><tr><th>Column</th>
+<th>Description</th>
+</tr></thead><tbody><tr><td><code>doi</code></td>
+<td>Digital Object Identifier (DOI) of the article</td>
+</tr><tr><td><code>issn_l</code></td>
+<td>Linking ISSN of the journal in which the article was published</td>
+</tr><tr><td><code>ror</code></td>
+<td>Research Organization Registry (ROR) identifier of the corresponding
+author’s institution</td>
+</tr><tr><td><code>institution</code></td>
+<td>Display name of the corresponding author’s institution</td>
+</tr><tr><td><code>esac_id</code></td>
+<td>ESAC Registry identifier of the transformative agreement under which
+the article was published</td>
+</tr><tr><td><code>publication_year</code></td>
+<td>Year in which the article was published</td>
+</tr><tr><td><code>publisher</code></td>
+<td>Display name of the publisher</td>
+</tr><tr><td><code>oa_status</code></td>
+<td>Open access status of the article (gold, hybrid, green, bronze,
+diamond or closed)</td>
+</tr><tr><td><code>field</code></td>
+<td>Primary subject field assigned by OpenAlex</td>
+</tr><tr><td><code>domain</code></td>
+<td>Primary subject domain assigned by OpenAlex</td>
 </tr></tbody></table><!--
 Place links that you need to refer to multiple times across pages here. Delete
 any links that you are not going to use.
- --></div>
-</section></section></main><nav class="bottom-pagination mx-md-4" aria-label="Next Chapter"><!-- content for small screens --><div class="d-block d-sm-block d-md-none">
+ --></section></section></main><nav class="bottom-pagination mx-md-4" aria-label="Next Chapter"><!-- content for small screens --><div class="d-block d-sm-block d-md-none">
         <a class="chapter-link float-end" href="01-intro-to-quarto-dashboards.html" rel="next">Next<i aria-hidden="true" class="small-arrow" data-feather="arrow-right"></i></a>
       </div>
       <!-- content for large screens -->
@@ -578,14 +571,14 @@ any links that you are not going to use.
   "inLanguage": "en",
   "dct:conformsTo": "https://bioschemas.org/profiles/LearningResource/1.0-RELEASE",
   "description": "A Carpentries Lesson teaching foundational data and coding skills to researchers worldwide",
-  "keywords": "open access, open access monitoring, dashboards, Quarto, R, lesson, The Carpentries",
+  "keywords": "open access, open access monitoring, scholarly communication, dashboards, Quarto, R, lesson, The Carpentries",
   "name": "Open Access Monitoring Dashboards with Quarto",
   "creativeWorkStatus": "active",
   "url": "https://doerners.github.io/oa_dashboards_quarto/index.html",
   "identifier": "https://doerners.github.io/oa_dashboards_quarto/index.html",
   "dateCreated": "2026-11-16",
-  "dateModified": "2026-12-01",
-  "datePublished": "2026-12-01"
+  "dateModified": "2026-12-04",
+  "datePublished": "2026-12-04"
 }
 
   </script><script>
