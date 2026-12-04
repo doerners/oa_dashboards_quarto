@@ -166,7 +166,7 @@ oa_df |>
   geom_col()
 ```
 
-<img src="fig/06-value-boxes-and-plots-rendered-unnamed-chunk-5-1.png" alt="" style="display: block; margin: auto;" />
+<img src="fig/04-oa-content-rendered-unnamed-chunk-5-1.png" alt="" style="display: block; margin: auto;" />
 
 The pipe `|>` feeds the counted data into `ggplot()` as its first argument, exactly like it fed
 data into `filter()` or `summarise()` before. Only after the `ggplot()` call do we switch to
@@ -209,7 +209,7 @@ oa_df |>
   labs(x = "Publication year", y = "Open access share (%)")
 ```
 
-<img src="fig/06-value-boxes-and-plots-rendered-unnamed-chunk-7-1.png" alt="" style="display: block; margin: auto;" />
+<img src="fig/04-oa-content-rendered-unnamed-chunk-7-1.png" alt="" style="display: block; margin: auto;" />
 
 Two details: `factor(publication_year)` tells R to treat each year as a category, so every bar gets
 its own label on the x axis. `labs()` sets readable axis labels; without it the axes would show
@@ -257,7 +257,7 @@ oa_df |>
   labs(x = "Domain", y = "Open access share (%)")
 ```
 
-<img src="fig/06-value-boxes-and-plots-rendered-unnamed-chunk-8-1.png" alt="" style="display: block; margin: auto;" />
+<img src="fig/04-oa-content-rendered-unnamed-chunk-8-1.png" alt="" style="display: block; margin: auto;" />
 
 The same `group_by()` + `summarise()` + `ggplot()` pattern works for any grouping column.
 :::::::::::::::::::::::::::::::::
