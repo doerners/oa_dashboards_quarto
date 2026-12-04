@@ -8,43 +8,49 @@ communication teams answer questions like these for diverse audiences: for manag
 in negotiations with publishers. A spreadsheet or a one-off report answers them once. A
 **dashboard that is generated from code** answers them every time the data is updated.
 
-This workshop explores how to build such a dashboard for OA monitoring with
+This lesson explores how to build such a dashboard for OA monitoring with
 [Quarto](https://quarto.org/) and the [R programming language](https://www.r-project.org/) in
 [RStudio](https://posit.co/download/rstudio-desktop/). Quarto is an open-source scientific and
 technical publishing system: you write text, layout instructions and code in one plain-text
 file, and Quarto turns it into a finished document.
 
-The lesson is designed for **library and information professionals who work with open access and scholarly communication** 
-and who have little or no programming experience. It combines programming and professional skills: 
-learners build a dashboard step by step with code and all exercises are based on tasks and topics from OA practice.
+This lesson is a domain-specific use case for people who have already taken
+their first steps with R and RStudio, for example in [Library Carpentry: Introduction to R](https://librarycarpentry.github.io/lc-r/index.html),
+which ends with a short Quarto episode. It also works as an add-on to
+[Reproducible Publications with Quarto](https://carpentries-incubator.github.io/reproducible-publications-quarto/),
+with a focus on dashboards as output. It is designed for library and information
+professionals in the open access field, such as OA monitoring, scholarly
+communication and publication services, who want to build a dashboard they can
+update themselves.
 
 ## Learning Objectives
 
-By the end of this lesson, learners will be able to:
+After completing this lesson, learners will be able to:
 
-1. Describe what Quarto is, how a Quarto document is structured, and what a Quarto dashboard is
-   used for in OA monitoring.
-2. Apply Markdown syntax to structure text and to define the pages, rows, columns and cards of a
-   dashboard.
-3. Use R to load packages and data, filter publication records for one institution, and
-   calculate OA indicators.
-4. Create value boxes and plots from calculated OA indicators as dashboard content.
-5. Create a searchable table.
-6. Use YAML syntax to style and customise the appearance of the dashboard.
-7. Render the dashboard, update it with new data and share it.
+- Explain why and when an OA monitoring dashboard is useful, and name the building blocks of a Quarto dashboard
+- Build a dashboard skeleton with pages, rows, columns and cards, using headings and fenced divs
+- Load OA data in R and calculate indicators
+- Create value boxes, a bar chart and a searchable table
+- Style the dashboard with a theme, a logo, consistent colors and number formats
+- Render a self-contained HTML file, exchange the underlying data and choose a way to share the result
 
 :::::: prereq
-This training **does not** assume or require any prerequisite programming skills.
+Before the workshop, work through these lessons or check that you can already do what they teach:
 
-You need a laptop on which you can install software. Please complete the
-[setup instructions](learners/setup.md) below **before** the workshop.
+- [Introduction to Markdown](https://carpentries-incubator.github.io/markdown-intro/)
+- [Introduction to R (Library Carpentry)](https://librarycarpentry.github.io/lc-r/index.html)
+- Optional, if you want more on Quarto: [Reproducible Publications with Quarto](https://carpentries-incubator.github.io/reproducible-publications-quarto/)
 
-The training builds on several software components (Markdown, R/RStudio, YAML, Quarto), but
-introduces them only at the minimum level needed to successfully build an OA dashboard in Quarto.
-If you would like a more thorough introduction to these topics, The Carpentries offer dedicated
-lessons, like:
+Not sure? Tick what you can do. If you tick fewer than six, we recommend
+working through the lessons above first.
 
-- [Introduction to R](https://librarycarpentry.github.io/lc-r/)
-- [Introduction to Reproducible Publications with Quarto](https://carpentries-incubator.github.io/reproducible-publications-quarto/)
+- [ ] I can open an RStudio project and create directories.
+- [ ] I can install and load R packages.
+- [ ] I can read a CSV file into R and look at its columns.
+- [ ] I can use the pipe (`|>`) with the dplyr functions `filter()`, `select()`, `mutate()`, `group_by()` and `summarize()`.
+- [ ] I can create a bar chart with ggplot2.
+- [ ] I can write Markdown: headings, lists, images and links.
+- [ ] I can create a Quarto document in RStudio, add an R code chunk and render it to HTML.
+- [ ] I can say what the YAML block at the top of a Quarto document does.
 :::::::::
 
