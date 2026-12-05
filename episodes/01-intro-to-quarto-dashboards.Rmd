@@ -39,7 +39,7 @@ read it at a glance instead of working through a long report. For open access
   rebuilt by hand.
 - **Adapting to local needs**: publishers offer dashboards too, but
   each one only shows that publisher's articles. A dashboard built from local 
-  data shows all publishers and agreements in one place and local needs can decide
+  data shows all publishers and agreements in one place. Local needs can decide 
   which numbers it shows and what it looks like.
 
 

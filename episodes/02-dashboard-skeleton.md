@@ -46,14 +46,18 @@ and turn it into a dashboard.
    again (for example your Documents folder) and click **Create Project**.
    RStudio now shows the project name in the top right corner.
 3. Click **File** > **New File** > **Quarto Document...**
-4. Enter the title "Open Access Monitoring Dashboard", leave the other fields as
-   they are and click **Create**.
+4. Enter the title "Open Access Monitoring Dashboard". Make sure that **Use visual markdown editor** is not checked, leave the other fields as they are
+   and click **Create**. 
 5. Save the file with **File** > **Save** as `oa_dashboard.qmd`. It now appears
    in the **Files** pane, in your project folder.
 6. Click the **Render** button and look at the result. This is an ordinary HTML
    document.
 7. In the YAML header, change `format: html` to `format: dashboard` and click
    **Render** again.
+   
+The rendered result opens in the **Viewer** pane or in a separate window, depending on
+your settings. A dashboard is easier to check in a separate window. Use the
+small gear icon next to the **Render** button to switch.
 
 The example text and the output of the code chunks now appear as cards in a
 dashboard layout. A dashboard is built from **cards**, and each piece of content
