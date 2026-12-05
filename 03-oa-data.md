@@ -58,7 +58,11 @@ Insert a new chunk (**Ctrl+Alt+I** / **Cmd+Option+I**). The first chunk loads
 the packages:
 
 ````markdown
-
+```r
+#| include: false
+library(tidyverse)
+library(DT)
+```
 ````
 
 
@@ -69,9 +73,12 @@ table. Run the chunk with the green play arrow.
 
 Insert a second chunk below it that reads the data:
 
-````markdown
-
-````
+`````markdown
+```r
+#| include: false
+oa_df <- read_csv("data/oa_data_ugoe.csv")
+```
+`````
 
 
 
@@ -93,9 +100,16 @@ title: "Open Access Monitoring Dashboard"
 format: dashboard
 ---
 
+```r
+#| include: false
+library(tidyverse)
+library(DT)
+```
 
-
-
+```r
+#| include: false
+oa_df <- read_csv("data/oa_data_ugoe.csv")
+```
 
 # Overview
 ````
