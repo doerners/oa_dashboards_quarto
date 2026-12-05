@@ -389,41 +389,41 @@
 <hr class="half-width">
 <ul>
 <li>Dashboards present key information at a glance, which is useful for
-OA monitoring, communicating with non-technical audiences, and staying
-up to date automatically</li>
+monitoring, communicating with non-technical audiences, supporting
+negotiations and staying up to date automatically</li>
 <li>A Quarto document has three main components: a YAML header, Markdown
 text and code chunks</li>
 <li>Setting <code>format: dashboard</code> in the YAML header renders
 the document as a dashboard</li>
 <li>A dashboard consists of a navigation bar, pages, rows, columns and
 cards; value boxes are special cards for a single number</li>
-<li>Markdown headings define the layout, code chunks produce the
-content</li>
+<li>A dashboard built from local data can be adapted to local needs</li>
 </ul></section><section id="02-dashboard-skeleton"><h2 class="section-heading"><a href="02-dashboard-skeleton.html">Building the Dashboard Skeleton</a></h2>
 <hr class="half-width">
 <ul>
-<li>Create a dashboard by setting <code>format: dashboard</code> in the
-YAML header</li>
+<li>A Quarto document becomes a dashboard when
+<code>format: dashboard</code> is set in the YAML header</li>
 <li>
 <code>#</code> creates a page, <code>##</code> a row,
 <code>###</code> a column; <code>height</code> and <code>width</code>
 set their relative size</li>
-<li>Value boxes are chunks with <code>#| content: valuebox</code>
+<li>Value boxes are code chunks with
+<code>#| content: valuebox</code>
 </li>
-<li>Every chunk’s output becomes a card; Markdown text and images go
-into <code>.card</code> divs</li>
+<li>The output of every code chunk becomes a card</li>
+<li>Markdown text and images go into fenced divs with the class
+<code>.card</code>
+</li>
 </ul></section><section id="03-oa-data"><h2 class="section-heading"><a href="03-oa-data.html">Starting with OA Data</a></h2>
 <hr class="half-width">
 <ul>
+<li>Setup chunks with <code>#| include: false</code> load packages and
+data without showing anything on the dashboard</li>
+<li>
+<code>read_csv()</code> reads a CSV file into a data frame</li>
 <li>
 <code>dim()</code>, <code>glimpse()</code> and <code>count()</code>
-give a general overview of a new dataset</li>
-<li>
-<code>filter()</code> narrows the data to the rows you need</li>
-<li>
-<code>mutate()</code> adds or modifies a column</li>
-<li>
-<code>write_csv()</code> saves a data frame as a CSV file</li>
+give a first overview of a dataset</li>
 </ul></section><section id="04-oa-content"><h2 class="section-heading"><a href="04-oa-content.html">Value Boxes and Plots</a></h2>
 <hr class="half-width">
 <ul>
@@ -517,8 +517,8 @@ Quarto Pub or GitHub Pages</li>
   "url": "https://doerners.github.io/oa_dashboards_quarto/key-points.html",
   "identifier": "https://doerners.github.io/oa_dashboards_quarto/key-points.html",
   "dateCreated": "2026-11-16",
-  "dateModified": "2026-12-04",
-  "datePublished": "2026-12-04"
+  "dateModified": "2026-12-05",
+  "datePublished": "2026-12-05"
 }
 
   </script><script>

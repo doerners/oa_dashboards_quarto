@@ -123,7 +123,7 @@
     <a id="search-button-nav" class="btn btn-primary" href="aio.html" role="button" aria-label="Search the All In One page">Search the All In One page</a>
   </div><!--/div.container-fluid -->
 </nav><aside class="col-md-12 lesson-progress"><div class="progress incubator">
-    <div class="progress-bar incubator" role="progressbar" style="width: 9%" aria-valuenow="9" aria-valuemin="0" aria-valuemax="100" aria-label="Lesson Progress">9%</div>
+    <div class="progress-bar incubator" role="progressbar" style="width: 8%" aria-valuenow="8" aria-valuemin="0" aria-valuemax="100" aria-label="Lesson Progress">8%</div>
   </div>
 </aside><div class="container">
       <div class="row">
@@ -228,12 +228,12 @@
     <div id="flush-collapsecurrent" class="accordion-collapse collapse show" data-bs-parent="#accordionFlushcurrent">
       <div class="accordion-body">
         <ul><li><a href="#why-build-a-skeleton-first">Why build a skeleton first?</a></li>
-<li><a href="#turning-your-document-into-a-dashboard">Turning your document into a dashboard</a></li>
+<li><a href="#creating-the-dashboard-document">Creating the dashboard document</a></li>
 <li><a href="#pages">Pages</a></li>
 <li><a href="#rows">Rows</a></li>
 <li><a href="#value-boxes">Value boxes</a></li>
 <li><a href="#columns-and-cards">Columns and cards</a></li>
-<li><a href="#a-card-with-an-image-and-text">A card with an image and text</a></li>
+<li><a href="#fenced-divs-for-text-and-images">Fenced divs for text and images</a></li>
 <li><a href="#a-second-page">A second page</a></li>
         </ul></div><!--/div.accordion-body-->
     </div><!--/div.accordion-collapse-->
@@ -349,7 +349,7 @@
       </div>
     </nav><main id="main-content" class="main-content"><div class="container lesson-content">
         <h1>Building the Dashboard Skeleton</h1>
-        <p>Last updated on 2026-12-04 |
+        <p>Last updated on 2026-12-05 |
 
         <a href="https://github.com/doerners/oa_dashboards_quarto/edit/main/episodes/02-dashboard-skeleton.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 
@@ -372,7 +372,7 @@
 <li>How do you combine pages, rows and columns to lay out a
 dashboard?</li>
 <li>How do you create value boxes and a card with an image?</li>
-<li>How do you check that the structure works before adding real
+<li>How do you check that the structure works before adding
 content?</li>
 </ul></div>
 </div>
@@ -381,9 +381,10 @@ content?</li>
 <div class="card-body">
 <div class="inner bordered">
 <h3 class="card-title">Objectives</h3>
-<ul><li>Turn an existing Quarto document into a dashboard</li>
+<ul><li>Create a Quarto document and turn it into a dashboard</li>
 <li>Use Markdown headings to define pages, rows and columns</li>
 <li>Create value boxes with placeholder values</li>
+<li>Distinguish code chunks from fenced divs</li>
 <li>Add a card with an image and text using Markdown</li>
 <li>Render the dashboard and confirm its structure before adding actual
 content</li>
@@ -393,15 +394,15 @@ content</li>
 </div>
 </div>
 <section><h2 class="section-heading" id="why-build-a-skeleton-first">Why build a skeleton first?<a class="anchor" aria-label="anchor" href="#why-build-a-skeleton-first"></a></h2>
-<hr class="half-width"><p>Before we add real-world data, we build a dashboard
+<hr class="half-width"><p>Before we add real data, we build a dashboard
 <strong>skeleton</strong>: a dashboard that already has its complete
 structure (two pages, rows, columns, value boxes and cards) but only
-placeholder content. This has two advantages. You can focus entirely on
-getting the <em>layout</em> right, without debugging data or code at the
-same time. And once the skeleton renders correctly, later episodes can
-focus on creating the content.</p>
+placeholder content. This lets us focus on getting the <em>layout</em>
+right, without debugging data or code at the same time. Once the
+skeleton renders correctly, later episodes can focus on creating the
+content.</p>
 <p>The finished skeleton will have the following elements:</p>
-<table class="table"><colgroup><col width="30%"><col width="25%"><col width="45%"></colgroup><thead><tr><th>Page</th>
+<table class="table"><colgroup><col width="12%"><col width="5%"><col width="82%"></colgroup><thead><tr><th>Page</th>
 <th>Row</th>
 <th>Content</th>
 </tr></thead><tbody><tr><td>Overview</td>
@@ -410,27 +411,44 @@ focus on creating the content.</p>
 Open Access Share</td>
 </tr><tr><td>Overview</td>
 <td>Row 2</td>
-<td>left column: a chart card; right column: a card with an image and
-text</td>
+<td>left column: a chart card; right column: a card with an image</td>
 </tr><tr><td>Publications</td>
 <td>Row 1</td>
 <td>a card for a table</td>
-</tr></tbody></table></section><section><h2 class="section-heading" id="turning-your-document-into-a-dashboard">Turning your document into a dashboard<a class="anchor" aria-label="anchor" href="#turning-your-document-into-a-dashboard"></a></h2>
-<hr class="half-width"><p>You already have a Quarto document from the previous episode. A
-dashboard is the same kind of file with a different output format, so we
-keep the file and only change what it produces.</p>
-<ol style="list-style-type: decimal"><li>Open your Quarto document in RStudio (if it is not open yet,
-double-click it in the <code>Files</code> pane)</li>
-<li>In the YAML header, change <code>format: html</code> to
-<code>format: dashboard</code>
+</tr></tbody></table></section><section><h2 class="section-heading" id="creating-the-dashboard-document">Creating the dashboard document<a class="anchor" aria-label="anchor" href="#creating-the-dashboard-document"></a></h2>
+<hr class="half-width"><p>We start by creating an RStudio project. Inside it, we create a
+Quarto document and turn it into a dashboard.</p>
+<ol style="list-style-type: decimal"><li>Click <strong>File</strong> &gt; <strong>New Project…</strong> &gt;
+<strong>New Directory</strong> &gt; <strong>New Project</strong>.</li>
+<li>Enter <code>oa-dashboard</code> as the directory name, choose a
+location you can find again (for example your Documents folder) and
+click <strong>Create Project</strong>. RStudio now shows the project
+name in the top right corner.</li>
+<li>Click <strong>File</strong> &gt; <strong>New File</strong> &gt;
+<strong>Quarto Document…</strong>
 </li>
-<li>Click <code>Render</code> and look at the result</li>
-</ol><p>Quarto now shows the same example text and the output of the code
-chunks as cards in a dashboard layout. A dashboard is built from
+<li>Enter the title “Open Access Monitoring Dashboard”. Make sure that
+<strong>Use visual markdown editor</strong> is not checked, leave the
+other fields as they are and click <strong>Create</strong>.</li>
+<li>Save the file with <strong>File</strong> &gt; <strong>Save</strong>
+as <code>oa_dashboard.qmd</code>. It now appears in the
+<strong>Files</strong> pane, in your project folder.</li>
+<li>Click the <strong>Render</strong> button and look at the result.
+This is an ordinary HTML document.</li>
+<li>In the YAML header, change <code>format: html</code> to
+<code>format: dashboard</code> and click <strong>Render</strong>
+again.</li>
+</ol><p>The rendered result opens in the <strong>Viewer</strong> pane or in a
+separate window, depending on your settings. A dashboard is easier to
+check in a separate window. Use the small gear icon next to the
+<strong>Render</strong> button to switch.</p>
+<p>The example text and the output of the code chunks now appear as
+cards in a dashboard layout. A dashboard is built from
 <strong>cards</strong>, and each piece of content ends up in one of
-them. To build our OA monitoring dashboard, we start with an empty
-document. Delete all content below the YAML header.</p>
-<p>Your file should now look like this:</p>
+them.</p>
+<p>To build our OA monitoring dashboard, we start with an empty
+document. Delete all content below the YAML header. The file should now
+look like this:</p>
 <div class="codewrapper sourceCode" id="cb1">
 <h3 class="code-label">YAML<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
@@ -440,18 +458,18 @@ document. Delete all content below the YAML header.</p>
 <span id="cb1-4"><a href="#cb1-4" tabindex="-1" aria-label="code-block-1-4"></a><span class="pp">---</span></span></code></pre>
 </div>
 </section><section><h2 class="section-heading" id="pages">Pages<a class="anchor" aria-label="anchor" href="#pages"></a></h2>
-<hr class="half-width"><p>A level 1 heading creates a page, shown as a tab in the navigation
-bar. We create our first page called “Overview” below the YAML
-header:</p>
+<hr class="half-width"><p>A level 1 Markdown heading creates a page, shown as a tab in the
+navigation bar. We create our first page, called “Overview”, below the
+YAML header:</p>
 <div class="codewrapper sourceCode" id="cb2">
 <h3 class="code-label">MARKDOWN<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
 <pre class="sourceCode markdown" tabindex="0"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" tabindex="-1" aria-label="code-block-2-1"></a><span class="fu"># Overview</span></span></code></pre>
 </div>
 </section><section><h2 class="section-heading" id="rows">Rows<a class="anchor" aria-label="anchor" href="#rows"></a></h2>
-<hr class="half-width"><p>Within a page, level 2 headings create rows. Add one, and control how
-much vertical space it takes with the <code>height</code> attribute in
-curly brackets:</p>
+<hr class="half-width"><p>Within a page, level 2 Markdown headings create rows. Add one, and
+control how much vertical space it takes with the <code>height</code>
+attribute in curly brackets:</p>
 <div class="codewrapper sourceCode" id="cb3">
 <h3 class="code-label">MARKDOWN<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
@@ -463,9 +481,10 @@ curly brackets:</p>
 not print it. What creates a row is the heading <em>level</em>
 (<code>##</code>) together with the dashboard’s orientation. You could
 write <code>## Anything</code> and get the same result, but writing
-“Row” or “Column” makes the file easier to read. <code>height</code>
-only matters relative to <em>other</em> rows on the same page, so it
-will start to have a visible effect once we add a second row.</p>
+“Row” or “Column” makes the file clearer for people to read.</p>
+<p>The <code>height</code> attribute only matters relative to the
+<em>other</em> rows on the same page, so it shows its effect once we add
+a second row.</p>
 <div id="an-empty-row-shows-nothing" class="callout">
 <div class="callout-square">
 <i class="callout-icon" data-feather="bell"></i>
@@ -474,19 +493,20 @@ will start to have a visible effect once we add a second row.</p>
 <div id="an-empty-row-shows-nothing" class="callout-inner">
 <h3 class="callout-title">An empty row shows nothing</h3>
 <div class="callout-content">
-<p>A row without content is not displayed. If you render now, you will
-not see any change. Rows only appear once you put something inside
-them.</p>
+<p>A row without content is not displayed. Click <strong>Render</strong>
+to try it: you will not see any change yet. Rows only appear once
+something is inside them.</p>
 </div>
 </div>
 </div>
 </section><section><h2 class="section-heading" id="value-boxes">Value boxes<a class="anchor" aria-label="anchor" href="#value-boxes"></a></h2>
 <hr class="half-width"><p>We want to fill our first row with three value boxes. A value box is
-a code chunk with the chunk option <code>#| content: valuebox</code>.
-Chunk options are special comment lines starting with <code>#|</code> at
-the very top of a chunk. Each sets one <code>key: value</code> pair.
-Here, <code>title</code>, <code>icon</code> and <code>color</code> style
-the box:</p>
+a special card that displays a single number. In a Quarto dashboard, it
+is created by a code chunk with the chunk option
+<code>#| content: valuebox</code>. Chunk options are special comment
+lines starting with <code>#|</code> at the very top of a chunk. Each
+sets one <code>key: value</code> pair.</p>
+<p>We start with one value box below the row heading:</p>
 <div class="codewrapper sourceCode" id="cb4">
 <h3 class="code-label">MARKDOWN<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
@@ -501,43 +521,51 @@ the box:</p>
 <span id="cb4-9"><a href="#cb4-9" tabindex="-1" aria-label="code-block-4-9"></a><span class="in">#| color: primary</span></span>
 <span id="cb4-10"><a href="#cb4-10" tabindex="-1" aria-label="code-block-4-10"></a></span>
 <span id="cb4-11"><a href="#cb4-11" tabindex="-1" aria-label="code-block-4-11"></a><span class="in">"1,234"</span></span>
-<span id="cb4-12"><a href="#cb4-12" tabindex="-1" aria-label="code-block-4-12"></a><span class="in">```</span></span>
-<span id="cb4-13"><a href="#cb4-13" tabindex="-1" aria-label="code-block-4-13"></a></span>
-<span id="cb4-14"><a href="#cb4-14" tabindex="-1" aria-label="code-block-4-14"></a><span class="in">```{r}</span></span>
-<span id="cb4-15"><a href="#cb4-15" tabindex="-1" aria-label="code-block-4-15"></a><span class="in">#| content: valuebox</span></span>
-<span id="cb4-16"><a href="#cb4-16" tabindex="-1" aria-label="code-block-4-16"></a><span class="in">#| title: "Open Access Publications"</span></span>
-<span id="cb4-17"><a href="#cb4-17" tabindex="-1" aria-label="code-block-4-17"></a><span class="in">#| icon: unlock</span></span>
-<span id="cb4-18"><a href="#cb4-18" tabindex="-1" aria-label="code-block-4-18"></a><span class="in">#| color: success</span></span>
-<span id="cb4-19"><a href="#cb4-19" tabindex="-1" aria-label="code-block-4-19"></a></span>
-<span id="cb4-20"><a href="#cb4-20" tabindex="-1" aria-label="code-block-4-20"></a><span class="in">"765"</span></span>
-<span id="cb4-21"><a href="#cb4-21" tabindex="-1" aria-label="code-block-4-21"></a><span class="in">```</span></span>
-<span id="cb4-22"><a href="#cb4-22" tabindex="-1" aria-label="code-block-4-22"></a></span>
-<span id="cb4-23"><a href="#cb4-23" tabindex="-1" aria-label="code-block-4-23"></a><span class="in">```{r}</span></span>
-<span id="cb4-24"><a href="#cb4-24" tabindex="-1" aria-label="code-block-4-24"></a><span class="in">#| content: valuebox</span></span>
-<span id="cb4-25"><a href="#cb4-25" tabindex="-1" aria-label="code-block-4-25"></a><span class="in">#| title: "Open Access Share"</span></span>
-<span id="cb4-26"><a href="#cb4-26" tabindex="-1" aria-label="code-block-4-26"></a><span class="in">#| icon: percent</span></span>
-<span id="cb4-27"><a href="#cb4-27" tabindex="-1" aria-label="code-block-4-27"></a><span class="in">#| color: warning</span></span>
-<span id="cb4-28"><a href="#cb4-28" tabindex="-1" aria-label="code-block-4-28"></a></span>
-<span id="cb4-29"><a href="#cb4-29" tabindex="-1" aria-label="code-block-4-29"></a><span class="in">"62%"</span></span>
-<span id="cb4-30"><a href="#cb4-30" tabindex="-1" aria-label="code-block-4-30"></a><span class="in">```</span></span></code></pre>
+<span id="cb4-12"><a href="#cb4-12" tabindex="-1" aria-label="code-block-4-12"></a><span class="in">```</span></span></code></pre>
 </div>
-<p>The last line of each chunk is the value that the box displays. For
-now, these are placeholder texts in quotation marks; in a later episode
-we replace them with calculated values.</p>
-<p>Click <strong>Render</strong>. You should see three value boxes on
-the “Overview” page.</p>
-<div id="icons-and-colours" class="callout">
+<p>The chunk options <code>title</code>, <code>icon</code> and
+<code>color</code> style the box. The last line of the chunk is the
+value that the box displays. For now, this is a placeholder text in
+quotation marks; in a later episode we replace it with a calculated
+value.</p>
+<p>Click <strong>Render</strong>. You should see one value box on the
+“Overview” page.</p>
+<p>Now we add the other two value boxes below:</p>
+<div class="codewrapper sourceCode" id="cb5">
+<h3 class="code-label">MARKDOWN<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode markdown" tabindex="0"><code class="sourceCode markdown"><span id="cb5-1"><a href="#cb5-1" tabindex="-1" aria-label="code-block-5-1"></a><span class="in">```{r}</span></span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1" aria-label="code-block-5-2"></a><span class="in">#| content: valuebox</span></span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1" aria-label="code-block-5-3"></a><span class="in">#| title: "Open Access Publications"</span></span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1" aria-label="code-block-5-4"></a><span class="in">#| icon: unlock</span></span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1" aria-label="code-block-5-5"></a><span class="in">#| color: success</span></span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1" aria-label="code-block-5-6"></a></span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1" aria-label="code-block-5-7"></a><span class="in">"765"</span></span>
+<span id="cb5-8"><a href="#cb5-8" tabindex="-1" aria-label="code-block-5-8"></a><span class="in">```</span></span>
+<span id="cb5-9"><a href="#cb5-9" tabindex="-1" aria-label="code-block-5-9"></a></span>
+<span id="cb5-10"><a href="#cb5-10" tabindex="-1" aria-label="code-block-5-10"></a><span class="in">```{r}</span></span>
+<span id="cb5-11"><a href="#cb5-11" tabindex="-1" aria-label="code-block-5-11"></a><span class="in">#| content: valuebox</span></span>
+<span id="cb5-12"><a href="#cb5-12" tabindex="-1" aria-label="code-block-5-12"></a><span class="in">#| title: "Open Access Share"</span></span>
+<span id="cb5-13"><a href="#cb5-13" tabindex="-1" aria-label="code-block-5-13"></a><span class="in">#| icon: percent</span></span>
+<span id="cb5-14"><a href="#cb5-14" tabindex="-1" aria-label="code-block-5-14"></a><span class="in">#| color: warning</span></span>
+<span id="cb5-15"><a href="#cb5-15" tabindex="-1" aria-label="code-block-5-15"></a></span>
+<span id="cb5-16"><a href="#cb5-16" tabindex="-1" aria-label="code-block-5-16"></a><span class="in">"62"</span></span>
+<span id="cb5-17"><a href="#cb5-17" tabindex="-1" aria-label="code-block-5-17"></a><span class="in">```</span></span></code></pre>
+</div>
+<p>Render again. You should see three value boxes next to each
+other.</p>
+<div id="icons-and-colors" class="callout">
 <div class="callout-square">
 <i class="callout-icon" data-feather="bell"></i>
 </div>
 <span class="callout-header">Callout</span>
-<div id="icons-and-colours" class="callout-inner">
-<h3 class="callout-title">Icons and colours</h3>
+<div id="icons-and-colors" class="callout-inner">
+<h3 class="callout-title">Icons and colors</h3>
 <div class="callout-content">
 <p>The <code>icon</code> option accepts any name from the <a href="https://icons.getbootstrap.com/" class="external-link">Bootstrap Icons</a> library.
 Browse it, find an icon that fits and use its name, for example
 <code>icon: unlock</code>. The <code>color</code> option accepts a set
-of colour names (<code>primary</code>, <code>success</code>,
+of color names (<code>primary</code>, <code>success</code>,
 <code>warning</code>, …) that we meet again in the styling episode. For
 all value box options, see <a href="https://quarto.org/docs/dashboards/data-display.html#value-boxes" class="external-link">Dashboard
 Data Display</a> in the Quarto documentation.</p>
@@ -545,62 +573,76 @@ Data Display</a> in the Quarto documentation.</p>
 </div>
 </div>
 </section><section><h2 class="section-heading" id="columns-and-cards">Columns and cards<a class="anchor" aria-label="anchor" href="#columns-and-cards"></a></h2>
-<hr class="half-width"><p>A level 3 heading (<code>###</code>) nested below a level 2 heading
-splits that row into <strong>columns</strong>. Add a second row with two
-columns. The left column gets a placeholder for our chart. Remember:
-every code chunk’s output automatically becomes its own card, and a
-chunk option <code>title</code> gives the card a title:</p>
-<div class="codewrapper sourceCode" id="cb5">
-<h3 class="code-label">MARKDOWN<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
-</h3>
-<pre class="sourceCode markdown" tabindex="0"><code class="sourceCode markdown"><span id="cb5-1"><a href="#cb5-1" tabindex="-1" aria-label="code-block-5-1"></a><span class="fu">## Row {height="80%"}</span></span>
-<span id="cb5-2"><a href="#cb5-2" tabindex="-1" aria-label="code-block-5-2"></a></span>
-<span id="cb5-3"><a href="#cb5-3" tabindex="-1" aria-label="code-block-5-3"></a><span class="fu">### Column {width="65%"}</span></span>
-<span id="cb5-4"><a href="#cb5-4" tabindex="-1" aria-label="code-block-5-4"></a></span>
-<span id="cb5-5"><a href="#cb5-5" tabindex="-1" aria-label="code-block-5-5"></a><span class="in">```{r}</span></span>
-<span id="cb5-6"><a href="#cb5-6" tabindex="-1" aria-label="code-block-5-6"></a><span class="in">#| title: "Open Access Share by Publication Year"</span></span>
-<span id="cb5-7"><a href="#cb5-7" tabindex="-1" aria-label="code-block-5-7"></a></span>
-<span id="cb5-8"><a href="#cb5-8" tabindex="-1" aria-label="code-block-5-8"></a><span class="in">"The chart will go here."</span></span>
-<span id="cb5-9"><a href="#cb5-9" tabindex="-1" aria-label="code-block-5-9"></a><span class="in">```</span></span></code></pre>
-</div>
-<p>The <code>width</code> attribute works for columns like
-<code>height</code> does for rows. When you click
-<strong>Render</strong> you should see a wide card with your placeholder
-text below the value boxes.</p>
-</section><section><h2 class="section-heading" id="a-card-with-an-image-and-text">A card with an image and text<a class="anchor" aria-label="anchor" href="#a-card-with-an-image-and-text"></a></h2>
-<hr class="half-width"><p>Cards are not limited to code output. A card that contains Markdown
-is created with a <code>.card</code> div: a block that starts and ends
-with three colons. You have already learned the image syntax in the
-Markdown episode. We now add a <code>.card</code> div to the right
-column with an image taken from the German Open Access Monitor,
-including alt text:</p>
+<hr class="half-width"><p>A level 3 Markdown heading (<code>###</code>) nested below a level 2
+heading splits that row into <strong>columns</strong>. We add a second
+row with two columns. The row takes the remaining 80% of the vertical
+space. Like <code>height</code> for rows, the <code>width</code>
+attribute controls how much horizontal space a column takes, relative to
+the other columns in the same row. The left column takes 65% of the
+width and gets a placeholder for our chart. Remember: the output of
+every code chunk becomes its own card, and the chunk option
+<code>title</code> gives the card a title:</p>
 <div class="codewrapper sourceCode" id="cb6">
 <h3 class="code-label">MARKDOWN<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
-<pre class="sourceCode markdown" tabindex="0"><code class="sourceCode markdown"><span id="cb6-1"><a href="#cb6-1" tabindex="-1" aria-label="code-block-6-1"></a><span class="fu">### Column {width="35%"}</span></span>
+<pre class="sourceCode markdown" tabindex="0"><code class="sourceCode markdown"><span id="cb6-1"><a href="#cb6-1" tabindex="-1" aria-label="code-block-6-1"></a><span class="fu">## Row {height="80%"}</span></span>
 <span id="cb6-2"><a href="#cb6-2" tabindex="-1" aria-label="code-block-6-2"></a></span>
-<span id="cb6-3"><a href="#cb6-3" tabindex="-1" aria-label="code-block-6-3"></a>::: {.card title="Creative Commons Licences"}</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1" aria-label="code-block-6-3"></a><span class="fu">### Column {width="65%"}</span></span>
 <span id="cb6-4"><a href="#cb6-4" tabindex="-1" aria-label="code-block-6-4"></a></span>
-<span id="cb6-5"><a href="#cb6-5" tabindex="-1" aria-label="code-block-6-5"></a>!<span class="co">[</span><span class="ot">CC Licences per OA Status, source: [German Open Access Monitor](https://open-access-monitor.de/open-access)</span><span class="co">](fig/oam_cc_licences.png)</span></span>
-<span id="cb6-6"><a href="#cb6-6" tabindex="-1" aria-label="code-block-6-6"></a></span>
-<span id="cb6-7"><a href="#cb6-7" tabindex="-1" aria-label="code-block-6-7"></a>:::</span></code></pre>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1" aria-label="code-block-6-5"></a><span class="in">```{r}</span></span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1" aria-label="code-block-6-6"></a><span class="in">#| title: "Open Access Share by Publication Year"</span></span>
+<span id="cb6-7"><a href="#cb6-7" tabindex="-1" aria-label="code-block-6-7"></a></span>
+<span id="cb6-8"><a href="#cb6-8" tabindex="-1" aria-label="code-block-6-8"></a><span class="in">"The chart will go here."</span></span>
+<span id="cb6-9"><a href="#cb6-9" tabindex="-1" aria-label="code-block-6-9"></a><span class="in">```</span></span></code></pre>
 </div>
-<p>Render again. The page now has two rows, and the second row has two
-columns side by side.</p>
-</section><section><h2 class="section-heading" id="a-second-page">A second page<a class="anchor" aria-label="anchor" href="#a-second-page"></a></h2>
-<hr class="half-width"><p>Now we want to add our second page “Publications” with one
-placeholder card for the table we build later:</p>
+<p>Click <strong>Render</strong>. You should see a wide card with the
+placeholder text below the value boxes.</p>
+</section><section><h2 class="section-heading" id="fenced-divs-for-text-and-images">Fenced divs for text and images<a class="anchor" aria-label="anchor" href="#fenced-divs-for-text-and-images"></a></h2>
+<hr class="half-width"><p>So far, every card in our dashboard came from a code chunk. But some
+content does not need to be produced by code, such as explanatory text,
+images or links. We write that content in Markdown and wrap it in a
+so-called <strong>fenced div</strong>.</p>
+<p>A fenced div is a region of content wrapped by lines of <strong>at
+least three colons</strong>. After the opening colons, we can attach a
+class or other attributes in curly brackets. The div ends with another
+line of at least three colons.</p>
+<p>In a Quarto dashboard, the class <code>.card</code> turns the wrapped
+content into a card, and the attribute <code>title</code> gives it a
+title.</p>
+<p>We add a fenced div to the right column, which takes the remaining
+35% of the width. Inside the div we add an image with the Markdown
+syntax <code>![alt text](address)</code>. The alt text describes the
+image for people who cannot see it, and the address can be a web
+address:</p>
 <div class="codewrapper sourceCode" id="cb7">
 <h3 class="code-label">MARKDOWN<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
-<pre class="sourceCode markdown" tabindex="0"><code class="sourceCode markdown"><span id="cb7-1"><a href="#cb7-1" tabindex="-1" aria-label="code-block-7-1"></a><span class="fu"># Publications</span></span>
+<pre class="sourceCode markdown" tabindex="0"><code class="sourceCode markdown"><span id="cb7-1"><a href="#cb7-1" tabindex="-1" aria-label="code-block-7-1"></a><span class="fu">### Column {width="35%"}</span></span>
 <span id="cb7-2"><a href="#cb7-2" tabindex="-1" aria-label="code-block-7-2"></a></span>
-<span id="cb7-3"><a href="#cb7-3" tabindex="-1" aria-label="code-block-7-3"></a><span class="fu">## Row</span></span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1" aria-label="code-block-7-3"></a>::: {.card title="Creative Commons Logo"}</span>
 <span id="cb7-4"><a href="#cb7-4" tabindex="-1" aria-label="code-block-7-4"></a></span>
-<span id="cb7-5"><a href="#cb7-5" tabindex="-1" aria-label="code-block-7-5"></a><span class="in">```{r}</span></span>
-<span id="cb7-6"><a href="#cb7-6" tabindex="-1" aria-label="code-block-7-6"></a><span class="in">#| title: "Publications by Publisher"</span></span>
-<span id="cb7-7"><a href="#cb7-7" tabindex="-1" aria-label="code-block-7-7"></a><span class="in">"The table will go here."</span></span>
-<span id="cb7-8"><a href="#cb7-8" tabindex="-1" aria-label="code-block-7-8"></a><span class="in">```</span></span></code></pre>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1" aria-label="code-block-7-5"></a><span class="al">![Creative Commons heart logo](https://mirrors.creativecommons.org/presskit/icons/heart.black.png)</span></span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1" aria-label="code-block-7-6"></a></span>
+<span id="cb7-7"><a href="#cb7-7" tabindex="-1" aria-label="code-block-7-7"></a>:::</span></code></pre>
+</div>
+<p>Render again. The page now has two rows, and the second row has two
+columns side by side. The image is loaded from the web, so your computer
+needs to have an internet connection while rendering.</p>
+</section><section><h2 class="section-heading" id="a-second-page">A second page<a class="anchor" aria-label="anchor" href="#a-second-page"></a></h2>
+<hr class="half-width"><p>Now we add our second page, “Publications”, with one placeholder card
+for the table we build later:</p>
+<div class="codewrapper sourceCode" id="cb8">
+<h3 class="code-label">MARKDOWN<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode markdown" tabindex="0"><code class="sourceCode markdown"><span id="cb8-1"><a href="#cb8-1" tabindex="-1" aria-label="code-block-8-1"></a><span class="fu"># Publications</span></span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1" aria-label="code-block-8-2"></a></span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1" aria-label="code-block-8-3"></a><span class="fu">## Row</span></span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1" aria-label="code-block-8-4"></a></span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1" aria-label="code-block-8-5"></a><span class="in">```{r}</span></span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1" aria-label="code-block-8-6"></a><span class="in">#| title: "Publications by Publisher"</span></span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1" aria-label="code-block-8-7"></a></span>
+<span id="cb8-8"><a href="#cb8-8" tabindex="-1" aria-label="code-block-8-8"></a><span class="in">"The table will go here."</span></span>
+<span id="cb8-9"><a href="#cb8-9" tabindex="-1" aria-label="code-block-8-9"></a><span class="in">```</span></span></code></pre>
 </div>
 <p>After rendering, check that the navigation bar shows two page tabs,
 “Overview” and “Publications”. The skeleton now contains every component
@@ -613,9 +655,9 @@ we want in our dashboard.</p>
 <div id="what-about-making-it-look-good" class="callout-inner">
 <h3 class="callout-title">What about making it look good?</h3>
 <div class="callout-content">
-<p>We have not touched colours, fonts or themes. Everything you see is
-default Quarto styling. That is deliberate: a later episode is dedicated
-to styling. For now, the goal is a correct structure.</p>
+<p>We have not touched colors, fonts or themes. Everything you see is
+default Quarto styling. For now, the goal is a correct structure. We
+will address styling in a later episode.</p>
 </div>
 </div>
 </div>
@@ -627,10 +669,8 @@ to styling. For now, the goal is a correct structure.</p>
 <div id="challenge-1-a-text-card-about-oa-routes" class="callout-inner">
 <h3 class="callout-title">Challenge 1: A text card about OA routes</h3>
 <div class="callout-content">
-<p>Your dashboard should explain the most common routes to open access,
-so that colleagues who are new to the topic can understand the numbers.
-Add a card below the ‘About Open Access’ card in the right column of
-your Overview page that has:</p>
+<p>Add a card below the image card in the right column of the Overview
+page. It has:</p>
 <ul><li>the title “OA publishing routes”</li>
 <li>a list of three routes, each with its name in <strong>bold</strong>:
 <ul><li>Gold: published open access in an OA journal</li>
@@ -640,7 +680,7 @@ your Overview page that has:</p>
 <li>a link to the <a href="https://doaj.org" class="external-link">Directory of Open Access
 Journals</a> with a short sentence such as “Find open access journals
 and articles”</li>
-</ul><p>Render your dashboard and check that all three elements appear.</p>
+</ul><p>Render the dashboard and check that all three elements appear.</p>
 </div>
 </div>
 </div>
@@ -649,13 +689,12 @@ and articles”</li>
 <button class="accordion-button hint-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseHint1" aria-expanded="false" aria-controls="collapseHint1">
   <h4 class="accordion-header" id="headingHint1"> Give me a hint </h4>
 </button>
-<div id="collapseHint1" class="accordion-collapse collapse" data-bs-parent="#accordionHint1" aria-labelledby="headingHint1">
+<div id="collapseHint1" class="accordion-collapse collapse" aria-labelledby="headingHint1" data-bs-parent="#accordionHint1">
 <div class="accordion-body">
-<p>A text card is a <code>:::</code> block with the class
-<code>.card</code>. The title is set in curly braces:
-<code>::: {.card title="..."}</code>. Inside the card, you write plain
-Markdown. Remember, a list needs an empty line before it and a space
-after each <code>-</code>.</p>
+<p>A text card is a fenced div with the class <code>.card</code>. The
+title is set in curly braces: <code>::: {.card title="..."}</code>.
+Inside the card, write plain Markdown text. A list needs an empty line
+before it and a space after each <code>-</code>.</p>
 </div>
 </div>
 </div>
@@ -665,19 +704,20 @@ after each <code>-</code>.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
   <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
 <div class="accordion-body">
-<div class="codewrapper sourceCode" id="cb8">
+<div class="codewrapper sourceCode" id="cb9">
 <h3 class="code-label">MARKDOWN<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
-<pre class="sourceCode markdown" tabindex="0"><code class="sourceCode markdown"><span id="cb8-1"><a href="#cb8-1" tabindex="-1" aria-label="code-block-8-1"></a>::: {.card title="OA publishing routes"}</span>
-<span id="cb8-2"><a href="#cb8-2" tabindex="-1" aria-label="code-block-8-2"></a></span>
-<span id="cb8-3"><a href="#cb8-3" tabindex="-1" aria-label="code-block-8-3"></a><span class="ss">- </span>**Gold**: published open access in an OA journal</span>
-<span id="cb8-4"><a href="#cb8-4" tabindex="-1" aria-label="code-block-8-4"></a><span class="ss">- </span>**Green**: a copy is deposited in a repository</span>
-<span id="cb8-5"><a href="#cb8-5" tabindex="-1" aria-label="code-block-8-5"></a><span class="ss">- </span>**Hybrid**: open access article in a subscription journal</span>
-<span id="cb8-6"><a href="#cb8-6" tabindex="-1" aria-label="code-block-8-6"></a></span>
-<span id="cb8-7"><a href="#cb8-7" tabindex="-1" aria-label="code-block-8-7"></a>Find open access journals and articles: <span class="co">[</span><span class="ot">Directory of Open Access Journals</span><span class="co">](https://doaj.org)</span></span>
-<span id="cb8-8"><a href="#cb8-8" tabindex="-1" aria-label="code-block-8-8"></a>:::</span></code></pre>
+<pre class="sourceCode markdown" tabindex="0"><code class="sourceCode markdown"><span id="cb9-1"><a href="#cb9-1" tabindex="-1" aria-label="code-block-9-1"></a>::: {.card title="OA publishing routes"}</span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1" aria-label="code-block-9-2"></a></span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1" aria-label="code-block-9-3"></a><span class="ss">- </span>**Gold**: published open access in an OA journal</span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1" aria-label="code-block-9-4"></a><span class="ss">- </span>**Green**: a copy is deposited in a repository</span>
+<span id="cb9-5"><a href="#cb9-5" tabindex="-1" aria-label="code-block-9-5"></a><span class="ss">- </span>**Hybrid**: open access article in a subscription journal</span>
+<span id="cb9-6"><a href="#cb9-6" tabindex="-1" aria-label="code-block-9-6"></a></span>
+<span id="cb9-7"><a href="#cb9-7" tabindex="-1" aria-label="code-block-9-7"></a>Find open access journals and articles: <span class="co">[</span><span class="ot">Directory of Open Access Journals</span><span class="co">](https://doaj.org)</span></span>
+<span id="cb9-8"><a href="#cb9-8" tabindex="-1" aria-label="code-block-9-8"></a></span>
+<span id="cb9-9"><a href="#cb9-9" tabindex="-1" aria-label="code-block-9-9"></a>:::</span></code></pre>
 </div>
 </div>
 </div>
@@ -691,7 +731,7 @@ after each <code>-</code>.</p>
 <div id="challenge-2-orientation-experiment" class="callout-inner">
 <h3 class="callout-title">Challenge 2: Orientation experiment</h3>
 <div class="callout-content">
-<p>Your university manager would prefer the layout rotated: the three OA
+<p>The university manager would prefer the layout rotated: the three OA
 indicators stacked in a column on the left. Without touching any
 headings, change the YAML header so that level 2 headings create
 <strong>columns</strong> instead of rows. Render and describe what
@@ -704,11 +744,13 @@ changed. Then change it back.</p>
 <button class="accordion-button hint-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseHint2" aria-expanded="false" aria-controls="collapseHint2">
   <h4 class="accordion-header" id="headingHint2"> Give me a hint </h4>
 </button>
-<div id="collapseHint2" class="accordion-collapse collapse" data-bs-parent="#accordionHint2" aria-labelledby="headingHint2">
+<div id="collapseHint2" class="accordion-collapse collapse" aria-labelledby="headingHint2" data-bs-parent="#accordionHint2">
 <div class="accordion-body">
-<p>Remember the <code>orientation</code> setting from the “Introduction
-to Quarto Dashboards” episode, and how it is nested in the YAML
-header.</p>
+<p>The first episode showed the <code>orientation</code> setting. To use
+it, <code>format: dashboard</code> becomes <code>format:</code> on its
+own line, with <code>dashboard:</code> indented below it. The
+<code>orientation</code> setting is indented one level further below
+<code>dashboard:</code>.</p>
 </div>
 </div>
 </div>
@@ -718,22 +760,22 @@ header.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution2" aria-expanded="false" aria-controls="collapseSolution2">
   <h4 class="accordion-header" id="headingSolution2"> Show me the solution </h4>
 </button>
-<div id="collapseSolution2" class="accordion-collapse collapse" data-bs-parent="#accordionSolution2" aria-labelledby="headingSolution2">
+<div id="collapseSolution2" class="accordion-collapse collapse" aria-labelledby="headingSolution2" data-bs-parent="#accordionSolution2">
 <div class="accordion-body">
-<div class="codewrapper sourceCode" id="cb9">
+<div class="codewrapper sourceCode" id="cb10">
 <h3 class="code-label">YAML<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
-<pre class="sourceCode yaml" tabindex="0"><code class="sourceCode yaml"><span id="cb9-1"><a href="#cb9-1" tabindex="-1" aria-label="code-block-9-1"></a><span class="pp">---</span></span>
-<span id="cb9-2"><a href="#cb9-2" tabindex="-1" aria-label="code-block-9-2"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> </span><span class="st">"Open Access Monitoring Dashboard"</span></span>
-<span id="cb9-3"><a href="#cb9-3" tabindex="-1" aria-label="code-block-9-3"></a><span class="fu">format</span><span class="kw">:</span></span>
-<span id="cb9-4"><a href="#cb9-4" tabindex="-1" aria-label="code-block-9-4"></a><span class="at">  </span><span class="fu">dashboard</span><span class="kw">:</span></span>
-<span id="cb9-5"><a href="#cb9-5" tabindex="-1" aria-label="code-block-9-5"></a><span class="at">    </span><span class="fu">orientation</span><span class="kw">:</span><span class="at"> columns</span></span>
-<span id="cb9-6"><a href="#cb9-6" tabindex="-1" aria-label="code-block-9-6"></a><span class="pp">---</span></span></code></pre>
+<pre class="sourceCode yaml" tabindex="0"><code class="sourceCode yaml"><span id="cb10-1"><a href="#cb10-1" tabindex="-1" aria-label="code-block-10-1"></a><span class="pp">---</span></span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1" aria-label="code-block-10-2"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> </span><span class="st">"Open Access Monitoring Dashboard"</span></span>
+<span id="cb10-3"><a href="#cb10-3" tabindex="-1" aria-label="code-block-10-3"></a><span class="fu">format</span><span class="kw">:</span></span>
+<span id="cb10-4"><a href="#cb10-4" tabindex="-1" aria-label="code-block-10-4"></a><span class="at">  </span><span class="fu">dashboard</span><span class="kw">:</span></span>
+<span id="cb10-5"><a href="#cb10-5" tabindex="-1" aria-label="code-block-10-5"></a><span class="at">    </span><span class="fu">orientation</span><span class="kw">:</span><span class="at"> columns</span></span>
+<span id="cb10-6"><a href="#cb10-6" tabindex="-1" aria-label="code-block-10-6"></a><span class="pp">---</span></span></code></pre>
 </div>
 <p>Level 2 headings now create columns instead of rows, and the
-<code>height</code> attribute of the “rows” no longer makes sense (you
-would use <code>width</code> now). Level 3 headings inside a column now
-create rows. Revert the change to continue with the lesson.</p>
+<code>height</code> attribute of the “rows” no longer makes sense (use
+<code>width</code> now). Level 3 headings inside a column now create
+rows. Revert the change to continue with the lesson.</p>
 </div>
 </div>
 </div>
@@ -745,16 +787,19 @@ create rows. Revert the change to continue with the lesson.</p>
 <h2 class="callout-header">Key Points</h2>
 <div class="callout-inner">
 <div class="callout-content">
-<ul><li>Create a dashboard by setting <code>format: dashboard</code> in the
-YAML header</li>
+<ul><li>A Quarto document becomes a dashboard when
+<code>format: dashboard</code> is set in the YAML header</li>
 <li>
 <code>#</code> creates a page, <code>##</code> a row,
 <code>###</code> a column; <code>height</code> and <code>width</code>
 set their relative size</li>
-<li>Value boxes are chunks with <code>#| content: valuebox</code>
+<li>Value boxes are code chunks with
+<code>#| content: valuebox</code>
 </li>
-<li>Every chunk’s output becomes a card; Markdown text and images go
-into <code>.card</code> divs</li>
+<li>The output of every code chunk becomes a card</li>
+<li>Markdown text and images go into fenced divs with the class
+<code>.card</code>
+</li>
 </ul></div>
 </div>
 </div>
@@ -822,8 +867,8 @@ any links that you are not going to use.
   "url": "https://doerners.github.io/oa_dashboards_quarto/02-dashboard-skeleton.html",
   "identifier": "https://doerners.github.io/oa_dashboards_quarto/02-dashboard-skeleton.html",
   "dateCreated": "2026-11-16",
-  "dateModified": "2026-12-04",
-  "datePublished": "2026-12-04"
+  "dateModified": "2026-12-05",
+  "datePublished": "2026-12-05"
 }
 
   </script><script>
