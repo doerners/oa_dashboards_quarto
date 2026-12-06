@@ -279,7 +279,7 @@
 <div class="accordion accordion-flush" id="accordionFlush5">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading5">
-        <a href="04-oa-content.html">4. Value Boxes and Plots</a>
+        <a href="04-oa-content.html">4. Adding OA Content</a>
     </div>
 <!--/div.accordion-header-->
 
@@ -1417,9 +1417,9 @@ give a first overview of a dataset</li>
 Place links that you need to refer to multiple times across pages here. Delete
 any links that you are not going to use.
  -->
-</section></section><section id="aio-04-oa-content"><p>Content from <a href="04-oa-content.html">Value Boxes and Plots</a></p>
+</section></section><section id="aio-04-oa-content"><p>Content from <a href="04-oa-content.html">Adding OA Content</a></p>
 <hr>
-<p>Last updated on 2026-12-04 |
+<p>Last updated on 2026-12-06 |
 
         <a href="https://github.com/doerners/oa_dashboards_quarto/edit/main/episodes/04-oa-content.Rmd" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 <div class="text-end">
@@ -1433,11 +1433,11 @@ any links that you are not going to use.
 <div class="inner">
 <h3 class="card-title">Questions</h3>
 <ul>
-<li>How do you calculate OA indicators and use them in value boxes?</li>
-<li>How do you create a chart with ggplot2 and add it to a
+<li>How do you calculate OA indicators and show them in value
+boxes?</li>
+<li>How do you create a bar chart with ggplot2 and add it to the
 dashboard?</li>
-<li>How do you apply the same charting pattern to a different grouping
-of your data?</li>
+<li>How do you add an interactive table with the DT package?</li>
 </ul>
 </div>
 </div>
@@ -1447,13 +1447,13 @@ of your data?</li>
 <div class="inner bordered">
 <h3 class="card-title">Objectives</h3>
 <ul>
-<li>Calculate summary statistics from <code>oa_df</code> and use them to
-populate value boxes</li>
-<li>Create a <code>ggplot2</code> chart of the OA share over time, using
-<code>group_by()</code> and <code>summarise()</code>
+<li>Create a column that records whether an article is open access</li>
+<li>Calculate summary statistics and use them in value boxes</li>
+<li>Create a bar chart of the OA share per publication year and add it
+to a card</li>
+<li>Summarize publications per publisher and display them as an
+interactive table with <code>datatable()</code>
 </li>
-<li>Apply the same grouping pattern to chart the OA share by research
-domain</li>
 </ul>
 </div>
 </div>
@@ -1464,22 +1464,64 @@ domain</li>
 </h2>
 <hr class="half-width">
 <p>In the skeleton episode, we built a dashboard with all its components
-but only placeholder content. In the data episode, we filtered the data
-to one institution, saved it as <code>oa_df</code> and created the
-column <code>is_oa</code>. Now we bring the two together and replace the
-placeholder content with calculations from our data.</p>
-<p>Make sure the setup chunk from the previous episode has been run, so
-that <code>oa_df</code> exists in your session.</p>
+but only placeholder content. In the data episode, we loaded the data
+into <code>oa_df</code>. Now we replace the placeholders with real
+content: calculated numbers in the value boxes, a bar chart and an
+interactive table.</p>
+<p>Make sure that the two setup chunks from the previous episode have
+been run, so that <code>oa_df</code> exists in your R session.</p>
+</section><section><h2 class="section-heading" id="is-an-article-open-access">Is an article open access?<a class="anchor" aria-label="anchor" href="#is-an-article-open-access"></a>
+</h2>
+<hr class="half-width">
+<p>The column <code>oa_status</code> names the open access route of an
+article or says that it is <code>closed</code>. But there is no column
+in our data frame that directly answers the question: Is this article
+open access, yes or no? We create such a column now.</p>
+<p>For this lesson, an article counts as open access if its status is
+anything except <code>"closed"</code>. We record this in a new column
+<code>is_oa</code>. The function <code>mutate()</code> adds a column to
+a data frame, and <code>!=</code> means “is not equal to”, so the new
+column is <code>TRUE</code> for OA articles and <code>FALSE</code> for
+closed ones.</p>
+<p>We add the <code>mutate()</code> step to the second setup chunk at
+the top of our dashboard, the one that reads the data:</p>
+<div class="codewrapper sourceCode" id="cb1">
+<h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co">#| include: false</span></span>
+<span><span class="va">oa_df</span> <span class="op">&lt;-</span> <span class="fu">read_csv</span><span class="op">(</span><span class="st">"data/oa_data_ugoe.csv"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">mutate</span><span class="op">(</span>is_oa <span class="op">=</span> <span class="va">oa_status</span> <span class="op">!=</span> <span class="st">"closed"</span><span class="op">)</span></span></code></pre>
+</div>
+<p>Run the chunk again with the green play arrow. Then check the result
+in the <strong>Console</strong>:</p>
+<div class="codewrapper sourceCode" id="cb2">
+<h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">oa_df</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">count</span><span class="op">(</span><span class="va">is_oa</span><span class="op">)</span></span></code></pre>
+</div>
+<div class="codewrapper">
+<h3 class="code-label">OUTPUT<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="output" tabindex="0"><code># A tibble: 2 × 2
+  is_oa     n
+  &lt;lgl&gt; &lt;int&gt;
+1 FALSE   388
+2 TRUE   2659</code></pre>
+</div>
 </section><section><h2 class="section-heading" id="calculating-values-for-the-value-boxes">Calculating values for the value boxes<a class="anchor" aria-label="anchor" href="#calculating-values-for-the-value-boxes"></a>
 </h2>
 <hr class="half-width">
-<p>Recall the three value boxes from the dashboard skeleton episode.
-Each one ended with a placeholder value. We first work out the three
-numbers, one line at a time. You can try each in the Console.</p>
-<p><strong>Total publications</strong> is the number of rows in
-<code>oa_df</code>. The <code>nrow()</code> function gives us exactly
+<p>Each value box in our skeleton ends with a placeholder. First, we
+work out the three numbers, one line at a time. We try each line in the
+<strong>Console</strong>.</p>
+<p><strong>Total publications:</strong> our data frame has one row per
+article, so the total number of articles is equal to the number of rows
+in <code>oa_df</code>. The function <code>nrow()</code> returns exactly
 that number:</p>
-<div class="codewrapper sourceCode" id="cb1">
+<div class="codewrapper sourceCode" id="cb4">
 <h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
 <pre class="downlit sourceCode r">
@@ -1488,14 +1530,14 @@ that number:</p>
 <div class="codewrapper">
 <h3 class="code-label">OUTPUT<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
-<pre class="output" tabindex="0"><code>[1] 5992</code></pre>
+<pre class="output" tabindex="0"><code>[1] 3047</code></pre>
 </div>
-<p><strong>Total OA publications:</strong> <code>is_oa</code> is
-<code>TRUE</code> for OA articles. R treats <code>TRUE</code> as
-<code>1</code> and <code>FALSE</code> as <code>0</code>, so using the
-<code>sum()</code> function on the <code>is_oa</code> column sums up the
-OA articles:</p>
-<div class="codewrapper sourceCode" id="cb3">
+<p><strong>Open access publications:</strong> the values in our
+<code>is_oa</code> column are <code>TRUE</code> for OA articles. R
+treats <code>TRUE</code> as <code>1</code> and <code>FALSE</code> as
+<code>0</code>, so the <code>sum()</code> function applied to our
+<code>is_oa</code> column counts the number of OA articles:</p>
+<div class="codewrapper sourceCode" id="cb6">
 <h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
 <pre class="downlit sourceCode r">
@@ -1504,14 +1546,15 @@ OA articles:</p>
 <div class="codewrapper">
 <h3 class="code-label">OUTPUT<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
-<pre class="output" tabindex="0"><code>[1] 5264</code></pre>
+<pre class="output" tabindex="0"><code>[1] 2659</code></pre>
 </div>
 <p><strong>Open access share:</strong> the <code>mean()</code> function
-applied to a column with logical values
-(<code>TRUE</code>/<code>FALSE</code>) returns the proportion of
-<code>TRUE</code> values. Multiply by 100 to get the percentage
-value:</p>
-<div class="codewrapper sourceCode" id="cb5">
+applied to a column of <code>TRUE</code> and <code>FALSE</code> values
+returns the proportion of <code>TRUE</code> values. When we apply the
+<code>mean()</code> function to our <code>is_oa</code> column, we get
+the proportion of OA articles. We will multiply the value by 100 to get
+the percentage:</p>
+<div class="codewrapper sourceCode" id="cb8">
 <h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
 <pre class="downlit sourceCode r">
@@ -1520,7 +1563,21 @@ value:</p>
 <div class="codewrapper">
 <h3 class="code-label">OUTPUT<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
-<pre class="output" tabindex="0"><code>[1] 87.85047</code></pre>
+<pre class="output" tabindex="0"><code>[1] 87.26616</code></pre>
+</div>
+<p>The <code>round()</code> function rounds values to the specified
+number of decimal places. Applied to our OA share value, we can control
+the number of decimal places to be displayed in our value box:</p>
+<div class="codewrapper sourceCode" id="cb10">
+<h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">round</span><span class="op">(</span><span class="fu">mean</span><span class="op">(</span><span class="va">oa_df</span><span class="op">$</span><span class="va">is_oa</span><span class="op">)</span> <span class="op">*</span> <span class="fl">100</span>, <span class="fl">1</span><span class="op">)</span></span></code></pre>
+</div>
+<div class="codewrapper">
+<h3 class="code-label">OUTPUT<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="output" tabindex="0"><code>[1] 87.3</code></pre>
 </div>
 <div id="a-handy-trick-mean-of-a-logical-column" class="callout">
 <div class="callout-square">
@@ -1532,18 +1589,18 @@ value:</p>
 logical column</h3>
 <div class="callout-content">
 <p>A column of <code>TRUE</code>/<code>FALSE</code> values is turned
-into <code>1</code>/<code>0</code> when you do arithmetic with it. The
-<em>sum</em> is therefore the number of <code>TRUE</code> values and the
-<em>mean</em> is the proportion of <code>TRUE</code> values. This is a
-common shortcut for “what share of rows meet this condition?”. You will
-use it again for the chart.</p>
+into <code>1</code>/<code>0</code> when we do arithmetic with it. The
+<em>sum</em> is therefore the number of <code>TRUE</code> values, and
+the <em>mean</em> is the proportion of <code>TRUE</code> values. This is
+a common shortcut for the question “what share of rows meet this
+condition?”.</p>
 </div>
 </div>
 </div>
-<p>We now replace the placeholder line in each value box of our
-dashboard. Only the <strong>last line</strong> of each chunk changes;
-the chunk options stay the same:</p>
-<div class="codewrapper sourceCode" id="cb7">
+<p>Now we replace the placeholder line in each value box of our
+dashboard. Only the <strong>last line</strong> of each chunk changes.
+The chunk options stay the same:</p>
+<div class="codewrapper sourceCode" id="cb12">
 <h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
 <pre class="downlit sourceCode r">
@@ -1554,7 +1611,7 @@ the chunk options stay the same:</p>
 <span></span>
 <span><span class="fu">nrow</span><span class="op">(</span><span class="va">oa_df</span><span class="op">)</span></span></code></pre>
 </div>
-<div class="codewrapper sourceCode" id="cb8">
+<div class="codewrapper sourceCode" id="cb13">
 <h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
 <pre class="downlit sourceCode r">
@@ -1565,7 +1622,7 @@ the chunk options stay the same:</p>
 <span></span>
 <span><span class="fu">sum</span><span class="op">(</span><span class="va">oa_df</span><span class="op">$</span><span class="va">is_oa</span><span class="op">)</span></span></code></pre>
 </div>
-<div class="codewrapper sourceCode" id="cb9">
+<div class="codewrapper sourceCode" id="cb14">
 <h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
 <pre class="downlit sourceCode r">
@@ -1574,12 +1631,10 @@ the chunk options stay the same:</p>
 <span><span class="co">#| icon: percent</span></span>
 <span><span class="co">#| color: warning</span></span>
 <span></span>
-<span></span>
-<span><span class="fu">round</span><span class="op">(</span><span class="fu">mean</span><span class="op">(</span><span class="va">oa_df</span><span class="op">$</span><span class="va">is_oa</span><span class="op">)</span> <span class="op">*</span> <span class="fl">100</span>, <span class="fl">2</span><span class="op">)</span></span></code></pre>
+<span><span class="fu">round</span><span class="op">(</span><span class="fu">mean</span><span class="op">(</span><span class="va">oa_df</span><span class="op">$</span><span class="va">is_oa</span><span class="op">)</span> <span class="op">*</span> <span class="fl">100</span>, <span class="fl">1</span><span class="op">)</span></span></code></pre>
 </div>
-<p>In the last box, <code>round()</code> limits the share to two decimal
-places. Click <strong>Render</strong>, the three boxes should now show
-real numbers calculated from our data.</p>
+<p>Click <strong>Render</strong>. The three boxes now show numbers
+calculated from our data.</p>
 <div id="challenge-1-a-fourth-value-box" class="callout challenge">
 <div class="callout-square">
 <i class="callout-icon" data-feather="zap"></i>
@@ -1588,13 +1643,13 @@ real numbers calculated from our data.</p>
 <div id="challenge-1-a-fourth-value-box" class="callout-inner">
 <h3 class="callout-title">Challenge 1: A fourth value box</h3>
 <div class="callout-content">
-<p>Your colleagues responsible for the transformative agreements ask
-you: <em>How many different transformative agreements
-(<code>esac_id</code>) appear in our data?</em> Add a fourth value box
-titled “Transformative Agreements” to the first row. Set the icon to
-<code>file-earmark-text</code> and the color to <code>info</code>. The
-<code>n_distinct()</code> function counts the number of distinct
-values.</p>
+<p>The colleagues who negotiate the transformative agreements ask:
+<em>How many different transformative agreements (<code>esac_id</code>)
+appear in our data?</em> Add a fourth value box titled “Transformative
+Agreements” to the first row. Set the icon to
+<code>file-earmark-text</code> and the color to <code>info</code>.</p>
+<p>The <code>n_distinct()</code> function counts the distinct values of
+a column.</p>
 </div>
 </div>
 </div>
@@ -1603,20 +1658,9 @@ values.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
   <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
 <div class="accordion-body">
-<div class="codewrapper sourceCode" id="cb10">
-<h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
-</h3>
-<pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">n_distinct</span><span class="op">(</span><span class="va">oa_df</span><span class="op">$</span><span class="va">esac_id</span><span class="op">)</span></span></code></pre>
-</div>
-<div class="codewrapper">
-<h3 class="code-label">OUTPUT<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
-</h3>
-<pre class="output" tabindex="0"><code>[1] 25</code></pre>
-</div>
-<div class="codewrapper sourceCode" id="cb12">
+<div class="codewrapper sourceCode" id="cb15">
 <h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
 <pre class="downlit sourceCode r">
@@ -1631,13 +1675,13 @@ values.</p>
 </div>
 </div>
 </div>
-</section><section><h2 class="section-heading" id="a-very-short-introduction-to-plotting-with-ggplot2">A very short introduction to plotting with ggplot2<a class="anchor" aria-label="anchor" href="#a-very-short-introduction-to-plotting-with-ggplot2"></a>
+</section><section><h2 class="section-heading" id="a-bar-chart-with-ggplot2">A bar chart with ggplot2<a class="anchor" aria-label="anchor" href="#a-bar-chart-with-ggplot2"></a>
 </h2>
 <hr class="half-width">
-<p><code>ggplot2</code> (also part of the <code>tidyverse</code>) builds
-charts in layers. Every <code>ggplot2</code> chart starts the same
-way:</p>
-<div class="codewrapper sourceCode" id="cb13">
+<p>The <code>ggplot2</code> package is part of the
+<code>tidyverse</code>. It builds charts in layers using the following
+structure:</p>
+<div class="codewrapper sourceCode" id="cb16">
 <h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
 <pre class="downlit sourceCode r">
@@ -1655,37 +1699,18 @@ which parts of the chart, typically <code>x</code> and
 </li>
 <li>
 <code>geom_...()</code> says what kind of chart to draw, for example
-<code>geom_col()</code> for bars, <code>geom_line()</code> for a line
-chart or <code>geom_point()</code> for a scatter plot</li>
-<li>Layers are combined with <code>+</code>, not the pipe
+<code>geom_col()</code> for bars or <code>geom_line()</code> for a
+line</li>
+<li>Layers are combined with <code>+</code>, not with the pipe
 <code>|&gt;</code>
 </li>
 </ul>
-<p>As a first example, let us chart how many articles fall into each
-<code>oa_status</code>:</p>
-<div class="codewrapper sourceCode" id="cb14">
-<h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
-</h3>
-<pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">oa_df</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">count</span><span class="op">(</span><span class="va">oa_status</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">ggplot</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="va">oa_status</span>, y <span class="op">=</span> <span class="va">n</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">geom_col</span><span class="op">(</span><span class="op">)</span></span></code></pre>
-</div>
-<figure><img src="fig/04-oa-content-rendered-unnamed-chunk-5-1.png" alt="" style="display: block; margin: auto;" class="figure mx-auto d-block"></figure><p>The pipe <code>|&gt;</code> feeds the counted data into
-<code>ggplot()</code> as its first argument, exactly like it fed data
-into <code>filter()</code> or <code>summarise()</code> before. Only
-after the <code>ggplot()</code> call do we switch to <code>+</code> for
-adding layers.</p>
-</section><section><h2 class="section-heading" id="visualizing-the-oa-share-over-time">Visualizing the OA share over time<a class="anchor" aria-label="anchor" href="#visualizing-the-oa-share-over-time"></a>
-</h2>
-<hr class="half-width">
-<p>Let us use the same building blocks to answer a more specific
-monitoring question: <em>How has the OA share changed by publication
-year?</em> First we calculate the OA share per year with
+<p>We use these building blocks to answer the monitoring question:
+<em>How has the OA share changed over the publication years?</em></p>
+<p>First, we calculate the OA share per year with
 <code>group_by()</code> and <code>summarise()</code>, using the same
 <code>mean()</code> trick as before:</p>
-<div class="codewrapper sourceCode" id="cb15">
+<div class="codewrapper sourceCode" id="cb17">
 <h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
 <pre class="downlit sourceCode r">
@@ -1699,61 +1724,168 @@ year?</em> First we calculate the OA share per year with
 <pre class="output" tabindex="0"><code># A tibble: 6 × 2
   publication_year oa_share
              &lt;dbl&gt;    &lt;dbl&gt;
-1             2019     66.3
-2             2020     91.1
-3             2021     92.3
-4             2022     92.5
-5             2023     88.0
-6             2024     86.3</code></pre>
+1             2019     66.0
+2             2020     91.0
+3             2021     91.8
+4             2022     92.3
+5             2023     87.4
+6             2024     84.8</code></pre>
 </div>
-<p>Now we feed the result into <code>ggplot()</code> using the pipe
-operator:</p>
-<div class="codewrapper sourceCode" id="cb17">
+<p>Now we pass this result on to <code>ggplot()</code> with the
+pipe:</p>
+<div class="codewrapper sourceCode" id="cb19">
 <h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
 <pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">oa_df</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">group_by</span><span class="op">(</span><span class="va">publication_year</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">summarise</span><span class="op">(</span>oa_share <span class="op">=</span> <span class="fu">mean</span><span class="op">(</span><span class="va">is_oa</span><span class="op">)</span> <span class="op">*</span> <span class="fl">100</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
+<span>  <span class="fu">summarise</span><span class="op">(</span>oa_share <span class="op">=</span> <span class="fu">mean</span><span class="op">(</span><span class="va">is_oa</span><span class="op">)</span> <span class="op">*</span> <span class="fl">100</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">ggplot</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="fu">factor</span><span class="op">(</span><span class="va">publication_year</span><span class="op">)</span>, y <span class="op">=</span> <span class="va">oa_share</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">geom_col</span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">labs</span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Publication year"</span>, y <span class="op">=</span> <span class="st">"Open access share (%)"</span><span class="op">)</span></span></code></pre>
 </div>
-<figure><img src="fig/04-oa-content-rendered-unnamed-chunk-7-1.png" alt="" style="display: block; margin: auto;" class="figure mx-auto d-block"></figure><p>Two details: <code>factor(publication_year)</code> tells R to treat
+<figure><img src="fig/04-oa-content-rendered-unnamed-chunk-7-1.png" alt="Bar chart of the open access share in percent for each publication year" style="display: block; margin: auto;" class="figure mx-auto d-block"></figure><p>The pipe feeds the summarized data into <code>ggplot()</code> as its
+first argument. Only after the <code>ggplot()</code> call do we switch
+to <code>+</code> for adding layers.</p>
+<p>Two details: <code>factor(publication_year)</code> tells R to treat
 each year as a category, so every bar gets its own label on the x axis.
-<code>labs()</code> sets readable axis labels; without it the axes would
-show the raw column names (<code>publication_year</code>,
-<code>oa_share</code>).</p>
+<code>labs()</code> sets readable axis labels. Without it, the axes
+would show the column names <code>publication_year</code> and
+<code>oa_share</code>.</p>
 <p>To add the chart to the dashboard, replace the placeholder chunk in
-the <strong>left column</strong> of the second row of the “Overview”
+the <strong>left column</strong> of the second row on the “Overview”
 page. The chunk contains both the calculation and the chart, and the
 <code>title</code> option gives the card its title:</p>
-<div class="codewrapper sourceCode" id="cb18">
+<div class="codewrapper sourceCode" id="cb20">
 <h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
 <pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co">#| title: "Open Access Share by Publication Year"</span></span>
+<span></span>
 <span><span class="va">oa_df</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">group_by</span><span class="op">(</span><span class="va">publication_year</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">summarise</span><span class="op">(</span>oa_share <span class="op">=</span> <span class="fu">mean</span><span class="op">(</span><span class="va">is_oa</span><span class="op">)</span> <span class="op">*</span> <span class="fl">100</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
+<span>  <span class="fu">summarise</span><span class="op">(</span>oa_share <span class="op">=</span> <span class="fu">mean</span><span class="op">(</span><span class="va">is_oa</span><span class="op">)</span> <span class="op">*</span> <span class="fl">100</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">ggplot</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="fu">factor</span><span class="op">(</span><span class="va">publication_year</span><span class="op">)</span>, y <span class="op">=</span> <span class="va">oa_share</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">geom_col</span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">labs</span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Publication year"</span>, y <span class="op">=</span> <span class="st">"Open access share (%)"</span><span class="op">)</span></span></code></pre>
 </div>
 <p>Render the dashboard and check the result.</p>
-<div id="challenge-2-oa-share-by-research-domain" class="callout challenge">
+</section><section><h2 class="section-heading" id="an-interactive-table">An interactive table<a class="anchor" aria-label="anchor" href="#an-interactive-table"></a>
+</h2>
+<hr class="half-width">
+<p>A static table answers the questions we thought of in advance. An
+interactive table lets users explore the data themselves. In a Quarto
+dashboard, this needs no extra server, because the interactive elements
+can run directly in the user’s browser.</p>
+<p>We fill the second page, “Publications”, with such an interactive
+table. First, we need a summary with one row per publisher: the number
+of publications, the number of OA publications and the OA share.</p>
+<p>We use the functions <code>group_by()</code>,
+<code>summarise()</code>, <code>sum()</code> and <code>mean()</code>,
+plus <code>arrange()</code> to create the summary:</p>
+<div class="codewrapper sourceCode" id="cb21">
+<h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">oa_by_publisher</span> <span class="op">&lt;-</span> <span class="va">oa_df</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">group_by</span><span class="op">(</span><span class="va">publisher</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">summarise</span><span class="op">(</span></span>
+<span>    publications <span class="op">=</span> <span class="fu">n</span><span class="op">(</span><span class="op">)</span>,</span>
+<span>    oa_publications <span class="op">=</span> <span class="fu">sum</span><span class="op">(</span><span class="va">is_oa</span><span class="op">)</span>,</span>
+<span>    oa_share <span class="op">=</span> <span class="fu">round</span><span class="op">(</span><span class="fu">mean</span><span class="op">(</span><span class="va">is_oa</span><span class="op">)</span> <span class="op">*</span> <span class="fl">100</span>, <span class="fl">1</span><span class="op">)</span></span>
+<span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">arrange</span><span class="op">(</span><span class="fu">desc</span><span class="op">(</span><span class="va">publications</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">oa_by_publisher</span></span></code></pre>
+</div>
+<div class="codewrapper">
+<h3 class="code-label">OUTPUT<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="output" tabindex="0"><code># A tibble: 43 × 4
+   publisher                       publications oa_publications oa_share
+   &lt;chr&gt;                                  &lt;int&gt;           &lt;int&gt;    &lt;dbl&gt;
+ 1 Wiley                                   1282            1098     85.6
+ 2 Springer Science+Business Media          643             579     90
+ 3 Elsevier BV                              235             177     75.3
+ 4 Nature Portfolio                         215             199     92.6
+ 5 BioMed Central                           128             128    100
+ 6 Springer Nature                           93              88     94.6
+ 7 Royal Society of Chemistry                67              66     98.5
+ 8 American Chemical Society                 62              54     87.1
+ 9 Cambridge University Press                48              39     81.2
+10 SAGE Publishing                           44              33     75
+# ℹ 33 more rows</code></pre>
+</div>
+<p>The function <code>summarise()</code> can calculate several values at
+once. We separate them with commas. The function <code>n()</code> counts
+the rows in each group, and <code>desc()</code> inside
+<code>arrange()</code> puts the largest number of publications
+first.</p>
+<p>The <code>DT</code> package provides the <code>datatable()</code>
+function that turns a data frame into an interactive table with sorting,
+searching and paging.</p>
+<p>We already loaded the package with <code><a href="https://github.com/rstudio/DT" class="external-link">library(DT)</a></code> in the
+first setup chunk. Now we replace the placeholder chunk on the
+“Publications” page. The chunk calculates the summary and passes it to
+<code>datatable()</code>:</p>
+<div class="codewrapper sourceCode" id="cb23">
+<h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co">#| title: "Publications by Publisher"</span></span>
+<span></span>
+<span><span class="va">oa_by_publisher</span> <span class="op">&lt;-</span> <span class="va">oa_df</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">group_by</span><span class="op">(</span><span class="va">publisher</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">summarise</span><span class="op">(</span></span>
+<span>    publications <span class="op">=</span> <span class="fu">n</span><span class="op">(</span><span class="op">)</span>,</span>
+<span>    oa_publications <span class="op">=</span> <span class="fu">sum</span><span class="op">(</span><span class="va">is_oa</span><span class="op">)</span>,</span>
+<span>    oa_share <span class="op">=</span> <span class="fu">round</span><span class="op">(</span><span class="fu">mean</span><span class="op">(</span><span class="va">is_oa</span><span class="op">)</span> <span class="op">*</span> <span class="fl">100</span>, <span class="fl">1</span><span class="op">)</span></span>
+<span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">arrange</span><span class="op">(</span><span class="fu">desc</span><span class="op">(</span><span class="va">publications</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">datatable</span><span class="op">(</span><span class="va">oa_by_publisher</span><span class="op">)</span></span></code></pre>
+</div>
+<p>Render the dashboard and switch to the “Publications” page. Click a
+column header to sort, or type into the search box to try out the
+table.</p>
+<p>The default table is already useful, but <code>datatable()</code> has
+arguments to adapt its display:</p>
+<div class="codewrapper sourceCode" id="cb24">
+<h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">datatable</span><span class="op">(</span></span>
+<span>  <span class="va">oa_by_publisher</span>,</span>
+<span>  rownames <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  colnames <span class="op">=</span> <span class="fu">c</span><span class="op">(</span><span class="st">"Publisher"</span>, <span class="st">"Publications"</span>, <span class="st">"OA publications"</span>, <span class="st">"OA share (%)"</span><span class="op">)</span>,</span>
+<span>  filter <span class="op">=</span> <span class="st">"top"</span></span>
+<span><span class="op">)</span></span></code></pre>
+</div>
+<ul>
+<li>
+<code>rownames = FALSE</code> removes the row numbers</li>
+<li>
+<code>colnames</code> sets readable column headers, in the same
+order as the columns</li>
+<li>
+<code>filter = "top"</code> adds a filter field above each
+column</li>
+</ul>
+<p>The arguments inside <code>datatable()</code> are separated by
+commas. Replace the <code>datatable(oa_by_publisher)</code> line in your
+chunk with this version and render again.</p>
+<div id="challenge-2-only-larger-publishers" class="callout challenge">
 <div class="callout-square">
 <i class="callout-icon" data-feather="zap"></i>
 </div>
 <span class="callout-header">Challenge</span>
-<div id="challenge-2-oa-share-by-research-domain" class="callout-inner">
-<h3 class="callout-title">Challenge 2: OA share by research domain</h3>
+<div id="challenge-2-only-larger-publishers" class="callout-inner">
+<h3 class="callout-title">Challenge 2: Only larger publishers</h3>
 <div class="callout-content">
-<p>Your director asks: <em>In which research domain is our OA share
-highest?</em> Reuse the pattern above to calculate the OA share per
-<code>domain</code> and add the chart in a new chunk below the first
-chart, with the title “Open Access Share by Research Domain”. This time
-you do not need to use <code>factor()</code>.</p>
+<p>The budget office wants the table for the annual OA report, but
+publishers with only a few articles make it long. Change the code of the
+table so that it only shows publishers with at least 20
+publications.</p>
 </div>
 </div>
 </div>
@@ -1762,12 +1894,12 @@ you do not need to use <code>factor()</code>.</p>
 <button class="accordion-button hint-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseHint1" aria-expanded="false" aria-controls="collapseHint1">
   <h4 class="accordion-header" id="headingHint1"> Give me a hint </h4>
 </button>
-<div id="collapseHint1" class="accordion-collapse collapse" aria-labelledby="headingHint1" data-bs-parent="#accordionHint1">
+<div id="collapseHint1" class="accordion-collapse collapse" data-bs-parent="#accordionHint1" aria-labelledby="headingHint1">
 <div class="accordion-body">
-<p>You have to change the grouping column: <code>group_by(domain)</code>
-instead of <code>group_by(publication_year)</code>, and
-<code>x = domain</code> in <code>aes()</code>. If the labels overlap,
-add <code>+ coord_flip()</code> to turn the bars sideways.</p>
+<p>Add a <code>filter()</code> step. It goes after
+<code>summarise()</code>, because the number of publications only exists
+after the summary. Use <code>&gt;=</code> for “greater than or equal
+to”.</p>
 </div>
 </div>
 </div>
@@ -1777,21 +1909,33 @@ add <code>+ coord_flip()</code> to turn the bars sideways.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution2" aria-expanded="false" aria-controls="collapseSolution2">
   <h4 class="accordion-header" id="headingSolution2"> Show me the solution </h4>
 </button>
-<div id="collapseSolution2" class="accordion-collapse collapse" aria-labelledby="headingSolution2" data-bs-parent="#accordionSolution2">
+<div id="collapseSolution2" class="accordion-collapse collapse" data-bs-parent="#accordionSolution2" aria-labelledby="headingSolution2">
 <div class="accordion-body">
-<div class="codewrapper sourceCode" id="cb19">
+<div class="codewrapper sourceCode" id="cb25">
 <h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
 <pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">oa_df</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">group_by</span><span class="op">(</span><span class="va">domain</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">summarise</span><span class="op">(</span>oa_share <span class="op">=</span> <span class="fu">mean</span><span class="op">(</span><span class="va">is_oa</span><span class="op">)</span> <span class="op">*</span> <span class="fl">100</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
-<span>  <span class="fu">ggplot</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="va">domain</span>, y <span class="op">=</span> <span class="va">oa_share</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">geom_col</span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">labs</span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Domain"</span>, y <span class="op">=</span> <span class="st">"Open access share (%)"</span><span class="op">)</span></span></code></pre>
+<code class="sourceCode R"><span><span class="co">#| title: "Publications by Publisher"</span></span>
+<span></span>
+<span><span class="va">oa_by_publisher</span> <span class="op">&lt;-</span> <span class="va">oa_df</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">group_by</span><span class="op">(</span><span class="va">publisher</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">summarise</span><span class="op">(</span></span>
+<span>    publications <span class="op">=</span> <span class="fu">n</span><span class="op">(</span><span class="op">)</span>,</span>
+<span>    oa_publications <span class="op">=</span> <span class="fu">sum</span><span class="op">(</span><span class="va">is_oa</span><span class="op">)</span>,</span>
+<span>    oa_share <span class="op">=</span> <span class="fu">round</span><span class="op">(</span><span class="fu">mean</span><span class="op">(</span><span class="va">is_oa</span><span class="op">)</span> <span class="op">*</span> <span class="fl">100</span>, <span class="fl">1</span><span class="op">)</span></span>
+<span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">filter</span><span class="op">(</span><span class="va">publications</span> <span class="op">&gt;=</span> <span class="fl">20</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">arrange</span><span class="op">(</span><span class="fu">desc</span><span class="op">(</span><span class="va">publications</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">datatable</span><span class="op">(</span></span>
+<span>  <span class="va">oa_by_publisher</span>,</span>
+<span>  rownames <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  colnames <span class="op">=</span> <span class="fu">c</span><span class="op">(</span><span class="st">"Publisher"</span>, <span class="st">"Publications"</span>, <span class="st">"OA publications"</span>, <span class="st">"OA share (%)"</span><span class="op">)</span>,</span>
+<span>  filter <span class="op">=</span> <span class="st">"top"</span></span>
+<span><span class="op">)</span></span></code></pre>
 </div>
-<figure><img src="fig/04-oa-content-rendered-unnamed-chunk-8-1.png" alt="" style="display: block; margin: auto;" class="figure mx-auto d-block"></figure><p>The same <code>group_by()</code> + <code>summarise()</code> +
-<code>ggplot()</code> pattern works for any grouping column.</p>
+<p>With the Göttingen data, 12 publishers should remain in the
+table.</p>
 </div>
 </div>
 </div>
@@ -1805,6 +1949,10 @@ add <code>+ coord_flip()</code> to turn the bars sideways.</p>
 <div class="callout-content">
 <ul>
 <li>
+<code>mutate()</code> adds a column, for example <code>is_oa</code>
+as <code>oa_status != "closed"</code>
+</li>
+<li>
 <code>sum()</code> and <code>mean()</code> of a
 <code>TRUE</code>/<code>FALSE</code> column give the count and the
 proportion of <code>TRUE</code> values</li>
@@ -1812,8 +1960,9 @@ proportion of <code>TRUE</code> values</li>
 <code>ggplot(data, aes(x, y))</code>, followed by a
 <code>geom_...()</code> layer, joined with <code>+</code>
 </li>
-<li>The same <code>group_by()</code> + <code>summarise()</code> +
-<code>ggplot()</code> pattern works for any grouping column</li>
+<li>
+<code>datatable()</code> from the DT package turns a data frame into
+a sortable, searchable table</li>
 </ul>
 </div>
 </div>
@@ -2273,8 +2422,8 @@ any links that you are not going to use.
   "url": "https://doerners.github.io/oa_dashboards_quarto/aio.html",
   "identifier": "https://doerners.github.io/oa_dashboards_quarto/aio.html",
   "dateCreated": "2026-11-16",
-  "dateModified": "2026-12-05",
-  "datePublished": "2026-12-05"
+  "dateModified": "2026-12-06",
+  "datePublished": "2026-12-06"
 }
 
   </script><script>
