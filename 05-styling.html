@@ -256,7 +256,7 @@
       <div class="accordion-body">
         <ul><li><a href="#time-to-make-it-look-good">Time to make it look good</a></li>
 <li><a href="#choosing-a-theme-and-adding-a-logo">Choosing a theme and adding a logo</a></li>
-<li><a href="#matching-value-box-colours-to-the-theme">Matching value box colours to the theme</a></li>
+<li><a href="#value-box-colors">Value box colors</a></li>
 <li><a href="#styling-charts-to-match">Styling charts to match</a></li>
 <li><a href="#formatting-numbers-consistently">Formatting numbers consistently</a></li>
         </ul></div><!--/div.accordion-body-->
@@ -346,7 +346,7 @@
       </div>
     </nav><main id="main-content" class="main-content"><div class="container lesson-content">
         <h1>Styling the Dashboard</h1>
-        <p>Last updated on 2026-12-04 |
+        <p>Last updated on 2026-12-06 |
 
         <a href="https://github.com/doerners/oa_dashboards_quarto/edit/main/episodes/05-styling.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 
@@ -365,9 +365,9 @@
 <div class="card-body">
 <div class="inner">
 <h3 class="card-title">Questions</h3>
-<ul><li>How do you set a dashboard’s overall look with a built-in theme and
-add a logo?</li>
-<li>How do you choose value box colours that match your theme?</li>
+<ul><li>How do you set the overall look of a dashboard with a built-in theme
+and add a logo?</li>
+<li>How do you choose value box colors that match the theme?</li>
 <li>How do you style charts and format numbers consistently?</li>
 </ul></div>
 </div>
@@ -376,12 +376,12 @@ add a logo?</li>
 <div class="card-body">
 <div class="inner bordered">
 <h3 class="card-title">Objectives</h3>
-<ul><li>Set a dashboard’s overall look using a built-in theme and add a logo
-in the YAML header</li>
-<li>Choose value box colours that match the chosen theme</li>
-<li>Apply a consistent <code>ggplot2</code> theme and your own OA
-colours to charts</li>
-<li>Format large numbers consistently using <code>format()</code>
+<ul><li>Set the overall look of a dashboard with a built-in theme and add a
+logo in the YAML header</li>
+<li>Choose value box colors that match the chosen theme</li>
+<li>Apply a <code>ggplot2</code> theme and custom OA colors to
+charts</li>
+<li>Format large numbers consistently with <code>format()</code>
 </li>
 </ul></div>
 </div>
@@ -389,15 +389,16 @@ colours to charts</li>
 </div>
 </div>
 <section><h2 class="section-heading" id="time-to-make-it-look-good">Time to make it look good<a class="anchor" aria-label="anchor" href="#time-to-make-it-look-good"></a></h2>
-<hr class="half-width"><p>In the skeleton episode, we deliberately left styling for later. Now
-is the time.</p>
+<hr class="half-width"><p>In the skeleton episode, we left styling for later. Now is the time.
+We change the look of the whole dashboard with a few lines in the YAML
+header, and then style the charts and numbers.</p>
 </section><section><h2 class="section-heading" id="choosing-a-theme-and-adding-a-logo">Choosing a theme and adding a logo<a class="anchor" aria-label="anchor" href="#choosing-a-theme-and-adding-a-logo"></a></h2>
-<hr class="half-width"><p>Quarto dashboards come with built-in themes (based on a project
-called Bootswatch). Each one changes fonts, colours and spacing across
-the whole dashboard with a single YAML setting. A logo is shown next to
-the title in the navigation bar. Both are settings of the dashboard
-format, so they go <em>inside</em> <code>dashboard:</code>, indented one
-level further, just like <code>orientation</code> before:</p>
+<hr class="half-width"><p>Quarto dashboards come with built-in themes based on a project called
+Bootswatch. Each one changes fonts, colors and spacing across the whole
+dashboard with a single YAML setting. A logo is shown next to the title
+in the navigation bar. Both are settings of the dashboard format, so
+they go <em>inside</em> <code>dashboard:</code>, indented one level
+further, just like <code>orientation</code> in the skeleton episode:</p>
 <div class="codewrapper sourceCode" id="cb1">
 <h3 class="code-label">YAML<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
@@ -406,72 +407,86 @@ level further, just like <code>orientation</code> before:</p>
 <span id="cb1-3"><a href="#cb1-3" tabindex="-1" aria-label="code-block-1-3"></a><span class="fu">format</span><span class="kw">:</span></span>
 <span id="cb1-4"><a href="#cb1-4" tabindex="-1" aria-label="code-block-1-4"></a><span class="at">  </span><span class="fu">dashboard</span><span class="kw">:</span></span>
 <span id="cb1-5"><a href="#cb1-5" tabindex="-1" aria-label="code-block-1-5"></a><span class="at">    </span><span class="fu">theme</span><span class="kw">:</span><span class="at"> morph</span></span>
-<span id="cb1-6"><a href="#cb1-6" tabindex="-1" aria-label="code-block-1-6"></a><span class="at">    </span><span class="fu">logo</span><span class="kw">:</span><span class="at"> images/lc_logo.svg</span></span>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1" aria-label="code-block-1-6"></a><span class="at">    </span><span class="fu">logo</span><span class="kw">:</span><span class="at"> https://raw.githubusercontent.com/LibraryCarpentry/lc-styleguide/refs/heads/main/hex/lc-hex-white.svg</span></span>
 <span id="cb1-7"><a href="#cb1-7" tabindex="-1" aria-label="code-block-1-7"></a><span class="pp">---</span></span></code></pre>
 </div>
-<p>First, create an <code>images</code> folder in your project (the same
-way you created <code>data</code> earlier), download the <a href="https://github.com/LibraryCarpentry/lc-styleguide/blob/main/logo/lc_logo.svg" class="external-link">Library
-Carpentry Logo</a> and move the file into it. The path in
-<code>logo:</code> is relative to your project folder. Render the
-dashboard to see the new look.</p>
+<p>The <code>logo</code> setting accepts a web address, so we do not
+have to download anything. It also accepts the path to a file in the
+project, for example <code>images/logo.svg</code>, if a logo should work
+without an internet connection. Render the dashboard to see the new
+look. As with the image in the skeleton episode, the computer needs to
+have an internet connection while rendering.</p>
 <p>You can browse the full list of themes, with previews, in the <a href="https://quarto.org/docs/output-formats/html-themes.html" class="external-link">Quarto
-theming documentation</a>. Try a few and see which fits your
+theming documentation</a>. Try a few and see which one fits your
 institution.</p>
-</section><section><h2 class="section-heading" id="matching-value-box-colours-to-the-theme">Matching value box colours to the theme<a class="anchor" aria-label="anchor" href="#matching-value-box-colours-to-the-theme"></a></h2>
+</section><section><h2 class="section-heading" id="value-box-colors">Value box colors<a class="anchor" aria-label="anchor" href="#value-box-colors"></a></h2>
 <hr class="half-width"><p>Recall the <code>color</code> option of the value boxes
 (<code>primary</code>, <code>success</code>, <code>warning</code>,
-<code>info</code>). These names refer to a fixed set of colour roles
-defined by Bootstrap, the framework dashboards are built on:
+<code>info</code>). These names refer to a fixed set of color roles
+defined by Bootstrap, the framework that dashboards are built on:
 <code>primary</code>, <code>secondary</code>, <code>success</code>,
 <code>info</code>, <code>warning</code>, <code>danger</code>,
-<code>light</code> and <code>dark</code>. Whichever theme you choose
-defines what each role looks like, so your value boxes automatically
-match the theme, without looking up colour codes. If you need a colour
-outside this set, you can use, for example, hex code colors.</p>
-<div id="colours-carry-meaning" class="callout">
-<div class="callout-square">
-<i class="callout-icon" data-feather="bell"></i>
-</div>
-<span class="callout-header">Callout</span>
-<div id="colours-carry-meaning" class="callout-inner">
-<h3 class="callout-title">Colours carry meaning</h3>
-<div class="callout-content">
-<p>Be consistent: if green means “open” on one card, it should not mean
-“closed” on another. Pick colours once and reuse them.</p>
-</div>
-</div>
-</div>
-</section><section><h2 class="section-heading" id="styling-charts-to-match">Styling charts to match<a class="anchor" aria-label="anchor" href="#styling-charts-to-match"></a></h2>
-<hr class="half-width"><p>Your <code>ggplot2</code> charts do not automatically pick up the
-dashboard’s theme. They need their own styling. Two small additions make
-a big difference.</p>
-<p><strong>A built-in <code>ggplot2</code> theme</strong>, added with
-<code>+</code> like other layers. <code>theme_minimal()</code> removes
-the grey background and gridlines, which fits dashboard cards well:</p>
+<code>light</code> and <code>dark</code>. The theme defines what each
+role looks like, so the value boxes automatically match the theme,
+without looking up color codes.</p>
+<p>If we need a color outside this set, for example a color from an
+institution’s corporate design, the <code>color</code> option also
+accepts any CSS color value, such as a hex code. Here the “Open Access
+Share” box uses a light blue:</p>
 <div class="codewrapper sourceCode" id="cb2">
 <h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
 <pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">oa_df</span> <span class="op">|&gt;</span></span>
+<code class="sourceCode R"><span><span class="co">#| content: valuebox</span></span>
+<span><span class="co">#| title: "Open Access Share"</span></span>
+<span><span class="co">#| icon: percent</span></span>
+<span><span class="co">#| color: "#B5D7F7"</span></span>
+<span></span>
+<span><span class="fu">round</span><span class="op">(</span><span class="fu">mean</span><span class="op">(</span><span class="va">oa_df</span><span class="op">$</span><span class="va">is_oa</span><span class="op">)</span> <span class="op">*</span> <span class="fl">100</span>, <span class="fl">1</span><span class="op">)</span></span></code></pre>
+</div>
+<p>Note the quotation marks around the hex code. Without them, the
+<code>#</code> starts a comment in the chunk options, and rendering
+fails with an error about invalid YAML.</p>
+</section><section><h2 class="section-heading" id="styling-charts-to-match">Styling charts to match<a class="anchor" aria-label="anchor" href="#styling-charts-to-match"></a></h2>
+<hr class="half-width"><p>Our <code>ggplot2</code> charts do not automatically pick up the
+theme of the dashboard. They need their own styling.</p>
+<p>We make two additions to our <code>ggplot2</code> code:</p>
+<p><strong>Using a built-in <code>ggplot2</code> theme</strong>, added
+with <code>+</code> like any other layer. The function
+<code>theme_minimal()</code> removes the grey background, which fits
+dashboard cards well.</p>
+<p>We add it to the chart in the “Overview” page:</p>
+<div class="codewrapper sourceCode" id="cb3">
+<h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co">#| title: "Open Access Share by Publication Year"</span></span>
+<span></span>
+<span><span class="va">oa_df</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">group_by</span><span class="op">(</span><span class="va">publication_year</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">summarise</span><span class="op">(</span>oa_share <span class="op">=</span> <span class="fu">mean</span><span class="op">(</span><span class="va">is_oa</span><span class="op">)</span> <span class="op">*</span> <span class="fl">100</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
+<span>  <span class="fu">summarise</span><span class="op">(</span>oa_share <span class="op">=</span> <span class="fu">mean</span><span class="op">(</span><span class="va">is_oa</span><span class="op">)</span> <span class="op">*</span> <span class="fl">100</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">ggplot</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="fu">factor</span><span class="op">(</span><span class="va">publication_year</span><span class="op">)</span>, y <span class="op">=</span> <span class="va">oa_share</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">geom_col</span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">labs</span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Publication year"</span>, y <span class="op">=</span> <span class="st">"Open access share (%)"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">theme_minimal</span><span class="op">(</span><span class="op">)</span></span></code></pre>
 </div>
-<p><strong>Your own OA colours.</strong> Remember the named vector
-<code>oa_colors</code> from the R episode? Named vectors are exactly
-what the <code>scale_fill_manual()</code> function from
-<code>ggplot2</code> needs: each OA status gets its colour. Define the
-vector in your setup chunk, with one entry for each OA status that
-occurs in your data (check <code>count(oa_status)</code> from the data
-episode):</p>
-<div class="codewrapper sourceCode" id="cb3">
+<p><strong>Defining our own OA colors.</strong> For a second chart we
+want every OA status to have its own color. A <em>named vector</em> is a
+series of values in which every entry has a name. We create a color
+vector, by using the OA statuses as names and color names as values.</p>
+<p>The function <code>scale_fill_manual()</code> from
+<code>ggplot2</code> can apply such a vector to the plot: it assigns
+each bar the color whose name matches its status.</p>
+<p>Because the colors are used in the whole dashboard, we define them in
+a new setup chunk below the two existing ones. Check the statuses in
+your data first with <code>count(oa_df, oa_status)</code> in the
+Console. Then add one entry for each status that occurs:</p>
+<div class="codewrapper sourceCode" id="cb4">
 <h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
 <pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">oa_colors</span> <span class="op">&lt;-</span> <span class="fu">c</span><span class="op">(</span></span>
+<code class="sourceCode R"><span><span class="co">#| include: false</span></span>
+<span><span class="va">oa_colors</span> <span class="op">&lt;-</span> <span class="fu">c</span><span class="op">(</span></span>
 <span>  gold <span class="op">=</span> <span class="st">"gold"</span>,</span>
 <span>  hybrid <span class="op">=</span> <span class="st">"orange"</span>,</span>
 <span>  green <span class="op">=</span> <span class="st">"forestgreen"</span>,</span>
@@ -480,17 +495,19 @@ episode):</p>
 <span>  closed <span class="op">=</span> <span class="st">"grey"</span></span>
 <span><span class="op">)</span></span></code></pre>
 </div>
-<p>The named vector <code>oa_colors</code> is used inside a chart that
-colours the bars by status. For this chart, we need the share of each OA
-status per publication year. We count the articles per year and status,
-calculate each status’s share within its year, and map
-<code>oa_status</code> to the bar colour with
+<p>Run the chunk with the green play arrow. Now we add a second chart
+card below the first one in the left column. It shows the share of each
+OA status per publication year. We count the articles per year and
+status, calculate the share of each status within its year, and map
+<code>oa_status</code> to the bar color with
 <code>fill = oa_status</code>:</p>
-<div class="codewrapper sourceCode" id="cb4">
+<div class="codewrapper sourceCode" id="cb5">
 <h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
 <pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">oa_df</span> <span class="op">|&gt;</span></span>
+<code class="sourceCode R"><span><span class="co">#| title: "Open Access Status by Publication Year"</span></span>
+<span></span>
+<span><span class="va">oa_df</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">count</span><span class="op">(</span><span class="va">publication_year</span>, <span class="va">oa_status</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">group_by</span><span class="op">(</span><span class="va">publication_year</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">mutate</span><span class="op">(</span>share <span class="op">=</span> <span class="va">n</span> <span class="op">/</span> <span class="fu">sum</span><span class="op">(</span><span class="va">n</span><span class="op">)</span> <span class="op">*</span> <span class="fl">100</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -498,22 +515,24 @@ calculate each status’s share within its year, and map
 <span>  <span class="fu">geom_col</span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">scale_fill_manual</span><span class="op">(</span>values <span class="op">=</span> <span class="va">oa_colors</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">labs</span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Publication year"</span>, y <span class="op">=</span> <span class="st">"Share of articles (%)"</span>, fill <span class="op">=</span> <span class="st">"OA status"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">theme_minimal</span><span class="op">(</span><span class="op">)</span> </span></code></pre>
+<span>  <span class="fu">theme_minimal</span><span class="op">(</span><span class="op">)</span></span></code></pre>
 </div>
+<p>Render the dashboard. The bars of each year add up to 100%, and every
+OA status has the same color wherever it appears.</p>
 </section><section><h2 class="section-heading" id="formatting-numbers-consistently">Formatting numbers consistently<a class="anchor" aria-label="anchor" href="#formatting-numbers-consistently"></a></h2>
-<hr class="half-width"><p>For value boxes (and anywhere else you display a large number), a
-comma as thousands separator makes numbers easier to read at a glance:
-<code>1810861</code> versus <code>1,810,861</code>. The
+<hr class="half-width"><p>For value boxes, and anywhere else we display a large number, a comma
+as the thousands separator makes numbers easier to read at a glance, for
+example <code>3047</code> versus <code>3,047</code>. The
 <code>format()</code> function with its <code>big.mark</code> argument
-does this:</p>
-<div class="codewrapper sourceCode" id="cb5">
+adds a thousands separator to large numbers:</p>
+<div class="codewrapper sourceCode" id="cb6">
 <h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
 <pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">format</span><span class="op">(</span><span class="fu">nrow</span><span class="op">(</span><span class="va">oa_df</span><span class="op">)</span>, big.mark <span class="op">=</span> <span class="st">","</span><span class="op">)</span></span></code></pre>
 </div>
-<p>Wrap it around the value in the “Total Publications” box:</p>
-<div class="codewrapper sourceCode" id="cb6">
+<p>We wrap it around the value in the “Total Publications” box:</p>
+<div class="codewrapper sourceCode" id="cb7">
 <h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
 <pre class="downlit sourceCode r">
@@ -532,13 +551,35 @@ does this:</p>
 <div id="challenge-apply-the-styling-everywhere" class="callout-inner">
 <h3 class="callout-title">Challenge: Apply the styling everywhere</h3>
 <div class="callout-content">
-<p>Go through your dashboard and check:</p>
-<ol style="list-style-type: decimal"><li>The count value boxes (“Total Publications”, “Open Access
-Publications”) are wrapped in
-<code>format(..., big.mark = ",")</code>.</li>
-<li>The charts have <code>theme_minimal()</code> added.</li>
-<li>You chose a theme and added the logo to the YAML header.</li>
-</ol><p>Render once more and check that everything looks consistent.</p>
+<p>Go through the dashboard and check the following:</p>
+<ol style="list-style-type: decimal"><li>The count value boxes “Total Publications” and “Open Access
+Publications” use <code>format(..., big.mark = ",")</code>.</li>
+<li>Both charts have <code>theme_minimal()</code>.</li>
+<li>The YAML header contains a theme and a logo.</li>
+</ol><p>Then choose a different theme, change the color of one value box and
+render the dashboard again. Does everything still look consistent?</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution1" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
+  <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
+</button>
+<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
+<div class="accordion-body">
+<div class="codewrapper sourceCode" id="cb8">
+<h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co">#| content: valuebox</span></span>
+<span><span class="co">#| title: "Open Access Publications"</span></span>
+<span><span class="co">#| icon: unlock</span></span>
+<span><span class="co">#| color: success</span></span>
+<span></span>
+<span><span class="fu">format</span><span class="op">(</span><span class="fu">sum</span><span class="op">(</span><span class="va">oa_df</span><span class="op">$</span><span class="va">is_oa</span><span class="op">)</span>, big.mark <span class="op">=</span> <span class="st">","</span><span class="op">)</span></span></code></pre>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -553,18 +594,20 @@ Publications”) are wrapped in
 <code>dashboard:</code> in the YAML header to style the whole dashboard
 at once</li>
 <li>Value box <code>color</code> options (<code>primary</code>,
-<code>success</code>, <code>warning</code>, …) automatically match your
+<code>success</code>, <code>warning</code>, …) automatically match the
 theme</li>
 <li>
 <code>ggplot2</code> charts need their own styling, such as
 <code>theme_minimal()</code>
 </li>
-<li>A named vector of colours, passed to
+<li>The color option of a value box also accepts any CSS color value,
+such as a hex code in quotation marks</li>
+<li>A named vector of colors, passed to
 <code>scale_fill_manual()</code>, gives each OA status a consistent
-colour</li>
+color</li>
 <li>
 <code>format(x, big.mark = ",")</code> adds thousands separators to
-numbers you display</li>
+numbers we display</li>
 </ul></div>
 </div>
 </div>
@@ -632,7 +675,7 @@ any links that you are not going to use.
   "url": "https://doerners.github.io/oa_dashboards_quarto/05-styling.html",
   "identifier": "https://doerners.github.io/oa_dashboards_quarto/05-styling.html",
   "dateCreated": "2026-11-16",
-  "dateModified": "2026-12-04",
+  "dateModified": "2026-12-06",
   "datePublished": "2026-12-06"
 }
 
