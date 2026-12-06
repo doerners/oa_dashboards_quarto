@@ -123,7 +123,7 @@
     <a id="search-button-nav" class="btn btn-primary" href="aio.html" role="button" aria-label="Search the All In One page">Search the All In One page</a>
   </div><!--/div.container-fluid -->
 </nav><aside class="col-md-12 lesson-progress"><div class="progress incubator">
-    <div class="progress-bar incubator" role="progressbar" style="width: 94%" aria-valuenow="94" aria-valuemin="0" aria-valuemax="100" aria-label="Lesson Progress">94%</div>
+    <div class="progress-bar incubator" role="progressbar" style="width: 91%" aria-valuenow="91" aria-valuemin="0" aria-valuemax="100" aria-label="Lesson Progress">91%</div>
   </div>
 </aside><div class="container">
       <div class="row">
@@ -265,7 +265,7 @@
       <div class="accordion-body">
         <ul><li><a href="#rendering-the-dashboard">Rendering the dashboard</a></li>
 <li><a href="#updating-the-dashboard">Updating the dashboard</a></li>
-<li><a href="#sharing-your-dashboard">Sharing your dashboard</a></li>
+<li><a href="#sharing-the-dashboard">Sharing the dashboard</a></li>
 <li><a href="#where-to-go-from-here">Where to go from here</a></li>
         </ul></div><!--/div.accordion-body-->
     </div><!--/div.accordion-collapse-->
@@ -345,7 +345,7 @@
       </div>
     </nav><main id="main-content" class="main-content"><div class="container lesson-content">
         <h1>Rendering, Updating and Sharing</h1>
-        <p>Last updated on 2026-12-04 |
+        <p>Last updated on 2026-12-06 |
 
         <a href="https://github.com/doerners/oa_dashboards_quarto/edit/main/episodes/06-render-and-share.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 
@@ -364,7 +364,7 @@
 <div class="card-body">
 <div class="inner">
 <h3 class="card-title">Questions</h3>
-<ul><li>How do you turn your dashboard into a file that colleagues can
+<ul><li>How do you turn the dashboard into a file that colleagues can
 open?</li>
 <li>How do you update the dashboard when new data arrives?</li>
 <li>Where can you go from here?</li>
@@ -376,25 +376,25 @@ open?</li>
 <div class="inner bordered">
 <h3 class="card-title">Objectives</h3>
 <ul><li>Render the dashboard to a single, shareable HTML file</li>
-<li>Update the dashboard with new data or for a different institution by
-changing one line</li>
-<li>Name next steps for extending your OA dashboard</li>
+<li>Update the dashboard with new data</li>
+<li>Name next steps for extending the OA dashboard</li>
 </ul></div>
 </div>
 </div>
 </div>
 </div>
 <section><h2 class="section-heading" id="rendering-the-dashboard">Rendering the dashboard<a class="anchor" aria-label="anchor" href="#rendering-the-dashboard"></a></h2>
-<hr class="half-width"><p>Every time you click <strong>Render</strong> in RStudio, Quarto runs
-all the code in your document from top to bottom and writes a file named
-after your document with the <code>.html</code> extension, into your
-project folder. Open it with a double click: it works in any web
-browser, and the interactive table work without R or RStudio.</p>
+<hr class="half-width"><p>Every time we click <strong>Render</strong> in RStudio, Quarto runs
+all the code in the document from top to bottom and writes an HTML file
+with the name of the document, here <code>oa_dashboard.html</code>. The
+file is saved in the project folder. To open it, click it in the
+<strong>Files</strong> pane and choose <strong>View in Web
+Browser</strong>, or double-click it in the file manager.</p>
 <p>By default, Quarto also creates a folder
-(<code>filename_files</code>) with supporting files that the HTML file
-needs. To share the dashboard as <strong>one self-contained
-file</strong>, for example as an e-mail attachment or on an intranet
-page, add one more setting to the YAML header:</p>
+(<code>oa_dashboard_files</code>) with supporting files that the HTML
+file needs. To share the dashboard as <strong>one self-contained
+file</strong>, for example as an email attachment or on an intranet
+page, we add one more setting to the YAML header:</p>
 <div class="codewrapper sourceCode" id="cb1">
 <h3 class="code-label">YAML<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
@@ -403,22 +403,23 @@ page, add one more setting to the YAML header:</p>
 <span id="cb1-3"><a href="#cb1-3" tabindex="-1" aria-label="code-block-1-3"></a><span class="fu">format</span><span class="kw">:</span></span>
 <span id="cb1-4"><a href="#cb1-4" tabindex="-1" aria-label="code-block-1-4"></a><span class="at">  </span><span class="fu">dashboard</span><span class="kw">:</span></span>
 <span id="cb1-5"><a href="#cb1-5" tabindex="-1" aria-label="code-block-1-5"></a><span class="at">    </span><span class="fu">theme</span><span class="kw">:</span><span class="at"> morph</span></span>
-<span id="cb1-6"><a href="#cb1-6" tabindex="-1" aria-label="code-block-1-6"></a><span class="at">    </span><span class="fu">logo</span><span class="kw">:</span><span class="at"> images/lc_logo.svg</span></span>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1" aria-label="code-block-1-6"></a><span class="at">    </span><span class="fu">logo</span><span class="kw">:</span><span class="at"> https://raw.githubusercontent.com/LibraryCarpentry/lc-styleguide/refs/heads/main/hex/lc-hex-white.svg</span></span>
 <span id="cb1-7"><a href="#cb1-7" tabindex="-1" aria-label="code-block-1-7"></a><span class="at">    </span><span class="fu">embed-resources</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
 <span id="cb1-8"><a href="#cb1-8" tabindex="-1" aria-label="code-block-1-8"></a><span class="pp">---</span></span></code></pre>
 </div>
-<p>Render again. The resulting dashboard file now contains everything it
-needs.</p>
+<p>Render again. The resulting dashboard file now embeds everything it
+needs to be displayed correctly.</p>
 </section><section><h2 class="section-heading" id="updating-the-dashboard">Updating the dashboard<a class="anchor" aria-label="anchor" href="#updating-the-dashboard"></a></h2>
 <hr class="half-width"><p>This is where a code-based dashboard pays off. Imagine a new data
 export arrives next quarter:</p>
-<ol style="list-style-type: decimal"><li>Save the new CSV in the <code>data</code> folder (with the same file
-name, or adapt the file name in the setup chunk)</li>
+<ol style="list-style-type: decimal"><li>Save the new CSV in the <code>data</code> folder, either with the
+same file name or with a new name that we change in the data setup
+chunk</li>
 <li>Click <strong>Render</strong>
 </li>
-</ol><p>That is all. Every value box, chart and table is recalculated. To
-produce the dashboard for another institution, change
-<code>my_ror</code> in the setup chunk and render.</p>
+</ol><p>Every value box, chart and table is recalculated. The same works for
+data from a different institution: only the file name in the line that
+reads the data changes.</p>
 <div id="challenge-one-dashboard-two-institutions" class="callout challenge">
 <div class="callout-square">
 <i class="callout-icon" data-feather="zap"></i>
@@ -428,44 +429,65 @@ produce the dashboard for another institution, change
 <h3 class="callout-title">Challenge: One dashboard, two
 institutions</h3>
 <div class="callout-content">
-<p>Your library supports a partner institution and wants to compare.
-Change <code>my_ror</code> in the setup chunk of your dashboard to a
-different institution’s ROR ID (from the <code>count()</code> output in
-the data episode) and render again.</p>
-<ol style="list-style-type: decimal"><li>What changed on the dashboard? What stayed the same?</li>
-<li>Which indicators would you want to put next to each other to compare
-the two institutions?</li>
+<p>A colleague from a partner institution would like to see the same
+dashboard but for data from Humboldt-Universität zu Berlin. Change the
+file name in the data setup chunk to <code>oa_data_hu.csv</code>, and
+render again.</p>
+<ol style="list-style-type: decimal"><li>Which value box values change clearly, and which one barely
+changes?</li>
+<li>Which publisher has the most publications in the “Publications”
+table? Is it the same publisher as before?</li>
+<li>How can a reader tell which institution the dashboard shows? Change
+the dashboard so that it does.</li>
 </ol></div>
 </div>
 </div>
-</section><section><h2 class="section-heading" id="sharing-your-dashboard">Sharing your dashboard<a class="anchor" aria-label="anchor" href="#sharing-your-dashboard"></a></h2>
-<hr class="half-width"><p>There are several ways to share a dashboard, from simple to more
-involved:</p>
-<ul><li>send the single HTML file by e-mail or put it on a shared drive or
+<div id="accordionSolution1" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
+  <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
+</button>
+<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
+<div class="accordion-body">
+<ol style="list-style-type: decimal"><li>“Total Publications” (3,047 to 4,125) and “Open Access Publications”
+change clearly. “Open Access Share” is almost the same for both
+institutions.</li>
+<li>With both data sets, most publications are published with Wiley. The
+order of the top three publishers is the same, but the numbers
+differ.</li>
+<li>Nothing in the dashboard names the institution. Adding it to the
+title in the YAML header fixes this, for example
+<code>title: "Open Access Monitoring Dashboard: Humboldt-Universität zu Berlin"</code>.</li>
+</ol></div>
+</div>
+</div>
+</div>
+</section><section><h2 class="section-heading" id="sharing-the-dashboard">Sharing the dashboard<a class="anchor" aria-label="anchor" href="#sharing-the-dashboard"></a></h2>
+<hr class="half-width"><p>There are several ways to share a dashboard, from straightforward to
+more involved:</p>
+<ul><li>send the single HTML file by email or put it on a shared drive or
 intranet page</li>
 <li>publish it on <a href="https://quarto.org/docs/publishing/quarto-pub.html" class="external-link">Quarto Pub</a>
 or <a href="https://quarto.org/docs/publishing/github-pages.html" class="external-link">GitHub
 Pages</a>
 </li>
-<li>use your institution’s web server or an institutional publishing
+<li>use the institution’s web server or an institutional publishing
 platform</li>
 </ul><p>See the Quarto <a href="https://quarto.org/docs/publishing/" class="external-link">publishing documentation</a>
 for details.</p>
 </section><section><h2 class="section-heading" id="where-to-go-from-here">Where to go from here<a class="anchor" aria-label="anchor" href="#where-to-go-from-here"></a></h2>
-<hr class="half-width"><p>You now have all the building blocks of a Quarto dashboard. Natural
-next steps:</p>
+<hr class="half-width"><p>We now have all the building blocks of a Quarto dashboard. Next steps
+might be:</p>
 <ul><li>add a <strong>sidebar</strong> and <strong>tabsets</strong> to
-organise more content (see the Quarto <a href="https://quarto.org/docs/dashboards/layout.html" class="external-link">layout
+organize more content (see the Quarto <a href="https://quarto.org/docs/dashboards/layout.html" class="external-link">layout
 documentation</a>)</li>
-<li>add more OA indicators, such as the share of articles covered by a
-transformative agreement (<code>!is.na(esac_id)</code>), or APC spending
-if you have cost data</li>
-<li>fetch your own data directly from open sources such as OpenAlex
-instead of working with a CSV file</li>
+<li>add more OA indicators, such as the OA share per transformative
+agreement (<code>esac_id</code>), or APC spending if cost data is
+available</li>
+<li>fetch data directly from open sources such as OpenAlex instead of
+working with a local CSV file</li>
 <li>look at the <a href="https://quarto.org/docs/dashboards/examples/" class="external-link">Quarto dashboard
 gallery</a> for ideas</li>
-<li>continue with other <a href="https://librarycarpentry.github.io/" class="external-link">Library Carpentry</a>
-lessons</li>
 </ul><div id="keypoints1" class="callout keypoints">
 <div class="callout-square">
 <i class="callout-icon" data-feather="key"></i>
@@ -477,8 +499,8 @@ lessons</li>
 <strong>Render</strong> runs all code and writes an HTML file;
 <code>embed-resources: true</code> makes it a single shareable file</li>
 <li>To update the dashboard, replace the data and render again; to
-change the institution, change the ROR ID in <code>my_ror</code>
-</li>
+change the institution, change the file name in the data setup
+chunk</li>
 <li>A dashboard can be shared as a single HTML file, or published on
 Quarto Pub or GitHub Pages</li>
 </ul></div>
@@ -548,7 +570,7 @@ any links that you are not going to use.
   "url": "https://doerners.github.io/oa_dashboards_quarto/06-render-and-share.html",
   "identifier": "https://doerners.github.io/oa_dashboards_quarto/06-render-and-share.html",
   "dateCreated": "2026-11-16",
-  "dateModified": "2026-12-04",
+  "dateModified": "2026-12-06",
   "datePublished": "2026-12-06"
 }
 
