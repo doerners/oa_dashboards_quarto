@@ -246,8 +246,6 @@ table we build later:
 ````markdown
 # Publications
 
-## Row
-
 ```{r}
 #| title: "Publications by Publisher"
 
