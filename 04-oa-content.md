@@ -175,7 +175,13 @@ different transformative agreements (`esac_id`) appear in our data?* Add a
 fourth value box titled "Transformative Agreements" to the first row. Set the
 icon to `file-earmark-text` and the color to `info`. 
 
+:::::::::::::::::::::::: hint
+
+## Hint
+
 The `n_distinct()` function counts the distinct values of a column.
+
+:::::::::::::::::::::::::::::::::
 
 :::::::::::::::::::::::: solution
 
