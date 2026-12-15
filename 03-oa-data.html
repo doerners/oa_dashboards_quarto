@@ -25,15 +25,15 @@
     <div class="col-md-8">
       <div class="large-logo">
         <a href="index.html">
-        <img id="incubator-logo" alt="This lesson explores how to build such a dashboard for OA monitoring with Quarto and the R programming language in RStudio. It is designed for library and information professionals in the open access field, such as OA monitoring, scholarly communication and publication services, who want to build a dashboard they can update themselves." src="assets/images/incubator-logo.svg"></a>
+        <img id="incubator-logo" alt="This lesson explores how to build a dashboard for OA monitoring with Quarto and the R programming language in RStudio. It is designed for library and information professionals in the open access field, such as OA monitoring, scholarly communication and publication services, who want to build a dashboard they can update themselves." src="assets/images/incubator-logo.svg"></a>
 
-        <span class="badge text-bg-danger">
-          <abbr title="This lesson is in the pre-alpha phase, which means that it is in early development, but has not yet been taught.">
+        <span class="badge text-bg-warning">
+          <abbr title="This lesson is in the alpha phase, which means that it has been taught once and lesson authors are iterating on feedback.">
             <a href="https://docs.carpentries.org/resources/curriculum/lesson-life-cycle.html" class="external-link alert-link">
-              <i aria-hidden="true" class="icon" data-feather="alert-octagon" style="border-radius: 5px"></i>
-              Pre-Alpha
+              <i aria-hidden="true" class="icon" data-feather="alert-triangle" style="border-radius: 5px"></i>
+              Alpha
             </a>
-            <span class="visually-hidden">This lesson is in the pre-alpha phase, which means that it is in early development, but has not yet been taught.</span>
+            <span class="visually-hidden">This lesson is in the alpha phase, which means that it has been taught once and lesson authors are iterating on feedback.</span>
           </abbr>
         </span>
 
@@ -78,7 +78,7 @@
     </button>
     <div class="nav-logo">
       <a href="index.html">
-      <img class="small-logo" alt="This lesson explores how to build such a dashboard for OA monitoring with Quarto and the R programming language in RStudio. It is designed for library and information professionals in the open access field, such as OA monitoring, scholarly communication and publication services, who want to build a dashboard they can update themselves." src="assets/images/incubator-logo-sm.svg"></a>
+      <img class="small-logo" alt="This lesson explores how to build a dashboard for OA monitoring with Quarto and the R programming language in RStudio. It is designed for library and information professionals in the open access field, such as OA monitoring, scholarly communication and publication services, who want to build a dashboard they can update themselves." src="assets/images/incubator-logo-sm.svg"></a>
     </div>
     <div class="lesson-title-md">
       Open Access Monitoring Dashboards with Quarto
@@ -123,7 +123,7 @@
     <a id="search-button-nav" class="btn btn-primary" href="aio.html" role="button" aria-label="Search the All In One page">Search the All In One page</a>
   </div><!--/div.container-fluid -->
 </nav><aside class="col-md-12 lesson-progress"><div class="progress incubator">
-    <div class="progress-bar incubator" role="progressbar" style="width: 31%" aria-valuenow="31" aria-valuemin="0" aria-valuemax="100" aria-label="Lesson Progress">31%</div>
+    <div class="progress-bar incubator" role="progressbar" style="width: 44%" aria-valuenow="44" aria-valuemin="0" aria-valuemax="100" aria-label="Lesson Progress">44%</div>
   </div>
 </aside><div class="container">
       <div class="row">
@@ -258,16 +258,7 @@
 <div class="accordion accordion-flush" id="accordionFlush6">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading6">
-        <a href="05-styling.html">5. Styling the Dashboard</a>
-    </div><!--/div.accordion-header-->
-
-  </div><!--/div.accordion-item-->
-</div><!--/div.accordion-flush-->
-
-<div class="accordion accordion-flush" id="accordionFlush7">
-  <div class="accordion-item">
-    <div class="accordion-header" id="flush-heading7">
-        <a href="06-render-and-share.html">6. Rendering, Updating and Sharing</a>
+        <a href="05-render-and-share.html">5. Rendering, Updating and Sharing</a>
     </div><!--/div.accordion-header-->
 
   </div><!--/div.accordion-item-->
@@ -345,7 +336,7 @@
       </div>
     </nav><main id="main-content" class="main-content"><div class="container lesson-content">
         <h1>Starting with OA Data</h1>
-        <p>Last updated on 2026-12-05 |
+        <p>Last updated on 2026-12-15 |
 
         <a href="https://github.com/doerners/oa_dashboards_quarto/edit/main/episodes/03-oa-data.Rmd" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 
@@ -417,7 +408,10 @@ line once in the <strong>Console</strong>:</p>
 dashboard, the output of a code chunk becomes a card. Chunks that
 produce no output do not become cards, but our setup chunks print
 messages when packages and data are loaded. The chunk option
-<code>#| include: false</code> keeps all of this off the dashboard.</p>
+<code>#| include: false</code> keeps all of this off the dashboard. The
+code in the chunks still runs: every time we render the dashboard,
+Quarto runs all chunks from top to bottom, including the setup
+chunks.</p>
 <p>Insert a new chunk (<strong>Ctrl+Alt+I</strong> /
 <strong>Cmd+Option+I</strong>). The first chunk loads the packages:</p>
 <div class="codewrapper sourceCode" id="cb2">
@@ -449,8 +443,8 @@ the <code>data</code> folder next to your <code>.qmd</code> file. Run
 this chunk with the green play arrow as well. The object
 <code>oa_df</code> should now appear in the <strong>Environment</strong>
 pane.</p>
-<p>Keeping packages and data in separate chunks makes the document
-easier to read. It also means that to build the dashboard for another
+<p>Keeping packages and data in separate chunks keeps the document
+organized. It also means that to build the dashboard for another
 institution, we only have to change the file name in this one line.</p>
 <p>The top of our document now looks like this:</p>
 <div class="codewrapper sourceCode" id="cb4">
@@ -522,7 +516,11 @@ $ domain           &lt;chr&gt; "Social Sciences", "Physical Sciences", "Health S
 <p>The function <code>count()</code> counts how often each value appears
 in a column. With <code>sort = TRUE</code>, the most common values come
 first. We use it to see how the articles are distributed over the open
-access statuses:</p>
+access statuses. The symbol <code>|&gt;</code> is called the
+<em>pipe</em>. It takes the result on its left, here <code>oa_df</code>,
+and passes it to the function on its right. We can read it as “and
+then”: take <code>oa_df</code>, and then count the values of
+<code>oa_status</code>:</p>
 <div class="codewrapper sourceCode" id="cb9">
 <h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
@@ -545,8 +543,8 @@ access statuses:</p>
 </div>
 <p>The column <code>oa_status</code> names the open access route (for
 example gold, hybrid or green) or says that an article is
-<code>closed</code>. In the next episodes we use it to calculate the key
-numbers for our dashboard.</p>
+<code>closed</code>. In the next episodes we use it to calculate numbers
+for our dashboard.</p>
 <div id="challenge-explore-two-more-columns" class="callout challenge">
 <div class="callout-square">
 <i class="callout-icon" data-feather="zap"></i>
@@ -566,7 +564,7 @@ numbers for our dashboard.</p>
 <button class="accordion-button hint-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseHint1" aria-expanded="false" aria-controls="collapseHint1">
   <h4 class="accordion-header" id="headingHint1"> Give me a hint </h4>
 </button>
-<div id="collapseHint1" class="accordion-collapse collapse" aria-labelledby="headingHint1" data-bs-parent="#accordionHint1">
+<div id="collapseHint1" class="accordion-collapse collapse" data-bs-parent="#accordionHint1" aria-labelledby="headingHint1">
 <div class="accordion-body">
 <p>Pass the column name to <code>count()</code>. For the second
 question, add <code>sort = TRUE</code>.</p>
@@ -579,7 +577,7 @@ question, add <code>sort = TRUE</code>.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
   <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
 <div class="accordion-body">
 <div class="codewrapper sourceCode" id="cb11">
 <h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
@@ -704,8 +702,8 @@ any links that you are not going to use.
   "url": "https://doerners.github.io/oa_dashboards_quarto/03-oa-data.html",
   "identifier": "https://doerners.github.io/oa_dashboards_quarto/03-oa-data.html",
   "dateCreated": "2026-11-16",
-  "dateModified": "2026-12-05",
-  "datePublished": "2026-12-10"
+  "dateModified": "2026-12-15",
+  "datePublished": "2026-12-15"
 }
 
   </script><script>
