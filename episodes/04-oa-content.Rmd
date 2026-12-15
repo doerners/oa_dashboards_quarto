@@ -1,7 +1,7 @@
 ---
 title: "Adding OA Content"
-teaching: 40
-exercises: 12
+teaching: 62
+exercises: 15
 ---
 
 :::::::::::::::::::::::::::::::::::::: questions
@@ -65,11 +65,15 @@ oa_df |>
 
 ## Calculating values for the value boxes
 
-Each value box in our skeleton ends with a placeholder. First, we work out the
-three numbers, one line at a time. We try each line in the **Console**.
+Each value box in our skeleton ends with a placeholder. We work out the three
+numbers one at a time, directly in the value box chunks. To run a line, highlight 
+it and press `Ctrl+Enter` / `Cmd+Enter`. RStudio runs the line and shows the 
+result in the **Console**. This way, we do not have to render the whole dashboard 
+to see a result.
 
 **Total publications:** our data frame has one row per article, so the total number of articles 
-is equal to the number of rows in `oa_df`. The function `nrow()` returns exactly that number:
+is equal to the number of rows in `oa_df`. The function `nrow()` returns exactly that number. 
+Replace the placeholder `"1,234"` in the first value box chunk with the following line and run it:
 
 ```{r}
 nrow(oa_df)
@@ -77,19 +81,20 @@ nrow(oa_df)
 
 **Open access publications:** the values in our `is_oa` column are `TRUE` for 
 OA articles. R treats `TRUE` as `1` and `FALSE` as `0`, so the `sum()` function 
-applied to our `is_oa` column counts the number of OA articles:
+applied to our `is_oa` column counts the number of OA articles. Replace the placeholder
+`"765"` in the second value box chunk and run the line:
 
 ```{r}
 sum(oa_df$is_oa)
 ```
 
-**Open access share:** the `mean()` function applied to a column of `TRUE` and
-`FALSE` values returns the proportion of `TRUE` values. When we apply the `mean()` 
-function to our `is_oa` column, we get the proportion of OA articles. 
-We will multiply the value by 100 to get the percentage:
+**Open access share:** the share of OA publications is the number of OA publications
+divided by the total number of publications. We reuse the two numbers from above and
+multiply the result by 100 to get a percentage. Replace the placeholder `"62"` in
+the third value box chunk and run the line:
 
 ```{r}
-mean(oa_df$is_oa) * 100
+sum(oa_df$is_oa) / nrow(oa_df) * 100
 ```
 
 The `round()` function rounds values to the specified number of decimal places. 
@@ -97,22 +102,20 @@ Applied to our OA share value, we can control the number of decimal places to be
 displayed in our value box:
 
 ```{r}
-round(mean(oa_df$is_oa) * 100, 1)
+round(sum(oa_df$is_oa) / nrow(oa_df) * 100, 1)
 ```
 
 :::::::::::::::::::::::::::::::::::::: callout
 
-## A handy trick: `mean()` of a logical column
+## A shortcut: `mean()`
 
-A column of `TRUE`/`FALSE` values is turned into `1`/`0` when we do arithmetic
-with it. The *sum* is therefore the number of `TRUE` values, and the *mean* is
-the proportion of `TRUE` values. This is a common shortcut for the question
-"what share of rows meet this condition?".
+`mean(oa_df$is_oa)` returns the same proportion in one step, because the mean of a
+`TRUE`/`FALSE` column is the proportion of `TRUE` values. 
 
 ::::::::::::::::::::::::::::::::::::::::::::::
 
-Now we replace the placeholder line in each value box of our dashboard. Only the
-**last line** of each chunk changes. The chunk options stay the same:
+The three value box chunks now look like this. Only the **last line** of each chunk
+changed, the chunk options stay the same:
 
 ```r
 #| content: valuebox
@@ -138,7 +141,7 @@ sum(oa_df$is_oa)
 #| icon: percent
 #| color: warning
 
-round(mean(oa_df$is_oa) * 100, 1)
+round(sum(oa_df$is_oa) / nrow(oa_df) * 100, 1)
 ```
 
 Click **Render**. The three boxes now show numbers calculated from our data.
@@ -193,51 +196,86 @@ ggplot(data, aes(x = ..., y = ...)) +
   bars or `geom_line()` for a line
 - Layers are combined with `+`, not with the pipe `|>`
 
-We use these building blocks to answer the monitoring question: *How has the OA share changed over the publication years?* 
+We use these building blocks to answer the monitoring question: 
+*How has the OA share changed over the publication years?* 
 
-First, we calculate the OA share per year with `group_by()` and `summarise()`, 
-using the same `mean()` trick as before:
+We build the chart directly in the placeholder chunk in the **left column** of the second
+row on the "Overview" page. Its `title` option gives the card its title. We extend the chunk
+step by step and run it after each step, so that we do not have to
+render the whole dashboard.
 
-```{r}
-oa_df |>
-  group_by(publication_year) |>
-  summarise(oa_share = mean(is_oa) * 100)
-```
-
-Now we pass this result on to `ggplot()` with the pipe:
-
-```{r, fig.alt="Bar chart of the open access share in percent for each publication year"}
-oa_df |>
-  group_by(publication_year) |>
-  summarise(oa_share = mean(is_oa) * 100) |>
-  ggplot(aes(x = factor(publication_year), y = oa_share)) +
-  geom_col() +
-  labs(x = "Publication year", y = "Open access share (%)")
-```
-
-The pipe feeds the summarized data into `ggplot()` as its first argument. Only
-after the `ggplot()` call do we switch to `+` for adding layers.
-
-Two details: `factor(publication_year)` tells R to treat each year as a
-category, so every bar gets its own label on the x axis. `labs()` sets readable
-axis labels. Without it, the axes would show the column names `publication_year`
-and `oa_share`.
-
-To add the chart to the dashboard, replace the placeholder chunk in the **left column** 
-of the second row on the "Overview" page. The chunk contains both the
-calculation and the chart, and the `title` option gives the card its title:
+First, we calculate the OA share per year with `group_by()` and `summarise()`. 
+We use the same calculation as before, but now for each year: the number of OA articles
+divided by the number of all articles. Inside `summarise()`, the function `n()`
+counts the number of rows in each group, here the number of articles for each year. 
+Replace the placeholder text in the chunk:
 
 ```r
 #| title: "Open Access Share by Publication Year"
-
+ 
 oa_df |>
   group_by(publication_year) |>
-  summarise(oa_share = mean(is_oa) * 100) |>
+  summarise(oa_share = sum(is_oa) / n() * 100)
+```
+
+Running the chunk shows the result:
+ 
+```{r, echo=FALSE}
+oa_df |>
+  group_by(publication_year) |>
+  summarise(oa_share = sum(is_oa) / n() * 100)
+```
+
+Now we pass this result on to `ggplot()` with the pipe. We add a pipe
+at the end of the `summarise()` line, followed by the `ggplot()` and 
+`geom_col()` layers:
+
+```r
+#| title: "Open Access Share by Publication Year"
+ 
+oa_df |>
+  group_by(publication_year) |>
+  summarise(oa_share = sum(is_oa) / n() * 100) |>
+  ggplot(aes(x = factor(publication_year), y = oa_share)) +
+  geom_col()
+```
+
+```{r, echo=FALSE, fig.alt="Bar chart of the open access share in percent for each publication year"}
+oa_df |>
+  group_by(publication_year) |>
+  summarise(oa_share = sum(is_oa) / n() * 100) |>
+  ggplot(aes(x = factor(publication_year), y = oa_share)) +
+  geom_col()
+```
+
+The pipe feeds the summarized data into `ggplot()` as its first argument. Only
+after the `ggplot()` call do we switch to `+` for adding layers. The function
+`factor(publication_year)` tells R to treat each year as a category, so every 
+year becomes a label on the x axis.
+
+Finally, we add `labs()`. It sets readable axis labels. Without it, the
+axes show the column names `publication_year` and `oa_share`:
+
+```r
+#| title: "Open Access Share by Publication Year"
+ 
+oa_df |>
+  group_by(publication_year) |>
+  summarise(oa_share = sum(is_oa) / n() * 100) |>
   ggplot(aes(x = factor(publication_year), y = oa_share)) +
   geom_col() +
   labs(x = "Publication year", y = "Open access share (%)")
 ```
-
+ 
+```{r, echo=FALSE, fig.alt="Bar chart of the open access share in percent for each publication year"}
+oa_df |>
+  group_by(publication_year) |>
+  summarise(oa_share = sum(is_oa) / n() * 100) |>
+  ggplot(aes(x = factor(publication_year), y = oa_share)) +
+  geom_col() +
+  labs(x = "Publication year", y = "Open access share (%)")
+```
+ 
 Render the dashboard and check the result.
 
 ## An interactive table
@@ -251,31 +289,50 @@ We fill the second page, "Publications", with such an interactive table. First, 
 summary with one row per publisher: the number of publications, the number of
 OA publications and the OA share. 
 
-We use the functions `group_by()`, `summarise()`, `sum()` and `mean()`, plus `arrange()` to create the summary:
+We build the table directly in the placeholder chunk on the "Publications" page. 
+We use the functions `group_by()`, `summarise()`, `sum()` and `mean()`, 
+plus `arrange()` to create the summary. The function `summarise()` can calculate 
+several values at once. We separate each calculation with commas. 
+The function `n()` counts the rows in each group, and `desc()`
+inside `arrange()` puts the largest number of publications first:
 
-```{r}
+```r
+#| title: "Publications by Publisher"
+ 
 oa_by_publisher <- oa_df |>
   group_by(publisher) |>
   summarise(
     publications = n(),
     oa_publications = sum(is_oa),
-    oa_share = round(mean(is_oa) * 100, 1)
+    oa_share = round(sum(is_oa) / n() * 100, 1)
   ) |>
   arrange(desc(publications))
-
+ 
+oa_by_publisher
+```
+ 
+```{r, echo=FALSE}
+oa_by_publisher <- oa_df |>
+  group_by(publisher) |>
+  summarise(
+    publications = n(),
+    oa_publications = sum(is_oa),
+    oa_share = round(sum(is_oa) / n() * 100, 1)
+  ) |>
+  arrange(desc(publications))
+ 
 oa_by_publisher
 ```
 
-The function `summarise()` can calculate several values at once. We separate them
-with commas. The function `n()` counts the rows in each group, and `desc()`
-inside `arrange()` puts the largest number of publications first.
-
-The `DT` package provides the `datatable()` function that turns a data frame 
-into an interactive table with sorting, searching and paging.
-
-We already loaded the package with `library(DT)` in the first setup chunk. 
-Now we replace the placeholder chunk on the "Publications" page. The chunk
-calculates the summary and passes it to `datatable()`:
+If you run the chunk R prints the table and displays `A tibble: 43 × 4` at the top. 
+This means that the result is a tibble that has 43 rows and 4 columns. 
+A tibble is the tidyverse version of a data frame.
+ 
+The `DT` package provides the `datatable()` function that turns a data frame
+into an interactive table with sorting, searching and paging. We already loaded the
+package with `library(DT)` in the first setup chunk. To display the summary as an
+interactive table, we replace the last line of the chunk, `oa_by_publisher`, with
+`datatable(oa_by_publisher)`:
 
 ```r
 #| title: "Publications by Publisher"
@@ -295,8 +352,8 @@ datatable(oa_by_publisher)
 Render the dashboard and switch to the "Publications" page. Click a column
 header to sort, or type into the search box to try out the table.
 
-The default table is already useful, but `datatable()` has arguments to adapt
-its display:
+The default table is already useful, but `datatable()` has arguments to further 
+adapt its display:
 
 ```r
 datatable(
@@ -363,8 +420,8 @@ With the Göttingen data, 12 publishers should remain in the table.
 
 ::::::::::::::::::::::::::::::::::::: keypoints
 
-- `mutate()` adds a column, for example `is_oa` as `oa_status != "closed"`
-- `sum()` and `mean()` of a `TRUE`/`FALSE` column give the count and the proportion of `TRUE` values
+- `mutate()` adds a column, for example `is_oa`
+- `sum()` of a `TRUE`/`FALSE` column counts the `TRUE` values; dividing by `nrow()` or `n()` gives their share
 - A `ggplot2` chart starts with `ggplot(data, aes(x, y))`, followed by a `geom_...()` layer, joined with `+`
 - `datatable()` from the DT package turns a data frame into a sortable, searchable table
 

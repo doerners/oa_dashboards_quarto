@@ -15,9 +15,7 @@
 carpentry: 'incubator'
 
 # Alt-text description of the lesson.
-carpentry_description: 'This lesson explores how to build such a dashboard for OA monitoring with Quarto and the R programming language in
-RStudio. It is designed for library and information professionals in the open access field, such as OA monitoring, scholarly communication
-and publication services, who want to build a dashboard they can update themselves.'
+carpentry_description: 'This lesson explores how to build a dashboard for OA monitoring with Quarto and the R programming language in RStudio. It is designed for library and information professionals in the open access field, such as OA monitoring, scholarly communication and publication services, who want to build a dashboard they can update themselves.'
 
 # Overall title for pages.
 title: 'Open Access Monitoring Dashboards with Quarto'
@@ -30,7 +28,7 @@ keywords: 'open access, open access monitoring, scholarly communication, dashboa
 
 # Life cycle stage of the lesson
 # possible values: pre-alpha, alpha, beta, stable
-life_cycle: 'pre-alpha' # FIXME
+life_cycle: 'alpha'
 
 # License of the lesson
 license: 'CC-BY 4.0'
@@ -72,8 +70,7 @@ episodes:
 - 02-dashboard-skeleton.md
 - 03-oa-data.Rmd
 - 04-oa-content.Rmd
-- 05-styling.md
-- 06-render-and-share.md
+- 05-render-and-share.md
 
 # Information for Learners
 learners:

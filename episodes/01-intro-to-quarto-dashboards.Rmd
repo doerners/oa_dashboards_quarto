@@ -1,6 +1,6 @@
 ---
 title: "Introduction to Quarto Dashboards"
-teaching: 10
+teaching: 20
 exercises: 5
 ---
 
@@ -45,17 +45,7 @@ read it at a glance instead of working through a long report. For open access
 
 ## What is Quarto?
 
-[Quarto](https://quarto.org/) is an open-source publishing system. Text and
-code are written in one plain-text file with the extension `.qmd`. When the
-file is rendered, Quarto runs the code and combines its results with the text
-into a finished document. Quarto is not tied to R or RStudio: it also works
-with other languages such as Python and Julia, and with other editors such as
-[JupyterLab](https://jupyter.org/#jupyterlab-a-next-generation-notebook-interface)
-or [Visual Studio Code](https://code.visualstudio.com/).
-
-The same Quarto source document can be rendered into many output formats: HTML pages, PDFs,
-Word documents, presentations, websites, books or dashboards. Which one is
-produced depends on the `format` chosen. Much of how the source document is written stays the same.
+[Quarto](https://quarto.org/) is an open-source publishing system. A Quarto document is a plain-text file with the extension `.qmd`. We can write text and code together in one Quarto document. When we turn the source file into the output document (rendering the file), Quarto runs the code and combines its results with the text into a finished document. Which kind of document we get depends on the output format we choose in the file, for example an HTML page, a PDF or a Word document. In this lesson we use Quarto with R in RStudio, but Quarto also works with other languages such as Python or Julia and with other editors such as [JupyterLab](https://jupyter.org/#jupyterlab-a-next-generation-notebook-interface) or [Visual Studio Code](https://code.visualstudio.com/).
 
 ## Components of a Quarto document
 
@@ -84,9 +74,7 @@ Some text with **bold** words.
 3. **Code chunks**, which run code and put the result (a number, a table, a
    chart) into the document.
 
-When the file is *rendered*, Quarto runs the code, combines the results with
-the text and writes the output file, for example an `.html` file. If the data
-or the code changes, rendering again produces an updated document.
+When the file is rendered, the `format` setting in the YAML header decides which output file we get: `format: html` gives an HTML page, and by changing this one setting the same source can be rendered into a PDF, a Word document, a presentation or a dashboard. If the data or the code changes, rendering again produces an updated document.
 
 
 ## What is a Quarto dashboard?
@@ -102,36 +90,23 @@ format: dashboard
 ---
 ````
 
+In a standard Quarto document, for example with `format: html`, the content flows from top to bottom and we scroll to read it. The predefined dashboard layout replaces this with a grid of rows and columns that we fill with components. Several elements are visible on the screen at once.
+
 ## Components of a Quarto dashboard
 
-```{r, echo=FALSE, fig.cap="The main components of a Quarto dashboard: <br/> navigation bar, sidebar, rows, columns, cards, pages and tabsets", fig.alt="The main components of a Quarto dashboard: navigation bar, sidebar, rows, columns, cards, pages and tabsets"}
-knitr::include_graphics("fig/quarto_dashboard_components.png")
+```{r, echo=FALSE, fig.cap="The main components of a Quarto dashboard: <br/> navigation bar, pages, sidebar, rows, columns, cards, value boxes and tabsets", fig.alt="Schematic of a dashboard. A navigation bar with a title and two page tabs is on top. A sidebar is on the left. The main area has three rows: a row of three value boxes, a row with two cards side by side in two columns, and a row with one card that has two tabs."}
+knitr::include_graphics("fig/quarto_dashboard_components.svg")
 ```
-
-Instead of flowing from top to bottom like a report, the content of a
-dashboard is arranged in a grid of rows, columns and cards. When rendered, the
-dashboard becomes a static HTML page: a snapshot created at the moment of
-rendering, not a live view of a database.
 
 A Quarto dashboard is built from these components:
 
 **Navigation bar**: the bar at the top of every dashboard. It shows the title
-(and, optionally, a logo) and, if there is more than one page, a tab for each page.
+(and, optionally, a logo) and a tab for each page.
 
-**Pages**: each page is shown as its own tab in the navigation bar. A
-single-page dashboard shows no page tabs.
+**Pages**: each page is shown as its own tab in the navigation bar.
 
-**Rows and columns**: a page is divided into rows (the default) or columns.
-Rows can be split further into columns, and columns into rows. In the figure,
-the two teal cards sit side by side as *columns* within one *row*, and the grey
-card below forms a second row on its own. The default can be switched with the
-`orientation` setting in the YAML header:
-
-````yaml
-format:
-  dashboard:
-    orientation: columns
-````
+**Rows and columns**: the content of a page is arranged in rows (the default). 
+Rows can be split further into columns, and columns into rows.
 
 **Cards**: the bordered panels that hold the content. The output of every code
 chunk becomes a card automatically. Text and images can be put into cards too.
@@ -144,8 +119,11 @@ dropdown menus or sliders.
 
 **Tabsets**: tabs that stack two or more cards together.
 
-In this lesson we focus on creating a navigation bar, pages, rows, columns, cards and
-value boxes.
+When rendered, a dashboard becomes a static HTML page. Think of it as a snapshot 
+created at the moment of rendering, not a live view of a database.
+ 
+In this lesson we focus on creating a navigation bar, pages, rows, columns, cards and value boxes.
+
 
 :::::::::::::::::::::::::::::::::::::: challenge
 

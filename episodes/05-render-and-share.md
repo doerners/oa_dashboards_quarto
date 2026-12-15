@@ -29,21 +29,22 @@ To open it, click it in the **Files** pane and choose **View in Web Browser**,
 or double-click it in the file manager.
 
 By default, Quarto also creates a folder (`oa_dashboard_files`) with supporting
-files that the HTML file needs. To share the dashboard as **one self-contained file**, 
-for example as an email attachment or on an intranet page, we add one
-more setting to the YAML header:
-
+files that the HTML file needs for its correct display. To share the dashboard 
+as **one self-contained file**, for example as an email attachment or on 
+an intranet page, we add one more setting to the YAML header. It is a sub-setting 
+of `dashboard` called `embed-resources`. We need to indent the `dashboard` setting and add 
+`embed-resources: true` below it, indented one level further 
+(see the callout on indentation in the skeleton episode):
+ 
 ```yaml
 ---
 title: "Open Access Monitoring Dashboard"
 format:
   dashboard:
-    theme: morph
-    logo: https://raw.githubusercontent.com/LibraryCarpentry/lc-styleguide/refs/heads/main/hex/lc-hex-white.svg
     embed-resources: true
 ---
 ```
-
+ 
 Render again. The resulting dashboard file now embeds everything it needs to be displayed correctly.
 
 ## Updating the dashboard
@@ -98,12 +99,14 @@ There are several ways to share a dashboard, from straightforward to more involv
 - use the institution's web server or an institutional publishing platform
 
 See the Quarto [publishing documentation](https://quarto.org/docs/publishing/)
-for details.
+for details on publishing and sharing.
 
 ## Where to go from here
 
 We now have all the building blocks of a Quarto dashboard. Next steps might be:
 
+- change the look of the dashboard with a built-in theme, a logo and custom colors
+  (see the Quarto [theming documentation](https://quarto.org/docs/dashboards/theming.html))
 - add a **sidebar** and **tabsets** to organize more content
   (see the Quarto [layout documentation](https://quarto.org/docs/dashboards/layout.html))
 - add more OA indicators, such as the OA share per transformative agreement
@@ -115,7 +118,7 @@ We now have all the building blocks of a Quarto dashboard. Next steps might be:
 ::::::::::::::::::::::::::::::::::::: keypoints
 
 - **Render** runs all code and writes an HTML file; `embed-resources: true` makes it a single shareable file
-- To update the dashboard, replace the data and render again; to change the institution, change the file name in the data setup chunk
+- To update the dashboard, replace the data and render again
 - A dashboard can be shared as a single HTML file, or published on Quarto Pub or GitHub Pages
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
