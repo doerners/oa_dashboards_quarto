@@ -52,20 +52,14 @@ gold open access
 green open access
 :   an open access publishing route in which a free copy of an article is made available in a repository.
 
-hex code
-:   a `#` symbol followed by a six-digit combination of numbers and letters representing a color, such as `#B5D7F7`. Each pair of characters stands for the intensity of red, green and blue in the color.
-
 hybrid open access
 :   an open access publishing route in which an article is made open in a journal that otherwise rquires a subscription.
 
-ISSN-L
-:   the linking ISSN, a journal identifier that stands for all versions of a journal, such as print and online.
+indentation
+:   the spaces at the beginning of a line. In a YAML header, indentation shows which setting belongs to which other setting.
 
 Markdown
 :   a lightweight markup language to write formatted text in a plain text file.
-
-named vector
-:   a series of values in which each value is assigned a name.
  
 navigation bar
 :   the bar at the top of a dashboard that shows the title, an optional logo and a tab for each page.
@@ -105,13 +99,7 @@ relative path
  
 render
 :   to run all the code in a Quarto document and combine it with the text in the document to produce the output file.
- 
-repository
-:   an online archive in which researchers can deposit and share their publications.
- 
-ROR
-:   Research Organization Registry, an open identifier system for research institutions.
- 
+
 row
 :   a horizontal section of a dashboard that holds one or more cards.
  
@@ -119,7 +107,7 @@ RStudio project
 :   a folder that RStudio treats as one working unit.
  
 self-contained HTML file
-:   an HTML file that includes everything it needs to be displayed.
+:   an HTML file that embeds everything it needs to be displayed, such as images and styles.
  
 setup chunk
 :   a code chunk at the beginning of a document that loads packages and data.
