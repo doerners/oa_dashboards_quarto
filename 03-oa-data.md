@@ -1,6 +1,6 @@
 ---
 title: "Starting with OA Data"
-teaching: 25
+teaching: 23
 exercises: 5
 ---
 
@@ -52,7 +52,9 @@ chunks at the very top, **above the first heading** but below the YAML header.
 In a dashboard, the output of a code chunk becomes a card. Chunks that produce
 no output do not become cards, but our setup chunks print messages when
 packages and data are loaded. The chunk option `#| include: false` keeps all of
-this off the dashboard.
+this off the dashboard. The code in the chunks still runs: every time we render
+the dashboard, Quarto runs all chunks from top to bottom, including the setup
+chunks.
 
 Insert a new chunk (**Ctrl+Alt+I** / **Cmd+Option+I**). The first chunk loads
 the packages:
@@ -88,7 +90,7 @@ for the `data` folder next to your `.qmd` file. Run this chunk with the green
 play arrow as well. The object `oa_df` should now appear in the **Environment**
 pane.
 
-Keeping packages and data in separate chunks makes the document easier to read.
+Keeping packages and data in separate chunks keeps the document organized.
 It also means that to build the dashboard for another institution, we only
 have to change the file name in this one line.
 
@@ -134,7 +136,7 @@ dim(oa_df)
 ```
 
 The function `glimpse()` shows every column name, the data type of each column
-and a preview of its first values in one compact view.
+and a preview of its first values in one compact view. 
 
 
 ``` r
@@ -158,7 +160,10 @@ $ domain           <chr> "Social Sciences", "Physical Sciences", "Health Scienâ€
 
 The function `count()` counts how often each value appears in a column. With
 `sort = TRUE`, the most common values come first. We use it to see how the
-articles are distributed over the open access statuses:
+articles are distributed over the open access statuses. The symbol `|>` is called
+the *pipe*. It takes the result on its left, here `oa_df`, and passes it to the
+function on its right. We can read it as "and then": take `oa_df`, and then count
+the values of `oa_status`:
 
 
 ``` r
@@ -180,7 +185,7 @@ oa_df |>
 
 The column `oa_status` names the open access route (for example gold, hybrid or
 green) or says that an article is `closed`. In the next episodes we use it to
-calculate the key numbers for our dashboard.
+calculate numbers for our dashboard.
 
 ::::::::::::::::::::::::::::::::::::: challenge
 

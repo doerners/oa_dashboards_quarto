@@ -1,7 +1,7 @@
 ---
 title: "Building the Dashboard Skeleton"
-teaching: 30
-exercises: 15
+teaching: 55
+exercises: 17
 ---
 
 :::::::::::::::::::::::::::::::::::::: questions
@@ -40,24 +40,26 @@ The finished skeleton will have the following elements:
 
 We start by creating an RStudio project. Inside it, we create a Quarto document
 and turn it into a dashboard.
-
+ 
 1. Click **File** > **New Project...** > **New Directory** > **New Project**.
 2. Enter `oa-dashboard` as the directory name, choose a location you can find
    again (for example your Documents folder) and click **Create Project**.
    RStudio now shows the project name in the top right corner.
 3. Click **File** > **New File** > **Quarto Document...**
 4. Enter the title "Open Access Monitoring Dashboard". Make sure that **Use visual markdown editor** is not checked, leave the other fields as they are
-   and click **Create**. 
+   and click **Create**.
 5. Save the file with **File** > **Save** as `oa_dashboard.qmd`. It now appears
    in the **Files** pane, in your project folder.
-6. Click the **Render** button and look at the result. This is an ordinary HTML
+6. Click the **Render** button in the toolbar above the editor. Quarto now turns the `.qmd` file into an HTML file and shows the result. This is an ordinary HTML
    document.
 7. In the YAML header, change `format: html` to `format: dashboard` and click
    **Render** again.
+
    
-The rendered result opens in the **Viewer** pane or in a separate window, depending on
-your settings. A dashboard is easier to check in a separate window. Use the
-small gear icon next to the **Render** button to switch.
+The rendered result opens in the **Viewer** pane or in a separate window (in your browser), depending on
+your settings. We use a separate window, because the
+dashboard has more space in a browser window than in the Viewer pane.
+Click the small gear icon next to the **Render** button and choose **Preview in Window**.
 
 The example text and the output of the code chunks now appear as cards in a
 dashboard layout. A dashboard is built from **cards**, and each piece of content
@@ -72,6 +74,32 @@ title: "Open Access Monitoring Dashboard"
 format: dashboard
 ---
 ```
+
+:::::::::::::::::::::::::::::::::::::: callout
+ 
+## Indentation in the YAML header
+
+Most settings in the YAML header fit on one line: a key, a colon and a value, for
+example `title: "..."` or `format: dashboard`.
+
+Some settings are nested relative to other settings, like a folder inside another folder.
+The `embed-resources` setting is a "sub-setting" of `dashboard`, like a folder inside 
+the `dashboard` folder, which in turn is inside the `format` folder. 
+In the YAML header, we write each "sub-setting" on a new line and indented 
+by two spaces to the right:
+
+```yaml
+format:
+  dashboard:
+    embed-resources: true
+```
+
+If the indentation is wrong, rendering stops with an error message like `bad indentation`.
+In this case, check that each level is exactly two spaces further to the right than the
+line above it, and that no line is missing, for example the `dashboard:` line.
+
+::::::::::::::::::::::::::::::::::::::::::::::
+
 
 ## Pages
 
@@ -94,9 +122,9 @@ takes with the `height` attribute in curly brackets:
 ```
 
 The word "Row" is a label for humans reading the source; Quarto does not print it. What
-creates a row is the heading *level* (`##`) together with the dashboard's orientation. You could
-write `## Anything` and get the same result, but writing "Row" or "Column" makes the file 
-clearer for people to read. 
+creates a row is the heading *level* (`##`) together with the dashboard's orientation. 
+By default, level 2 headings create rows. You could write `## Anything` and get the 
+same result, but writing "Row" or "Column" makes the file clearer for people to read. 
 
 The `height` attribute only matters relative to the *other* rows on the same
 page, so it shows its effect once we add a second row.
@@ -115,9 +143,16 @@ not see any change yet. Rows only appear once something is inside them.
 
 We want to fill our first row with three value boxes. A value box is a special
 card that displays a single number. In a Quarto dashboard, it is created by a
-code chunk with the chunk option `#| content: valuebox`. Chunk options are
-special comment lines starting with `#|` at the very top of a chunk. Each sets
-one `key: value` pair.
+code chunk (insert one with `Ctrl+Alt+I` / `Cmd+Option+I`) with the chunk 
+option `#| content: valuebox`. Chunk options are special comment lines starting
+with `#|` at the very top of a chunk. Each sets one `key: value` pair.
+
+For our value boxes we use these chunk options:
+ 
+- `content: valuebox` turns the output of the chunk into a value box
+- `title` sets the title of the box
+- `icon` sets the icon of the box
+- `color` sets the background color of the box
 
 We start with one value box below the row heading:
 
@@ -136,9 +171,9 @@ We start with one value box below the row heading:
 ```
 ````
 
-The chunk options `title`, `icon` and `color` style the box. The last line of the chunk is
-the value that the box displays. For now, this is a placeholder text in
-quotation marks; in a later episode we replace it with a calculated value.
+The last line of the chunk is the value that the box displays. 
+For now, this is a placeholder text in quotation marks; 
+in a later episode we replace it with a calculated value.
 
 Click **Render**. You should see one value box on the "Overview" page.
 
@@ -173,8 +208,9 @@ Render again. You should see three value boxes next to each other.
 The `icon` option accepts any name from the
 [Bootstrap Icons](https://icons.getbootstrap.com/) library. Browse it, find an
 icon that fits and use its name, for example `icon: unlock`. The `color`
-option accepts a set of color names (`primary`, `success`, `warning`, ...)
-that we meet again in the styling episode. For all value box options, see
+option accepts a set of color names such as `primary`, `success`, `warning` or `info`.
+Each name stands for a color role. The theme decides what the role looks like: in
+the default theme, `primary` is blue and `success` is green. For all value box options, see
 [Dashboard Data Display](https://quarto.org/docs/dashboards/data-display.html#value-boxes)
 in the Quarto documentation.
 
@@ -234,8 +270,8 @@ see it, and the address can be a web address:
 ````
 
 Render again. The page now has two rows, and the second row has two columns side
-by side. The image is loaded from the web, so your computer needs to have an internet connection 
-while rendering.
+by side. The image is loaded from the web, so your computer needs to have an internet 
+connection while rendering.
 
 
 ## A second page
@@ -256,15 +292,6 @@ table we build later:
 After rendering, check that the navigation bar shows two page tabs, "Overview"
 and "Publications". The skeleton now contains every component we want in our
 dashboard.
-
-::: callout
-
-## What about making it look good?
-We have not touched colors, fonts or themes. Everything you see is default
-Quarto styling. For now, the goal is a correct structure. We will address styling 
-in a later episode.
-
-:::
 
 :::::::::::::::::::::::::::::::::::::: challenge
 
@@ -301,7 +328,7 @@ needs an empty line before it and a space after each `-`.
 - **Green**: a copy is deposited in a repository
 - **Hybrid**: open access article in a subscription journal
 
-Find open access journals and articles: [Directory of Open Access Journals](https://doaj.org)
+Find open access journals and articles in the [Directory of Open Access Journals](https://doaj.org)
 
 :::
 ````
@@ -320,8 +347,9 @@ what changed. Then change it back.
 
 ::::::::::::::: hint
 
-The first episode showed the `orientation` setting. To use it, `format: dashboard` 
-becomes `format:` on its own line, with `dashboard:` indented below
+The `orientation` setting in the YAML header controls whether level 2 headings create rows
+or columns. Its default value is `rows`. `orientation` is a "sub-setting" of `dashboard`. 
+To use it, `format: dashboard` becomes `format:` on its own line, with `dashboard:` indented below
 it. The `orientation` setting is indented one level further below `dashboard:`.
 
 :::::::::::::::::::::::::
@@ -340,8 +368,8 @@ format:
 ````
 
 Level 2 headings now create columns instead of rows, and the `height`
-attribute of the "rows" no longer makes sense (use `width` now). Level 3
-headings inside a column now create rows. Revert the change to continue with
+attribute of the "rows" no longer makes sense. You would need to change it to `width`. 
+Level 3 headings inside a column now create rows. Revert the change to continue with
 the lesson.
 
 :::::::::::::::::::::::::
