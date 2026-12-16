@@ -5,13 +5,13 @@ exercises: 5
 ---
 
 :::::::::::::::::::::::::::::::::::::: questions
-- Why are dashboards a useful way to present OA monitoring data?
+- How can dashboards present OA monitoring data?
 - What is Quarto, and how is a Quarto document structured?
 - What are the main components of a Quarto dashboard?
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::: objectives
-- Explain why dashboards are useful for OA monitoring
+- Explain how dashboards can be used for OA monitoring
 - Describe what Quarto is and name the main components of a Quarto document
 - Describe what a Quarto dashboard is and how it relates to other Quarto output formats
 - Describe the main building blocks of a Quarto dashboard
@@ -20,8 +20,8 @@ exercises: 5
 ## Why dashboards for OA monitoring?
 
 A dashboard presents key information about a topic on a single screen. You can
-read it at a glance instead of working through a long report. For open access
-(OA) this is useful for:
+read it at a glance instead of working through a long report. For open access (OA), 
+dashboards can be used for:
 
 - **Monitoring**: keeping an eye on numbers that change over time. How many of
   an institution's articles are open access this year, compared to last year?
@@ -138,9 +138,7 @@ component would show it?
 
 ::::::::::::::::::::::::::::::::::::: keypoints
 
-- Dashboards present key information at a glance, which is useful for
-  monitoring, communicating with non-technical audiences, supporting
-  negotiations and staying up to date automatically
+- Dashboards present key information at a glance and are used for monitoring, communicating with non-technical audiences, supporting negotiations and staying up to date automatically
 - A Quarto document has three main components: a YAML header, Markdown text
   and code chunks
 - Setting `format: dashboard` in the YAML header renders the document as a

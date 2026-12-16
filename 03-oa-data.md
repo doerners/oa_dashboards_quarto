@@ -56,7 +56,7 @@ this off the dashboard. The code in the chunks still runs: every time we render
 the dashboard, Quarto runs all chunks from top to bottom, including the setup
 chunks.
 
-Insert a new chunk (**Ctrl+Alt+I** / **Cmd+Option+I**). The first chunk loads
+Insert a new chunk (`Ctrl+Alt+I` / `Cmd+Option+I`). The first chunk loads
 the packages:
 
 ````markdown
@@ -86,7 +86,7 @@ oa_df <- read_csv("data/oa_data_ugoe.csv")
 
 The function `read_csv()` reads the file into a data frame, which we store in
 the object `oa_df`. The path `"data/oa_data_ugoe.csv"` is *relative*: R looks
-for the `data` folder next to your `.qmd` file. Run this chunk with the green
+for the `data` folder next to our `.qmd` file. Run this chunk with the green
 play arrow as well. The object `oa_df` should now appear in the **Environment**
 pane.
 
@@ -186,6 +186,12 @@ oa_df |>
 The column `oa_status` names the open access route (for example gold, hybrid or
 green) or says that an article is `closed`. In the next episodes we use it to
 calculate numbers for our dashboard.
+
+:::::::::::::::::::::::::::::::::::::: instructor
+ 
+The challenge can be shown as a demonstration if time is short.
+ 
+::::::::::::::::::::::::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::: challenge
 
