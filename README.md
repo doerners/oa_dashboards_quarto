@@ -34,7 +34,7 @@ After completing this lesson, learners should be able to:
  
 Current maintainer of this lesson is:
  
-- Sophia Dörner (@doerners)
+- Sophia Dörner ([@doerners](https://github.com/doerners))
 
 ## Contributors
  
