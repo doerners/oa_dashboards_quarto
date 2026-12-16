@@ -340,7 +340,7 @@
       </div>
     </nav><main id="main-content" class="main-content"><div class="container lesson-content">
         <h1>Building the Dashboard Skeleton</h1>
-        <p>Last updated on 2026-12-15 |
+        <p>Last updated on 2026-12-16 |
 
         <a href="https://github.com/doerners/oa_dashboards_quarto/edit/main/episodes/02-dashboard-skeleton.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 
@@ -414,9 +414,9 @@ Quarto document and turn it into a dashboard.</p>
 <ol style="list-style-type: decimal"><li>Click <strong>File</strong> &gt; <strong>New Project…</strong> &gt;
 <strong>New Directory</strong> &gt; <strong>New Project</strong>.</li>
 <li>Enter <code>oa-dashboard</code> as the directory name, choose a
-location you can find again (for example your Documents folder) and
-click <strong>Create Project</strong>. RStudio now shows the project
-name in the top right corner.</li>
+location you can find again (for example the Documents folder) and click
+<strong>Create Project</strong>. RStudio now shows the project name in
+the top right corner.</li>
 <li>Click <strong>File</strong> &gt; <strong>New File</strong> &gt;
 <strong>Quarto Document…</strong>
 </li>
@@ -425,7 +425,7 @@ name in the top right corner.</li>
 other fields as they are and click <strong>Create</strong>.</li>
 <li>Save the file with <strong>File</strong> &gt; <strong>Save</strong>
 as <code>oa_dashboard.qmd</code>. It now appears in the
-<strong>Files</strong> pane, in your project folder.</li>
+<strong>Files</strong> pane, in the project folder.</li>
 <li>Click the <strong>Render</strong> button in the toolbar above the
 editor. Quarto now turns the <code>.qmd</code> file into an HTML file
 and shows the result. This is an ordinary HTML document.</li>
@@ -433,7 +433,7 @@ and shows the result. This is an ordinary HTML document.</li>
 <code>format: dashboard</code> and click <strong>Render</strong>
 again.</li>
 </ol><p>The rendered result opens in the <strong>Viewer</strong> pane or in a
-separate window (in your browser), depending on your settings. We use a
+separate window (in the browser), depending on the settings. We use a
 separate window, because the dashboard has more space in a browser
 window than in the Viewer pane. Click the small gear icon next to the
 <strong>Render</strong> button and choose <strong>Preview in
@@ -509,8 +509,8 @@ attribute in curly brackets:</p>
 not print it. What creates a row is the heading <em>level</em>
 (<code>##</code>) together with the dashboard’s orientation. By default,
 level 2 headings create rows. You could write <code>## Anything</code>
-and get the same result, but writing “Row” or “Column” makes the file
-clearer for people to read.</p>
+and get the same result, but writing “Row” or “Column” shows people who
+read the file what the heading is for.</p>
 <p>The <code>height</code> attribute only matters relative to the
 <em>other</em> rows on the same page, so it shows its effect once we add
 a second row.</p>
@@ -666,7 +666,7 @@ address:</p>
 <span id="cb8-7"><a href="#cb8-7" tabindex="-1" aria-label="code-block-8-7"></a>:::</span></code></pre>
 </div>
 <p>Render again. The page now has two rows, and the second row has two
-columns side by side. The image is loaded from the web, so your computer
+columns side by side. The image is loaded from the web, so the computer
 needs to have an internet connection while rendering.</p>
 </section><section><h2 class="section-heading" id="a-second-page">A second page<a class="anchor" aria-label="anchor" href="#a-second-page"></a></h2>
 <hr class="half-width"><p>Now we add our second page, “Publications”, with one placeholder card
@@ -713,7 +713,7 @@ and articles”</li>
 <button class="accordion-button hint-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseHint1" aria-expanded="false" aria-controls="collapseHint1">
   <h4 class="accordion-header" id="headingHint1"> Give me a hint </h4>
 </button>
-<div id="collapseHint1" class="accordion-collapse collapse" aria-labelledby="headingHint1" data-bs-parent="#accordionHint1">
+<div id="collapseHint1" class="accordion-collapse collapse" data-bs-parent="#accordionHint1" aria-labelledby="headingHint1">
 <div class="accordion-body">
 <p>A text card is a fenced div with the class <code>.card</code>. The
 title is set in curly braces: <code>::: {.card title="..."}</code>.
@@ -728,7 +728,7 @@ before it and a space after each <code>-</code>.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
   <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
 <div class="accordion-body">
 <div class="codewrapper sourceCode" id="cb10">
 <h3 class="code-label">MARKDOWN<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
@@ -768,7 +768,7 @@ changed. Then change it back.</p>
 <button class="accordion-button hint-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseHint2" aria-expanded="false" aria-controls="collapseHint2">
   <h4 class="accordion-header" id="headingHint2"> Give me a hint </h4>
 </button>
-<div id="collapseHint2" class="accordion-collapse collapse" aria-labelledby="headingHint2" data-bs-parent="#accordionHint2">
+<div id="collapseHint2" class="accordion-collapse collapse" data-bs-parent="#accordionHint2" aria-labelledby="headingHint2">
 <div class="accordion-body">
 <p>The <code>orientation</code> setting in the YAML header controls
 whether level 2 headings create rows or columns. Its default value is
@@ -786,7 +786,7 @@ setting is indented one level further below <code>dashboard:</code>.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution2" aria-expanded="false" aria-controls="collapseSolution2">
   <h4 class="accordion-header" id="headingSolution2"> Show me the solution </h4>
 </button>
-<div id="collapseSolution2" class="accordion-collapse collapse" aria-labelledby="headingSolution2" data-bs-parent="#accordionSolution2">
+<div id="collapseSolution2" class="accordion-collapse collapse" data-bs-parent="#accordionSolution2" aria-labelledby="headingSolution2">
 <div class="accordion-body">
 <div class="codewrapper sourceCode" id="cb11">
 <h3 class="code-label">YAML<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
@@ -894,8 +894,8 @@ any links that you are not going to use.
   "url": "https://doerners.github.io/oa_dashboards_quarto/instructor/02-dashboard-skeleton.html",
   "identifier": "https://doerners.github.io/oa_dashboards_quarto/instructor/02-dashboard-skeleton.html",
   "dateCreated": "2026-11-16",
-  "dateModified": "2026-12-15",
-  "datePublished": "2026-12-15"
+  "dateModified": "2026-12-16",
+  "datePublished": "2026-12-16"
 }
 
   </script><script>

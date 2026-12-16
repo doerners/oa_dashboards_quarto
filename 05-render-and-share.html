@@ -123,7 +123,7 @@
     <a id="search-button-nav" class="btn btn-primary" href="aio.html" role="button" aria-label="Search the All In One page">Search the All In One page</a>
   </div><!--/div.container-fluid -->
 </nav><aside class="col-md-12 lesson-progress"><div class="progress incubator">
-    <div class="progress-bar incubator" role="progressbar" style="width: 92%" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100" aria-label="Lesson Progress">92%</div>
+    <div class="progress-bar incubator" role="progressbar" style="width: 87%" aria-valuenow="87" aria-valuemin="0" aria-valuemax="100" aria-label="Lesson Progress">87%</div>
   </div>
 </aside><div class="container">
       <div class="row">
@@ -255,6 +255,7 @@
     <div id="flush-collapsecurrent" class="accordion-collapse collapse show" data-bs-parent="#accordionFlushcurrent">
       <div class="accordion-body">
         <ul><li><a href="#rendering-the-dashboard">Rendering the dashboard</a></li>
+<li><a href="#making-the-dashboard-one-file">Making the dashboard one file</a></li>
 <li><a href="#updating-the-dashboard">Updating the dashboard</a></li>
 <li><a href="#sharing-the-dashboard">Sharing the dashboard</a></li>
 <li><a href="#where-to-go-from-here">Where to go from here</a></li>
@@ -336,7 +337,7 @@
       </div>
     </nav><main id="main-content" class="main-content"><div class="container lesson-content">
         <h1>Rendering, Updating and Sharing</h1>
-        <p>Last updated on 2026-12-15 |
+        <p>Last updated on 2026-12-16 |
 
         <a href="https://github.com/doerners/oa_dashboards_quarto/edit/main/episodes/05-render-and-share.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 
@@ -376,21 +377,34 @@ open?</li>
 </div>
 <section><h2 class="section-heading" id="rendering-the-dashboard">Rendering the dashboard<a class="anchor" aria-label="anchor" href="#rendering-the-dashboard"></a></h2>
 <hr class="half-width"><p>Every time we click <strong>Render</strong> in RStudio, Quarto runs
-all the code in the document from top to bottom and writes an HTML file
-with the name of the document, here <code>oa_dashboard.html</code>. The
-file is saved in the project folder. To open it, click it in the
+all the code in the document from top to bottom and writes an output
+file with the name of the document, here <code>oa_dashboard.html</code>.
+The file is saved in the project folder. To open it, click it in the
 <strong>Files</strong> pane and choose <strong>View in Web
 Browser</strong>, or double-click it in the file manager.</p>
-<p>By default, Quarto also creates a folder
-(<code>oa_dashboard_files</code>) with supporting files that the HTML
-file needs for its correct display. To share the dashboard as
-<strong>one self-contained file</strong>, for example as an email
-attachment or on an intranet page, we add one more setting to the YAML
-header. It is a sub-setting of <code>dashboard</code> called
-<code>embed-resources</code>. We need to indent the
-<code>dashboard</code> setting and add
-<code>embed-resources: true</code> below it, indented one level further
-(see the callout on indentation in the skeleton episode):</p>
+<p>Look at the <strong>Files</strong> pane. Next to
+<code>oa_dashboard.html</code> there is a second item, the folder
+<code>oa_dashboard_files</code>. Quarto creates it by default.</p>
+
+</section><section><h2 class="section-heading" id="making-the-dashboard-one-file">Making the dashboard one file<a class="anchor" aria-label="anchor" href="#making-the-dashboard-one-file"></a></h2>
+<hr class="half-width"><p>An HTML file contains the text and the structure of the dashboard. To
+display it, a web browser needs more than that: style files that define
+the layout and colors, scripts that make the table searchable and
+sortable, and images. By default, Quarto saves these supporting files in
+a files folder (here <code>oa_dashboard_files</code>), and the HTML file
+refers to them. If we send only <code>oa_dashboard.html</code> to a
+colleague, the browser cannot find the supporting files and displays the
+dashboard incompletely. We would have to send the file and the folder
+together.</p>
+<p>A <strong>self-contained HTML file</strong> has the supporting files
+embedded inside it. It is one file that a browser can display on its
+own, for example as an email attachment or on an intranet page.</p>
+<p>We switch this on with one more setting in the YAML header,
+<code>embed-resources: true</code>. It is a sub-setting of
+<code>dashboard</code>: <code>format:</code> gets its own line,
+<code>dashboard:</code> is indented below it and
+<code>embed-resources: true</code> is indented one level further (see
+the callout on indentation in the skeleton episode):</p>
 <div class="codewrapper sourceCode" id="cb1">
 <h3 class="code-label">YAML<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
@@ -401,8 +415,11 @@ header. It is a sub-setting of <code>dashboard</code> called
 <span id="cb1-5"><a href="#cb1-5" tabindex="-1" aria-label="code-block-1-5"></a><span class="at">    </span><span class="fu">embed-resources</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
 <span id="cb1-6"><a href="#cb1-6" tabindex="-1" aria-label="code-block-1-6"></a><span class="pp">---</span></span></code></pre>
 </div>
-<p>Render again. The resulting dashboard file now embeds everything it
-needs to be displayed correctly.</p>
+<p>Render again and look at the <strong>Files</strong> pane. The folder
+<code>oa_dashboard_files</code> is gone. The HTML file does not need it
+anymore, because everything the dashboard needs is embedded inside
+<code>oa_dashboard.html</code>.</p>
+
 </section><section><h2 class="section-heading" id="updating-the-dashboard">Updating the dashboard<a class="anchor" aria-label="anchor" href="#updating-the-dashboard"></a></h2>
 <hr class="half-width"><p>This is where a code-based dashboard pays off. Imagine a new data
 export arrives next quarter:</p>
@@ -413,7 +430,8 @@ chunk</li>
 </li>
 </ol><p>Every value box, chart and table is recalculated. The same works for
 data from a different institution: only the file name in the line that
-reads the data changes.</p>
+reads the data changes. In the following challenge, we render the
+dashboard with the data of a second institution.</p>
 <div id="challenge-one-dashboard-two-institutions" class="callout challenge">
 <div class="callout-square">
 <i class="callout-icon" data-feather="zap"></i>
@@ -441,7 +459,7 @@ the dashboard so that it does.</li>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
   <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
 <div class="accordion-body">
 <ol style="list-style-type: decimal"><li>“Total Publications” (3,047 to 4,125) and “Open Access Publications”
 change clearly. “Open Access Share” is almost the same for both
@@ -468,7 +486,7 @@ Pages</a>
 <li>use the institution’s web server or an institutional publishing
 platform</li>
 </ul><p>See the Quarto <a href="https://quarto.org/docs/publishing/" class="external-link">publishing documentation</a>
-for details on publishing and sharing.</p>
+for details.</p>
 </section><section><h2 class="section-heading" id="where-to-go-from-here">Where to go from here<a class="anchor" aria-label="anchor" href="#where-to-go-from-here"></a></h2>
 <hr class="half-width"><p>We now have all the building blocks of a Quarto dashboard. Next steps
 might be:</p>
@@ -493,11 +511,15 @@ gallery</a> for ideas</li>
 <div class="callout-inner">
 <div class="callout-content">
 <ul><li>
-<strong>Render</strong> runs all code and writes an HTML file;
-<code>embed-resources: true</code> makes it a single shareable file</li>
-<li>To update the dashboard, replace the data and render again</li>
-<li>A dashboard can be shared as a single HTML file, or published on
-Quarto Pub or GitHub Pages</li>
+<strong>Render</strong> runs all code and writes an output file</li>
+<li>By default, the HTML file needs the folder with supporting files;
+<code>embed-resources: true</code> embeds them and makes the dashboard a
+single, self-contained HTML file</li>
+<li>To update the dashboard, replace the data and render again; to
+change the institution, change the file name in the data setup
+chunk</li>
+<li>A dashboard can be shared as a single HTML file, or published via
+different publishing platforms, such as Quarto Pub or GitHub Pages</li>
 </ul></div>
 </div>
 </div>
@@ -565,8 +587,8 @@ any links that you are not going to use.
   "url": "https://doerners.github.io/oa_dashboards_quarto/05-render-and-share.html",
   "identifier": "https://doerners.github.io/oa_dashboards_quarto/05-render-and-share.html",
   "dateCreated": "2026-11-16",
-  "dateModified": "2026-12-15",
-  "datePublished": "2026-12-15"
+  "dateModified": "2026-12-16",
+  "datePublished": "2026-12-16"
 }
 
   </script><script>

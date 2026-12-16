@@ -375,7 +375,7 @@
         
 <section id="aio-01-intro-to-quarto-dashboards"><p>Content from <a href="01-intro-to-quarto-dashboards.html">Introduction to Quarto Dashboards</a></p>
 <hr>
-<p>Last updated on 2026-12-15 |
+<p>Last updated on 2026-12-16 |
 
         <a href="https://github.com/doerners/oa_dashboards_quarto/edit/main/episodes/01-intro-to-quarto-dashboards.Rmd" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 <div class="text-end">
@@ -389,7 +389,7 @@
 <div class="inner">
 <h3 class="card-title">Questions</h3>
 <ul>
-<li>Why are dashboards a useful way to present OA monitoring data?</li>
+<li>How can dashboards present OA monitoring data?</li>
 <li>What is Quarto, and how is a Quarto document structured?</li>
 <li>What are the main components of a Quarto dashboard?</li>
 </ul>
@@ -401,7 +401,7 @@
 <div class="inner bordered">
 <h3 class="card-title">Objectives</h3>
 <ul>
-<li>Explain why dashboards are useful for OA monitoring</li>
+<li>Explain how dashboards can be used for OA monitoring</li>
 <li>Describe what Quarto is and name the main components of a Quarto
 document</li>
 <li>Describe what a Quarto dashboard is and how it relates to other
@@ -418,7 +418,7 @@ Quarto output formats</li>
 <hr class="half-width">
 <p>A dashboard presents key information about a topic on a single
 screen. You can read it at a glance instead of working through a long
-report. For open access (OA) this is useful for:</p>
+report. For open access (OA), dashboards can be used for:</p>
 <ul>
 <li>
 <strong>Monitoring</strong>: keeping an eye on numbers that change
@@ -571,7 +571,7 @@ dashboard component would show it?</p>
 <div class="callout-inner">
 <div class="callout-content">
 <ul>
-<li>Dashboards present key information at a glance, which is useful for
+<li>Dashboards present key information at a glance and are used for
 monitoring, communicating with non-technical audiences, supporting
 negotiations and staying up to date automatically</li>
 <li>A Quarto document has three main components: a YAML header, Markdown
@@ -591,7 +591,7 @@ any links that you are not going to use.
  -->
 </section></section><section id="aio-02-dashboard-skeleton"><p>Content from <a href="02-dashboard-skeleton.html">Building the Dashboard Skeleton</a></p>
 <hr>
-<p>Last updated on 2026-12-15 |
+<p>Last updated on 2026-12-16 |
 
         <a href="https://github.com/doerners/oa_dashboards_quarto/edit/main/episodes/02-dashboard-skeleton.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 <div class="text-end">
@@ -682,9 +682,9 @@ Quarto document and turn it into a dashboard.</p>
 <li>Click <strong>File</strong> &gt; <strong>New Project…</strong> &gt;
 <strong>New Directory</strong> &gt; <strong>New Project</strong>.</li>
 <li>Enter <code>oa-dashboard</code> as the directory name, choose a
-location you can find again (for example your Documents folder) and
-click <strong>Create Project</strong>. RStudio now shows the project
-name in the top right corner.</li>
+location you can find again (for example the Documents folder) and click
+<strong>Create Project</strong>. RStudio now shows the project name in
+the top right corner.</li>
 <li>Click <strong>File</strong> &gt; <strong>New File</strong> &gt;
 <strong>Quarto Document…</strong>
 </li>
@@ -693,7 +693,7 @@ name in the top right corner.</li>
 other fields as they are and click <strong>Create</strong>.</li>
 <li>Save the file with <strong>File</strong> &gt; <strong>Save</strong>
 as <code>oa_dashboard.qmd</code>. It now appears in the
-<strong>Files</strong> pane, in your project folder.</li>
+<strong>Files</strong> pane, in the project folder.</li>
 <li>Click the <strong>Render</strong> button in the toolbar above the
 editor. Quarto now turns the <code>.qmd</code> file into an HTML file
 and shows the result. This is an ordinary HTML document.</li>
@@ -702,7 +702,7 @@ and shows the result. This is an ordinary HTML document.</li>
 again.</li>
 </ol>
 <p>The rendered result opens in the <strong>Viewer</strong> pane or in a
-separate window (in your browser), depending on your settings. We use a
+separate window (in the browser), depending on the settings. We use a
 separate window, because the dashboard has more space in a browser
 window than in the Viewer pane. Click the small gear icon next to the
 <strong>Render</strong> button and choose <strong>Preview in
@@ -782,8 +782,8 @@ attribute in curly brackets:</p>
 not print it. What creates a row is the heading <em>level</em>
 (<code>##</code>) together with the dashboard’s orientation. By default,
 level 2 headings create rows. You could write <code>## Anything</code>
-and get the same result, but writing “Row” or “Column” makes the file
-clearer for people to read.</p>
+and get the same result, but writing “Row” or “Column” shows people who
+read the file what the heading is for.</p>
 <p>The <code>height</code> attribute only matters relative to the
 <em>other</em> rows on the same page, so it shows its effect once we add
 a second row.</p>
@@ -947,7 +947,7 @@ address:</p>
 <span id="cb8-7"><a href="#cb8-7" tabindex="-1" aria-label="code-block-8-7"></a>:::</span></code></pre>
 </div>
 <p>Render again. The page now has two rows, and the second row has two
-columns side by side. The image is loaded from the web, so your computer
+columns side by side. The image is loaded from the web, so the computer
 needs to have an internet connection while rendering.</p>
 </section><section><h2 class="section-heading" id="a-second-page">A second page<a class="anchor" aria-label="anchor" href="#a-second-page"></a>
 </h2>
@@ -1000,7 +1000,7 @@ and articles”</li>
 <button class="accordion-button hint-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseHint1" aria-expanded="false" aria-controls="collapseHint1">
   <h4 class="accordion-header" id="headingHint1"> Give me a hint </h4>
 </button>
-<div id="collapseHint1" class="accordion-collapse collapse" aria-labelledby="headingHint1" data-bs-parent="#accordionHint1">
+<div id="collapseHint1" class="accordion-collapse collapse" data-bs-parent="#accordionHint1" aria-labelledby="headingHint1">
 <div class="accordion-body">
 <p>A text card is a fenced div with the class <code>.card</code>. The
 title is set in curly braces: <code>::: {.card title="..."}</code>.
@@ -1015,7 +1015,7 @@ before it and a space after each <code>-</code>.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
   <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
 <div class="accordion-body">
 <div class="codewrapper sourceCode" id="cb10">
 <h3 class="code-label">MARKDOWN<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
@@ -1055,7 +1055,7 @@ changed. Then change it back.</p>
 <button class="accordion-button hint-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseHint2" aria-expanded="false" aria-controls="collapseHint2">
   <h4 class="accordion-header" id="headingHint2"> Give me a hint </h4>
 </button>
-<div id="collapseHint2" class="accordion-collapse collapse" aria-labelledby="headingHint2" data-bs-parent="#accordionHint2">
+<div id="collapseHint2" class="accordion-collapse collapse" data-bs-parent="#accordionHint2" aria-labelledby="headingHint2">
 <div class="accordion-body">
 <p>The <code>orientation</code> setting in the YAML header controls
 whether level 2 headings create rows or columns. Its default value is
@@ -1073,7 +1073,7 @@ setting is indented one level further below <code>dashboard:</code>.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution2" aria-expanded="false" aria-controls="collapseSolution2">
   <h4 class="accordion-header" id="headingSolution2"> Show me the solution </h4>
 </button>
-<div id="collapseSolution2" class="accordion-collapse collapse" aria-labelledby="headingSolution2" data-bs-parent="#accordionSolution2">
+<div id="collapseSolution2" class="accordion-collapse collapse" data-bs-parent="#accordionSolution2" aria-labelledby="headingSolution2">
 <div class="accordion-body">
 <div class="codewrapper sourceCode" id="cb11">
 <h3 class="code-label">YAML<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
@@ -1125,7 +1125,7 @@ any links that you are not going to use.
  -->
 </section></section><section id="aio-03-oa-data"><p>Content from <a href="03-oa-data.html">Starting with OA Data</a></p>
 <hr>
-<p>Last updated on 2026-12-15 |
+<p>Last updated on 2026-12-16 |
 
         <a href="https://github.com/doerners/oa_dashboards_quarto/edit/main/episodes/03-oa-data.Rmd" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 <div class="text-end">
@@ -1207,8 +1207,8 @@ messages when packages and data are loaded. The chunk option
 code in the chunks still runs: every time we render the dashboard,
 Quarto runs all chunks from top to bottom, including the setup
 chunks.</p>
-<p>Insert a new chunk (<strong>Ctrl+Alt+I</strong> /
-<strong>Cmd+Option+I</strong>). The first chunk loads the packages:</p>
+<p>Insert a new chunk (<code>Ctrl+Alt+I</code> /
+<code>Cmd+Option+I</code>). The first chunk loads the packages:</p>
 <div class="codewrapper sourceCode" id="cb2">
 <h3 class="code-label">MARKDOWN<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
@@ -1234,7 +1234,7 @@ with the green play arrow.</p>
 <p>The function <code>read_csv()</code> reads the file into a data
 frame, which we store in the object <code>oa_df</code>. The path
 <code>"data/oa_data_ugoe.csv"</code> is <em>relative</em>: R looks for
-the <code>data</code> folder next to your <code>.qmd</code> file. Run
+the <code>data</code> folder next to our <code>.qmd</code> file. Run
 this chunk with the green play arrow as well. The object
 <code>oa_df</code> should now appear in the <strong>Environment</strong>
 pane.</p>
@@ -1342,6 +1342,7 @@ then”: take <code>oa_df</code>, and then count the values of
 example gold, hybrid or green) or says that an article is
 <code>closed</code>. In the next episodes we use it to calculate numbers
 for our dashboard.</p>
+
 <div id="challenge-explore-two-more-columns" class="callout challenge">
 <div class="callout-square">
 <i class="callout-icon" data-feather="zap"></i>
@@ -1363,7 +1364,7 @@ for our dashboard.</p>
 <button class="accordion-button hint-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseHint1" aria-expanded="false" aria-controls="collapseHint1">
   <h4 class="accordion-header" id="headingHint1"> Give me a hint </h4>
 </button>
-<div id="collapseHint1" class="accordion-collapse collapse" data-bs-parent="#accordionHint1" aria-labelledby="headingHint1">
+<div id="collapseHint1" class="accordion-collapse collapse" aria-labelledby="headingHint1" data-bs-parent="#accordionHint1">
 <div class="accordion-body">
 <p>Pass the column name to <code>count()</code>. For the second
 question, add <code>sort = TRUE</code>.</p>
@@ -1376,7 +1377,7 @@ question, add <code>sort = TRUE</code>.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
   <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
 <div class="accordion-body">
 <div class="codewrapper sourceCode" id="cb11">
 <h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
@@ -1445,7 +1446,7 @@ any links that you are not going to use.
  -->
 </section></section><section id="aio-04-oa-content"><p>Content from <a href="04-oa-content.html">Adding OA Content</a></p>
 <hr>
-<p>Last updated on 2026-12-15 |
+<p>Last updated on 2026-12-16 |
 
         <a href="https://github.com/doerners/oa_dashboards_quarto/edit/main/episodes/04-oa-content.Rmd" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 <div class="text-end">
@@ -1461,9 +1462,8 @@ any links that you are not going to use.
 <ul>
 <li>How do you calculate OA indicators and show them in value
 boxes?</li>
-<li>How do you create a bar chart with ggplot2 and add it to the
-dashboard?</li>
-<li>How do you add an interactive table with the DT package?</li>
+<li>How do you create a bar chart and add it to the dashboard?</li>
+<li>How do you add an interactive table?</li>
 </ul>
 </div>
 </div>
@@ -1478,8 +1478,7 @@ dashboard?</li>
 <li>Create a bar chart of the OA share per publication year and add it
 to a card</li>
 <li>Summarize publications per publisher and display them as an
-interactive table with <code>datatable()</code>
-</li>
+interactive table</li>
 </ul>
 </div>
 </div>
@@ -1495,7 +1494,7 @@ into <code>oa_df</code>. Now we replace the placeholders with real
 content: calculated numbers in the value boxes, a bar chart and an
 interactive table.</p>
 <p>Make sure that the two setup chunks from the previous episode have
-been run, so that <code>oa_df</code> exists in your R session.</p>
+been run, so that <code>oa_df</code> exists in the R session.</p>
 </section><section><h2 class="section-heading" id="is-an-article-open-access">Is an article open access?<a class="anchor" aria-label="anchor" href="#is-an-article-open-access"></a>
 </h2>
 <hr class="half-width">
@@ -1544,8 +1543,9 @@ in the <strong>Console</strong>:</p>
 the three numbers one at a time, directly in the value box chunks. To
 run a line, highlight it and press <code>Ctrl+Enter</code> /
 <code>Cmd+Enter</code>. RStudio runs the line and shows the result in
-the <strong>Console</strong>. This way, we do not have to render the
-whole dashboard to see a result.</p>
+the <strong>Console</strong> and directly below the chunk. This way, we
+do not have to render the whole dashboard to see a result.</p>
+
 <p><strong>Total publications:</strong> our data frame has one row per
 article, so the total number of articles is equal to the number of rows
 in <code>oa_df</code>. The function <code>nrow()</code> returns exactly
@@ -1636,7 +1636,7 @@ same:</p>
 <span><span class="co">#| title: "Total Publications"</span></span>
 <span><span class="co">#| icon: book</span></span>
 <span><span class="co">#| color: primary</span></span>
-<span></span>
+<span> </span>
 <span><span class="fu">nrow</span><span class="op">(</span><span class="va">oa_df</span><span class="op">)</span></span></code></pre>
 </div>
 <div class="codewrapper sourceCode" id="cb13">
@@ -1647,7 +1647,7 @@ same:</p>
 <span><span class="co">#| title: "Open Access Publications"</span></span>
 <span><span class="co">#| icon: unlock</span></span>
 <span><span class="co">#| color: success</span></span>
-<span></span>
+<span> </span>
 <span><span class="fu">sum</span><span class="op">(</span><span class="va">oa_df</span><span class="op">$</span><span class="va">is_oa</span><span class="op">)</span></span></code></pre>
 </div>
 <div class="codewrapper sourceCode" id="cb14">
@@ -1658,7 +1658,7 @@ same:</p>
 <span><span class="co">#| title: "Open Access Share"</span></span>
 <span><span class="co">#| icon: percent</span></span>
 <span><span class="co">#| color: warning</span></span>
-<span></span>
+<span> </span>
 <span><span class="fu">round</span><span class="op">(</span><span class="fu">sum</span><span class="op">(</span><span class="va">oa_df</span><span class="op">$</span><span class="va">is_oa</span><span class="op">)</span> <span class="op">/</span> <span class="fu">nrow</span><span class="op">(</span><span class="va">oa_df</span><span class="op">)</span> <span class="op">*</span> <span class="fl">100</span>, <span class="fl">1</span><span class="op">)</span></span></code></pre>
 </div>
 <p>Click <strong>Render</strong>. The three boxes now show numbers
@@ -1684,7 +1684,7 @@ Agreements” to the first row. Set the icon to
 <button class="accordion-button hint-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseHint1" aria-expanded="false" aria-controls="collapseHint1">
   <h4 class="accordion-header" id="headingHint1"> Give me a hint </h4>
 </button>
-<div id="collapseHint1" class="accordion-collapse collapse" data-bs-parent="#accordionHint1" aria-labelledby="headingHint1">
+<div id="collapseHint1" class="accordion-collapse collapse" aria-labelledby="headingHint1" data-bs-parent="#accordionHint1">
 <div class="accordion-body">
 <p>The <code>n_distinct()</code> function counts the distinct values of
 a column.</p>
@@ -1697,7 +1697,7 @@ a column.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
   <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
 <div class="accordion-body">
 <div class="codewrapper sourceCode" id="cb15">
 <h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
@@ -1707,7 +1707,7 @@ a column.</p>
 <span><span class="co">#| title: "Transformative Agreements"</span></span>
 <span><span class="co">#| icon: file-earmark-text</span></span>
 <span><span class="co">#| color: info</span></span>
-<span></span>
+<span> </span>
 <span><span class="fu">n_distinct</span><span class="op">(</span><span class="va">oa_df</span><span class="op">$</span><span class="va">esac_id</span><span class="op">)</span></span></code></pre>
 </div>
 </div>
@@ -1738,8 +1738,8 @@ which parts of the chart, typically <code>x</code> and
 </li>
 <li>
 <code>geom_...()</code> says what kind of chart to draw, for example
-<code>geom_col()</code> for bars or <code>geom_line()</code> for a
-line</li>
+<code>geom_col()</code> for bars or <code>geom_line()</code> for a line
+chart</li>
 <li>Layers are combined with <code>+</code>, not with the pipe
 <code>|&gt;</code>
 </li>
@@ -1831,12 +1831,11 @@ table. First, we need a summary with one row per publisher: the number
 of publications, the number of OA publications and the OA share.</p>
 <p>We build the table directly in the placeholder chunk on the
 “Publications” page. We use the functions <code>group_by()</code>,
-<code>summarise()</code>, <code>sum()</code> and <code>mean()</code>,
-plus <code>arrange()</code> to create the summary. The function
-<code>summarise()</code> can calculate several values at once. We
-separate each calculation with commas. The function <code>n()</code>
-counts the rows in each group, and <code>desc()</code> inside
-<code>arrange()</code> puts the largest number of publications
+<code>summarise()</code> and <code>arrange()</code> to create the
+summary. The function <code>summarise()</code> can calculate several
+values at once. We separate each calculation with commas. The function
+<code>n()</code> counts the rows in each group, and <code>desc()</code>
+inside <code>arrange()</code> puts the largest number of publications
 first:</p>
 <div class="codewrapper sourceCode" id="cb21">
 <h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
@@ -1873,7 +1872,7 @@ first:</p>
 10 SAGE Publishing                           44              33     75
 # ℹ 33 more rows</code></pre>
 </div>
-<p>If you run the chunk R prints the table and displays
+<p>If you run the chunk, R prints the table and displays
 <code>A tibble: 43 × 4</code> at the top. This means that the result is
 a tibble that has 43 rows and 4 columns. A tibble is the tidyverse
 version of a data frame.</p>
@@ -1889,23 +1888,23 @@ summary as an interactive table, we replace the last line of the chunk,
 </h3>
 <pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co">#| title: "Publications by Publisher"</span></span>
-<span></span>
+<span> </span>
 <span><span class="va">oa_by_publisher</span> <span class="op">&lt;-</span> <span class="va">oa_df</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">group_by</span><span class="op">(</span><span class="va">publisher</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">summarise</span><span class="op">(</span></span>
 <span>    publications <span class="op">=</span> <span class="fu">n</span><span class="op">(</span><span class="op">)</span>,</span>
 <span>    oa_publications <span class="op">=</span> <span class="fu">sum</span><span class="op">(</span><span class="va">is_oa</span><span class="op">)</span>,</span>
-<span>    oa_share <span class="op">=</span> <span class="fu">round</span><span class="op">(</span><span class="fu">mean</span><span class="op">(</span><span class="va">is_oa</span><span class="op">)</span> <span class="op">*</span> <span class="fl">100</span>, <span class="fl">1</span><span class="op">)</span></span>
+<span>    oa_share <span class="op">=</span> <span class="fu">round</span><span class="op">(</span><span class="fu">sum</span><span class="op">(</span><span class="va">is_oa</span><span class="op">)</span> <span class="op">/</span> <span class="fu">n</span><span class="op">(</span><span class="op">)</span> <span class="op">*</span> <span class="fl">100</span>, <span class="fl">1</span><span class="op">)</span></span>
 <span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">arrange</span><span class="op">(</span><span class="fu">desc</span><span class="op">(</span><span class="va">publications</span><span class="op">)</span><span class="op">)</span></span>
-<span></span>
+<span> </span>
 <span><span class="fu">datatable</span><span class="op">(</span><span class="va">oa_by_publisher</span><span class="op">)</span></span></code></pre>
 </div>
 <p>Render the dashboard and switch to the “Publications” page. Click a
 column header to sort, or type into the search box to try out the
 table.</p>
-<p>The default table is already useful, but <code>datatable()</code> has
-arguments to further adapt its display:</p>
+<p>The default table already allows sorting and searching, but
+<code>datatable()</code> has arguments to further adapt its display:</p>
 <div class="codewrapper sourceCode" id="cb24">
 <h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
@@ -1928,8 +1927,9 @@ order as the columns</li>
 column</li>
 </ul>
 <p>The arguments inside <code>datatable()</code> are separated by
-commas. Replace the <code>datatable(oa_by_publisher)</code> line in your
+commas. Replace the <code>datatable(oa_by_publisher)</code> line in the
 chunk with this version and render again.</p>
+
 <div id="challenge-2-only-larger-publishers" class="callout challenge">
 <div class="callout-square">
 <i class="callout-icon" data-feather="zap"></i>
@@ -1950,7 +1950,7 @@ publications.</p>
 <button class="accordion-button hint-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseHint2" aria-expanded="false" aria-controls="collapseHint2">
   <h4 class="accordion-header" id="headingHint2"> Give me a hint </h4>
 </button>
-<div id="collapseHint2" class="accordion-collapse collapse" data-bs-parent="#accordionHint2" aria-labelledby="headingHint2">
+<div id="collapseHint2" class="accordion-collapse collapse" aria-labelledby="headingHint2" data-bs-parent="#accordionHint2">
 <div class="accordion-body">
 <p>Add a <code>filter()</code> step. It goes after
 <code>summarise()</code>, because the number of publications only exists
@@ -1965,24 +1965,24 @@ to”.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution2" aria-expanded="false" aria-controls="collapseSolution2">
   <h4 class="accordion-header" id="headingSolution2"> Show me the solution </h4>
 </button>
-<div id="collapseSolution2" class="accordion-collapse collapse" data-bs-parent="#accordionSolution2" aria-labelledby="headingSolution2">
+<div id="collapseSolution2" class="accordion-collapse collapse" aria-labelledby="headingSolution2" data-bs-parent="#accordionSolution2">
 <div class="accordion-body">
 <div class="codewrapper sourceCode" id="cb25">
 <h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
 <pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co">#| title: "Publications by Publisher"</span></span>
-<span></span>
+<span> </span>
 <span><span class="va">oa_by_publisher</span> <span class="op">&lt;-</span> <span class="va">oa_df</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">group_by</span><span class="op">(</span><span class="va">publisher</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">summarise</span><span class="op">(</span></span>
 <span>    publications <span class="op">=</span> <span class="fu">n</span><span class="op">(</span><span class="op">)</span>,</span>
 <span>    oa_publications <span class="op">=</span> <span class="fu">sum</span><span class="op">(</span><span class="va">is_oa</span><span class="op">)</span>,</span>
-<span>    oa_share <span class="op">=</span> <span class="fu">round</span><span class="op">(</span><span class="fu">mean</span><span class="op">(</span><span class="va">is_oa</span><span class="op">)</span> <span class="op">*</span> <span class="fl">100</span>, <span class="fl">1</span><span class="op">)</span></span>
+<span>    oa_share <span class="op">=</span> <span class="fu">round</span><span class="op">(</span><span class="fu">sum</span><span class="op">(</span><span class="va">is_oa</span><span class="op">)</span> <span class="op">/</span> <span class="fu">n</span><span class="op">(</span><span class="op">)</span> <span class="op">*</span> <span class="fl">100</span>, <span class="fl">1</span><span class="op">)</span></span>
 <span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">filter</span><span class="op">(</span><span class="va">publications</span> <span class="op">&gt;=</span> <span class="fl">20</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">arrange</span><span class="op">(</span><span class="fu">desc</span><span class="op">(</span><span class="va">publications</span><span class="op">)</span><span class="op">)</span></span>
-<span></span>
+<span> </span>
 <span><span class="fu">datatable</span><span class="op">(</span></span>
 <span>  <span class="va">oa_by_publisher</span>,</span>
 <span>  rownames <span class="op">=</span> <span class="cn">FALSE</span>,</span>
@@ -2029,7 +2029,7 @@ any links that you are not going to use.
  -->
 </section></section><section id="aio-05-render-and-share"><p>Content from <a href="05-render-and-share.html">Rendering, Updating and Sharing</a></p>
 <hr>
-<p>Last updated on 2026-12-15 |
+<p>Last updated on 2026-12-16 |
 
         <a href="https://github.com/doerners/oa_dashboards_quarto/edit/main/episodes/05-render-and-share.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 <div class="text-end">
@@ -2069,21 +2069,36 @@ open?</li>
 </h2>
 <hr class="half-width">
 <p>Every time we click <strong>Render</strong> in RStudio, Quarto runs
-all the code in the document from top to bottom and writes an HTML file
-with the name of the document, here <code>oa_dashboard.html</code>. The
-file is saved in the project folder. To open it, click it in the
+all the code in the document from top to bottom and writes an output
+file with the name of the document, here <code>oa_dashboard.html</code>.
+The file is saved in the project folder. To open it, click it in the
 <strong>Files</strong> pane and choose <strong>View in Web
 Browser</strong>, or double-click it in the file manager.</p>
-<p>By default, Quarto also creates a folder
-(<code>oa_dashboard_files</code>) with supporting files that the HTML
-file needs for its correct display. To share the dashboard as
-<strong>one self-contained file</strong>, for example as an email
-attachment or on an intranet page, we add one more setting to the YAML
-header. It is a sub-setting of <code>dashboard</code> called
-<code>embed-resources</code>. We need to indent the
-<code>dashboard</code> setting and add
-<code>embed-resources: true</code> below it, indented one level further
-(see the callout on indentation in the skeleton episode):</p>
+<p>Look at the <strong>Files</strong> pane. Next to
+<code>oa_dashboard.html</code> there is a second item, the folder
+<code>oa_dashboard_files</code>. Quarto creates it by default.</p>
+
+</section><section><h2 class="section-heading" id="making-the-dashboard-one-file">Making the dashboard one file<a class="anchor" aria-label="anchor" href="#making-the-dashboard-one-file"></a>
+</h2>
+<hr class="half-width">
+<p>An HTML file contains the text and the structure of the dashboard. To
+display it, a web browser needs more than that: style files that define
+the layout and colors, scripts that make the table searchable and
+sortable, and images. By default, Quarto saves these supporting files in
+a files folder (here <code>oa_dashboard_files</code>), and the HTML file
+refers to them. If we send only <code>oa_dashboard.html</code> to a
+colleague, the browser cannot find the supporting files and displays the
+dashboard incompletely. We would have to send the file and the folder
+together.</p>
+<p>A <strong>self-contained HTML file</strong> has the supporting files
+embedded inside it. It is one file that a browser can display on its
+own, for example as an email attachment or on an intranet page.</p>
+<p>We switch this on with one more setting in the YAML header,
+<code>embed-resources: true</code>. It is a sub-setting of
+<code>dashboard</code>: <code>format:</code> gets its own line,
+<code>dashboard:</code> is indented below it and
+<code>embed-resources: true</code> is indented one level further (see
+the callout on indentation in the skeleton episode):</p>
 <div class="codewrapper sourceCode" id="cb1">
 <h3 class="code-label">YAML<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
@@ -2094,8 +2109,11 @@ header. It is a sub-setting of <code>dashboard</code> called
 <span id="cb1-5"><a href="#cb1-5" tabindex="-1" aria-label="code-block-1-5"></a><span class="at">    </span><span class="fu">embed-resources</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
 <span id="cb1-6"><a href="#cb1-6" tabindex="-1" aria-label="code-block-1-6"></a><span class="pp">---</span></span></code></pre>
 </div>
-<p>Render again. The resulting dashboard file now embeds everything it
-needs to be displayed correctly.</p>
+<p>Render again and look at the <strong>Files</strong> pane. The folder
+<code>oa_dashboard_files</code> is gone. The HTML file does not need it
+anymore, because everything the dashboard needs is embedded inside
+<code>oa_dashboard.html</code>.</p>
+
 </section><section><h2 class="section-heading" id="updating-the-dashboard">Updating the dashboard<a class="anchor" aria-label="anchor" href="#updating-the-dashboard"></a>
 </h2>
 <hr class="half-width">
@@ -2110,7 +2128,8 @@ chunk</li>
 </ol>
 <p>Every value box, chart and table is recalculated. The same works for
 data from a different institution: only the file name in the line that
-reads the data changes.</p>
+reads the data changes. In the following challenge, we render the
+dashboard with the data of a second institution.</p>
 <div id="challenge-one-dashboard-two-institutions" class="callout challenge">
 <div class="callout-square">
 <i class="callout-icon" data-feather="zap"></i>
@@ -2140,7 +2159,7 @@ the dashboard so that it does.</li>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
   <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
 <div class="accordion-body">
 <ol style="list-style-type: decimal">
 <li>“Total Publications” (3,047 to 4,125) and “Open Access Publications”
@@ -2173,7 +2192,7 @@ Pages</a>
 platform</li>
 </ul>
 <p>See the Quarto <a href="https://quarto.org/docs/publishing/" class="external-link">publishing documentation</a>
-for details on publishing and sharing.</p>
+for details.</p>
 </section><section><h2 class="section-heading" id="where-to-go-from-here">Where to go from here<a class="anchor" aria-label="anchor" href="#where-to-go-from-here"></a>
 </h2>
 <hr class="half-width">
@@ -2203,11 +2222,15 @@ gallery</a> for ideas</li>
 <div class="callout-content">
 <ul>
 <li>
-<strong>Render</strong> runs all code and writes an HTML file;
-<code>embed-resources: true</code> makes it a single shareable file</li>
-<li>To update the dashboard, replace the data and render again</li>
-<li>A dashboard can be shared as a single HTML file, or published on
-Quarto Pub or GitHub Pages</li>
+<strong>Render</strong> runs all code and writes an output file</li>
+<li>By default, the HTML file needs the folder with supporting files;
+<code>embed-resources: true</code> embeds them and makes the dashboard a
+single, self-contained HTML file</li>
+<li>To update the dashboard, replace the data and render again; to
+change the institution, change the file name in the data setup
+chunk</li>
+<li>A dashboard can be shared as a single HTML file, or published via
+different publishing platforms, such as Quarto Pub or GitHub Pages</li>
 </ul>
 </div>
 </div>
@@ -2266,8 +2289,8 @@ any links that you are not going to use.
   "url": "https://doerners.github.io/oa_dashboards_quarto/aio.html",
   "identifier": "https://doerners.github.io/oa_dashboards_quarto/aio.html",
   "dateCreated": "2026-11-16",
-  "dateModified": "2026-12-15",
-  "datePublished": "2026-12-15"
+  "dateModified": "2026-12-16",
+  "datePublished": "2026-12-16"
 }
 
   </script><script>

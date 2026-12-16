@@ -374,14 +374,283 @@
         <h1>Instructor Notes</h1>
         
 
-<p>This is a placeholder file. Please add content here.</p>
+<p>These notes are based on the first teaching of this lesson – an alpha
+pilot with a small group, taught online via Zoom with live coding. Times
+in the episodes are the times measured in the alpha pilot.</p>
+<section><h2 class="section-heading" id="workshop-timing">Workshop Timing<a class="anchor" aria-label="anchor" href="#workshop-timing"></a>
+</h2>
+<hr class="half-width">
+<p>The lesson is designed as a half-day workshop. It has five
+episodes.</p>
+<p>These are the times measured in the alpha pilot:</p>
+<ul>
+<li>Episode 1, Introduction to Quarto Dashboards: 25 minutes</li>
+<li>Episode 2, Building the Dashboard Skeleton: 72 minutes</li>
+<li>Episode 3, Starting with OA Data: 23 minutes without the challenge,
+about 28 minutes with it</li>
+<li>Episode 4, Adding OA Content: 77 minutes</li>
+<li>Episode 5, Rendering, Updating and Sharing: 30 minutes</li>
+</ul>
+<p>Together, the episodes took 227 minutes (about 3 hours and 45
+minutes) in the alpha pilot, without the challenge in Episode 3.</p>
+<p>Breaks and the feedback form are not included in these times. Plan
+several short breaks and one longer break, for example before the
+section “A bar chart with ggplot2” in Episode 4.</p>
+</section><section><h2 class="section-heading" id="dataset">Dataset<a class="anchor" aria-label="anchor" href="#dataset"></a>
+</h2>
+<hr class="half-width">
+<p>The lesson uses two CSV files: <code>oa_data_ugoe.csv</code>
+(University of Göttingen) and <code>oa_data_hu.csv</code>
+(Humboldt-Universität zu Berlin). They are based on the Journal Checker
+Tool articles file from the OPENBIB data set (<a href="https://doi.org/10.5281/zenodo.15308680" class="external-link uri">https://doi.org/10.5281/zenodo.15308680</a>). Each row is
+one article published under a transformative agreement. Learners build
+the dashboard with the Göttingen data and render it again with the
+Humboldt data in Episode 5.</p>
+<p>The files are pre-processed so that there are no <code>NA</code>
+values and each article is distinct. The files only contain articles
+published under transformative agreements of the specific institution.
+They are not a complete picture of the publication output by that
+institution.</p>
+<p>You can compare the numbers on the dashboard with these expected
+values:</p>
+<table class="table">
+<thead><tr>
+<th></th>
+<th>Göttingen</th>
+<th>Humboldt</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Articles (rows)</td>
+<td>3,047</td>
+<td>4,125</td>
+</tr>
+<tr>
+<td>Open access articles</td>
+<td>2,659</td>
+<td>3,594</td>
+</tr>
+<tr>
+<td>OA share</td>
+<td>87.3 %</td>
+<td>87.1 %</td>
+</tr>
+<tr>
+<td>Transformative agreements (<code>esac_id</code>)</td>
+<td>25</td>
+<td>29</td>
+</tr>
+</tbody>
+</table>
+<p>The value boxes show the numbers without a thousands separator
+(3047). With the Göttingen data, 12 publishers have at least 20
+articles. Wiley has the most articles in both data sets.</p>
+</section><section><h2 class="section-heading" id="software-and-setup">Software and Setup<a class="anchor" aria-label="anchor" href="#software-and-setup"></a>
+</h2>
+<hr class="half-width">
+<ul>
+<li>Dashboards need Quarto 1.4 or newer. Ask learners to check their
+installation before the workshop. The <a href="index.html#software-setup">Setup page</a> describes how.</li>
+<li>Learners need the R packages <code>tidyverse</code> and
+<code>DT</code>. If <code>tidyverse</code> cannot be installed, they can
+install the packages that the lesson uses:
+<code>install.packages(c("readr", "dplyr", "ggplot2", "DT"))</code>.</li>
+<li>Rendering the skeleton in Episode 2 loads an image from the
+internet. Learners need an internet connection while rendering.</li>
+</ul></section><section><h2 class="section-heading" id="during-the-session">During the session<a class="anchor" aria-label="anchor" href="#during-the-session"></a>
+</h2>
+<hr class="half-width">
+<ul>
+<li>Use a light RStudio theme and a large font size, especially when
+teaching online.</li>
+<li>Ask the learners which font size works best for them.</li>
+<li>In the pilot we took a long break after episode 3, afterwards a
+participant suggested to have a short break earlier and a longer break
+later.</li>
+</ul></section><section><h2 class="section-heading" id="if-time-is-short">If time is short<a class="anchor" aria-label="anchor" href="#if-time-is-short"></a>
+</h2>
+<hr class="half-width">
+<p>Leave out the following, in this order:</p>
+<ol style="list-style-type: decimal">
+<li>Episode 2: Challenge 2 (orientation experiment). The change is
+reverted afterwards.</li>
+<li>Episode 4: Challenge 2 (publishers with at least 20 articles). You
+can show the solution as a demonstration.</li>
+<li>Episode 4: the arguments of <code>datatable()</code>, such as
+<code>rownames = FALSE</code>.</li>
+<li>Episode 1: shorten the motivation for dashboards and only discuss
+the components that are used in the lesson.</li>
+<li>Episode 3: the challenge. You can show it as a demonstration.</li>
+</ol>
+<p>Do not leave out Episode 5. Learners need the single HTML file to
+take something home.</p>
+</section><section><h2 class="section-heading" id="narrative">Narrative<a class="anchor" aria-label="anchor" href="#narrative"></a>
+</h2>
+<hr class="half-width">
+<div class="section level3">
+<h3 id="episode-1-introduction-to-quarto-dashboards">Episode 1: Introduction to Quarto Dashboards<a class="anchor" aria-label="anchor" href="#episode-1-introduction-to-quarto-dashboards"></a>
+</h3>
+<p><strong>Main goal:</strong> Learners know what a Quarto document and
+a Quarto dashboard are, and which components a dashboard has, before
+they write code.</p>
+<ul>
+<li>Explain the difference between a standard document and a dashboard
+in two sentences: a standard document flows from top to bottom, a
+dashboard is arranged as a grid of rows and columns.</li>
+<li>The motivation section is the place to shorten if time is
+short.</li>
+<li>Talk through the figure of the dashboard components from top to
+bottom. Sidebar and tabsets only need a mention, because they are not
+built in the lesson.</li>
+<li>Question that came up: can dashboard components be arranged freely?
+Components are arranged in rows and columns with Markdown headings.
+Their relative size is set with <code>height</code> and
+<code>width</code>. They cannot be placed freely at any position. A
+dashboard, however, does not need to have every component, for example
+it can have no sidebar.</li>
+</ul>
+</div>
+<div class="section level3">
+<h3 id="episode-2-building-the-dashboard-skeleton">Episode 2: Building the Dashboard Skeleton<a class="anchor" aria-label="anchor" href="#episode-2-building-the-dashboard-skeleton"></a>
+</h3>
+<p><strong>Main goal:</strong> Learners build the structure of the
+dashboard (pages, rows, columns, value boxes and cards) with placeholder
+content, before they work on the real content.</p>
+<ul>
+<li>Render often and show the output, so that learners see the effect of
+each line they write.</li>
+<li>Create the second and third value box by copying the first chunk and
+changing title, icon, color and value. Typing all three takes time and
+introduces nothing new.</li>
+<li>The YAML indentation can cause errors. Use the callout on
+indentation and point to it whenever <code>bad indentation</code>
+appears.</li>
+<li>Questions that came up:
+<ul>
+<li>Why is the first value box blue? The option
+<code>color: primary</code> names a color role. The theme decides what
+the role looks like. In the default theme, <code>primary</code> is
+blue.</li>
+<li>Why does the URL look different after clicking a page tab? The
+browser adds the name of the page to the end of the address, for example
+<code>#Overview</code>. The address without it points to the home page,
+which is the same as the first tab.</li>
+<li>How can the height of a fenced div be defined? The question came up
+when a second fenced div was added and the image in the first was not
+fully visible. The size of the image can be set on the image itself, for
+example
+<code>![](https://mirrors.creativecommons.org/presskit/icons/heart.black.png){width="30%"}</code>.
+The height of a row is set with the <code>height</code> attribute, and
+it only matters relative to the other rows on the page.</li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="section level3">
+<h3 id="episode-3-starting-with-oa-data">Episode 3: Starting with OA Data<a class="anchor" aria-label="anchor" href="#episode-3-starting-with-oa-data"></a>
+</h3>
+<p><strong>Main goal:</strong> Every learner has the data loaded as
+<code>oa_df</code>, shown in the Environment pane, and has looked at its
+columns.</p>
+<ul>
+<li>Learners create the folder <code>data</code> in their project. If
+<code>read_csv()</code> cannot find the file, the project is usually not
+open or the folder is in the wrong place. Check that the
+<code>data</code> folder is next to <code>oa_dashboard.qmd</code>.</li>
+<li>Run the first look at the data in the <strong>Console</strong>.
+These lines should not appear on the dashboard.</li>
+<li>Questions that came up:
+<ul>
+<li>Does rendering run all the code? Yes. Every time a document is
+rendered, Quarto runs all code chunks from top to bottom. The chunk
+option <code>include: false</code> only hides the output of a chunk, the
+code still runs.</li>
+<li>What is a pipe? The pipe <code>|&gt;</code> takes the result on its
+left and passes it as the first argument to the function on its right.
+It can be read as “and then”.</li>
+</ul>
+</li>
+<li>The challenge was skipped in the pilot. You can show it as a
+demonstration.</li>
+</ul>
+</div>
+<div class="section level3">
+<h3 id="episode-4-adding-oa-content">Episode 4: Adding OA Content<a class="anchor" aria-label="anchor" href="#episode-4-adding-oa-content"></a>
+</h3>
+<p><strong>Main goal:</strong> Learners replace the placeholder content
+with real content: value boxes with calculated numbers, a bar chart and
+a table.</p>
+<ul>
+<li>Work directly in the chunk where the code will end up. Deriving
+values in the Console works less well, because long lines wrap and are
+hard to follow on a shared screen.</li>
+<li>The OA share is calculated with <code>sum()</code> and
+<code>nrow()</code>, building on the numbers from the steps before.
+Participants found <code>mean()</code> of a logical column hard to
+follow. The <code>mean()</code> shortcut is mentioned in a callout.</li>
+<li>From the bar chart on, the episode is dense. Slow down, render after
+every layer and ask for questions after each new function.</li>
+<li>Typical errors are typos or a missing closing bracket. In RStudio,
+place the cursor next to a bracket to see the matching one.</li>
+<li>Questions that came up:
+<ul>
+<li>Are 25 transformative agreements many or few for Göttingen? There is
+no clear answer. The agreements run over several years, and some of them
+have already expired, so it is also a historical count.</li>
+<li>What does <code>A tibble: 43 × 4</code> mean? It describes the
+result: a table with 43 rows and 4 columns. A tibble is the tidyverse
+version of a data frame.</li>
+<li>Is there a rule where the filter goes in Challenge 2? Yes, in this
+case after <code>summarise()</code>, because the number of articles per
+publisher is calculated there. A filter before the summary would remove
+articles instead of publishers.</li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="section level3">
+<h3 id="episode-5-rendering-updating-and-sharing">Episode 5: Rendering, Updating and Sharing<a class="anchor" aria-label="anchor" href="#episode-5-rendering-updating-and-sharing"></a>
+</h3>
+<p><strong>Main goal:</strong> Learners know where the rendered
+dashboard is saved, how to update it with the data of another
+institution, and how to share it as a single HTML file.</p>
+<ul>
+<li>Let learners locate the HTML file and the folder
+<code>oa_dashboard_files</code> in the <strong>Files</strong> pane and
+open the HTML file in a web browser, so that learners see what can be
+sent to colleagues.</li>
+<li>When <code>embed-resources: true</code> is added, refer to the
+callout on indentation in Episode 2.</li>
+<li>When the dashboard is rendered again with
+<code>embed-resources: true</code>, the folder
+<code>oa_dashboard_files</code> disappears from the
+<strong>Files</strong> pane. Point to this: everything is now inside the
+HTML file. If the folder is still shown, refresh the pane.</li>
+<li>To show that the single file works, you might copy the HTML file to
+another folder, for example the desktop, and open it there. This takes
+about 2 minutes and is optional.</li>
+<li>The challenge can be done as a discussion.</li>
+<li>No technical problems occurred and no questions came up in the
+pilot.</li>
+</ul>
+</div>
+</section><section><h2 class="section-heading" id="potential-issues-and-solutions">Potential issues and solutions<a class="anchor" aria-label="anchor" href="#potential-issues-and-solutions"></a>
+</h2>
+<hr class="half-width">
+<p>Error messages that occurred in the first session:</p>
+<ul>
+<li>
+<code>bad indentation</code> (Episode 2): the line
+<code>dashboard:</code> was missing, or a line in the YAML header was
+indented wrongly. Compare the YAML header with the one on the lesson
+page and check that each level is indented by two spaces.</li>
+<li>Typos and a missing closing bracket (Episode 4): see the notes on
+Episode 4.</li>
+</ul>
 <!--
 Place links that you need to refer to multiple times across pages here. Delete
 any links that you are not going to use.
- -->
-
-
-      <section id="aggregate-instructor-notes"></section>
+ --></section><section id="aggregate-instructor-notes"></section>
 </div>
     </main>
 </div>
@@ -431,8 +700,8 @@ any links that you are not going to use.
   "url": "https://doerners.github.io/oa_dashboards_quarto/instructor-notes.html",
   "identifier": "https://doerners.github.io/oa_dashboards_quarto/instructor-notes.html",
   "dateCreated": "2026-11-16",
-  "dateModified": "2026-12-15",
-  "datePublished": "2026-12-15"
+  "dateModified": "2026-12-16",
+  "datePublished": "2026-12-16"
 }
 
   </script><script>
