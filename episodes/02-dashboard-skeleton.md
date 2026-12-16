@@ -43,21 +43,21 @@ and turn it into a dashboard.
  
 1. Click **File** > **New Project...** > **New Directory** > **New Project**.
 2. Enter `oa-dashboard` as the directory name, choose a location you can find
-   again (for example your Documents folder) and click **Create Project**.
+   again (for example the Documents folder) and click **Create Project**.
    RStudio now shows the project name in the top right corner.
 3. Click **File** > **New File** > **Quarto Document...**
 4. Enter the title "Open Access Monitoring Dashboard". Make sure that **Use visual markdown editor** is not checked, leave the other fields as they are
    and click **Create**.
 5. Save the file with **File** > **Save** as `oa_dashboard.qmd`. It now appears
-   in the **Files** pane, in your project folder.
+   in the **Files** pane, in the project folder.
 6. Click the **Render** button in the toolbar above the editor. Quarto now turns the `.qmd` file into an HTML file and shows the result. This is an ordinary HTML
    document.
 7. In the YAML header, change `format: html` to `format: dashboard` and click
    **Render** again.
 
    
-The rendered result opens in the **Viewer** pane or in a separate window (in your browser), depending on
-your settings. We use a separate window, because the
+The rendered result opens in the **Viewer** pane or in a separate window (in the browser), depending on
+the settings. We use a separate window, because the
 dashboard has more space in a browser window than in the Viewer pane.
 Click the small gear icon next to the **Render** button and choose **Preview in Window**.
 
@@ -124,7 +124,7 @@ takes with the `height` attribute in curly brackets:
 The word "Row" is a label for humans reading the source; Quarto does not print it. What
 creates a row is the heading *level* (`##`) together with the dashboard's orientation. 
 By default, level 2 headings create rows. You could write `## Anything` and get the 
-same result, but writing "Row" or "Column" makes the file clearer for people to read. 
+same result, but writing "Row" or "Column" shows people who read the file what the heading is for. 
 
 The `height` attribute only matters relative to the *other* rows on the same
 page, so it shows its effect once we add a second row.
@@ -270,9 +270,8 @@ see it, and the address can be a web address:
 ````
 
 Render again. The page now has two rows, and the second row has two columns side
-by side. The image is loaded from the web, so your computer needs to have an internet 
+by side. The image is loaded from the web, so the computer needs to have an internet 
 connection while rendering.
-
 
 ## A second page
 

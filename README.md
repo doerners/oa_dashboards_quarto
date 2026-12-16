@@ -6,7 +6,7 @@ This lesson is in the alpha phase, which means that it has been taught by its au
  
 This lesson shows how to build a dashboard for open access (OA) monitoring with Quarto and the R programming language in RStudio. Learners build a two-page dashboard step by step, from an empty document to a single HTML file that they can share and update with new data.
  
-The lesson takes about four hours, including breaks.
+The lesson takes about four hours.
  
 ## Target Audience
  
@@ -24,7 +24,7 @@ The lesson takes about four hours, including breaks.
  
 After completing this lesson, learners should be able to:
  
-- Explain why dashboards are useful for OA monitoring and name the main components of a Quarto dashboard
+- Explain how dashboards can be used for OA monitoring and name the main components of a Quarto dashboard
 - Create a Quarto dashboard layout with pages, rows, columns, cards and value boxes
 - Load OA data into R and get a first overview of the dataset size, columns and values
 - Calculate OA indicators and show them in value boxes, a bar chart and an interactive table
@@ -42,6 +42,7 @@ Thank you to everyone who has contributed to this lesson, especially:
  
 - Barbara Löhde
 - Dorothea Strecker
+- Catharina Ochsner
  
 Contributions of any kind are welcome, including feedback, bug reports and new ideas. See [Contributing](#contributing) for how to get involved.
 
@@ -60,7 +61,7 @@ The learners first build the dashboard with the Göttingen data and then render 
 ## Episodes
  
 1. **Introduction to Quarto Dashboards**
-    - Explain why dashboards are useful for OA monitoring
+    - Explain how dashboards can be used for OA monitoring
     - Describe what Quarto is and name the main components of a Quarto document
     - Describe what a Quarto dashboard is and how it relates to other Quarto output formats
     - Describe the main building blocks of a Quarto dashboard
