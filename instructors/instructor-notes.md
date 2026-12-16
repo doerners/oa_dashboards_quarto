@@ -56,6 +56,7 @@ Wiley has the most articles in both data sets.
 - Dashboards need Quarto 1.4 or newer. Ask learners to check their installation before the workshop. The [Setup page](../index.html#software-setup) describes how.
 - Learners need the R packages `tidyverse` and `DT`. If `tidyverse` cannot be installed, they can install the packages that the lesson uses: `install.packages(c("readr", "dplyr", "ggplot2", "DT"))`.
 - Rendering the skeleton in Episode 2 loads an image from the internet. Learners need an internet connection while rendering.
+- Ask learners before the workshop to check that they are familiar with basic Markdown syntax (headings, bold text, lists and links). From Episode 2 on, Markdown headings define the pages, rows and columns of the dashboard, and Challenge 1 in Episode 2 uses bold text, lists and links. In the pilot, one participant asked how to set text in bold.
 
 
 ## During the session

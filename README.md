@@ -19,6 +19,7 @@ The lesson takes about four hours.
 - Basic use of R and RStudio, for example from the Library Carpentry lesson [Introduction to R](https://librarycarpentry.github.io/lc-r/)
 - Working with files and folders on a computer
 - Installing the software described on the [Setup page](https://doerners.github.io/oa_dashboards_quarto/#software-setup): R, RStudio, Quarto 1.4 or newer, and the R packages `tidyverse` and `DT`
+- Familiarity with basic Markdown syntax (headings, bold text, lists and links), for example from Episodes 3 to 5 of the Carpentries Incubator lesson [Introduction to Markdown](https://carpentries-incubator.github.io/markdown-intro/) or from the Quarto page [Markdown Basics](https://quarto.org/docs/authoring/markdown-basics.html)
  
 ## Learning Objectives
  
